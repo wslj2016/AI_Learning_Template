@@ -358,4 +358,4 @@ def _parse_utc(value: str) -> datetime:
 
 def _end_of_day_utc(date: str) -> datetime:
     d = datetime.fromisoformat(date)
-    return datetime(d.year, d.month, d.day + 1, tzinfo=timezone.utc)
+    return datetime(d.year, d.month, d.day, tzinfo=timezone.utc) + timedelta(days=1)

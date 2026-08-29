@@ -19,6 +19,7 @@ from .events.model import EventType, Result, Subject
 from .events.factory import EventFactory
 from .events.validator import DomainValidator, SchemaValidator, ValidationError
 from .planner import Planner, PlannerError, deterministic_plan_id
+from .progress import ProgressEngine
 from .projection import Projector, StateWriter
 from .review.engine import ReviewEngine
 from .study import RuntimeValidator, SelfContainedRuntimeValidator, StudyEngine, StudyError
@@ -604,6 +605,33 @@ def cmd_study(args: argparse.Namespace) -> int:
             session = data["session"]
             print(f"SESSION: {session['session_id']} plan_item={session['plan_item_id']} task={session['task_id']}")
             _print_study_context(data["context"])
+            events = EventLoader(root).load_all()
+            if events:
+                content = ContentLoader(root).load()
+                progress = ProgressEngine(content, Projector().project(events), events)
+                item = content.items.get(data["context"]["item_id"])
+                if item is not None:
+                    for curriculum in content.curricula:
+                        module = next(
+                            (m for m in curriculum.modules if item.item_id in {i.item_id for i in m.items}),
+                            None,
+                        )
+                        if module is not None:
+                            module_view = progress.module_progress(
+                                curriculum.curriculum_id, module.module_id, ref_date=date
+                            )
+                            print(
+                                f"模块: {module_view['module_id']} 进度 "
+                                f"{module_view['module_progress_ratio']:.0%} "
+                                f"({module_view['module_completed_items']}/{module_view['module_total_items']})"
+                            )
+                            break
+                    item_view = progress.item_progress(item.item_id, ref_date=date)
+                    print(
+                        f"条目历史: attempts={item_view['attempts']} correct={item_view['correct']} "
+                        f"incorrect={item_view['incorrect']} mastery={item_view['mastery_level']} "
+                        f"review={item_view['review_state']} weak={item_view['weakness_level']}"
+                    )
             return 0
         if command == "show":
             events = EventLoader(root).load_all()
@@ -690,6 +718,17 @@ def cmd_today(args: argparse.Namespace) -> int:
             f"  {item['seq']:>2}. [{item['status']}] {item['slug']} "
             f"({item['domain']}/{item['item_type']}) task={item['task_id']} est={item['estimated_min']}min"
         )
+    completed = sum(1 for item in data["items"] if item["status"] == "done")
+    remaining_min = sum(item["estimated_min"] for item in data["items"] if item["status"] == "planned")
+    print(f"Completed: {completed} / {len(data['items'])}")
+    print(f"Remaining: {len(data['items']) - completed} tasks / {remaining_min} min")
+    events = EventLoader(root).load_all()
+    if events:
+        stats = ProgressEngine(
+            ContentLoader(root).load(), Projector().project(events), events
+        ).stats(ref_date=date)
+        print(f"Review: {stats['overall']['due_items']} due / {stats['overall']['overdue_items']} overdue")
+        print(f"Weakness: {stats['overall']['weak_items']} item(s)")
     if data["items"]:
         print(f"提示：执行 learning study start {data['items'][0]['plan_item_id']} 开始第一个任务。")
     return 0
@@ -698,21 +737,139 @@ def cmd_today(args: argparse.Namespace) -> int:
 def cmd_progress(args: argparse.Namespace) -> int:
     root = find_repo_root(Path(args.root) if args.root else None)
     date = args.date or _today()
-    data = StudyEngine(root).progress(date)
-    print(f"# Progress {data['date']}")
-    print(f"planned: {data['planned']}")
-    print(f"completed: {data['completed']}")
-    print(f"skipped: {data['skipped']}")
-    print(f"remaining: {data['remaining']}")
-    print(f"duration_min: {data['duration_min']}")
-    print(f"items: {', '.join(data['items']) or '-'}")
-    print(f"weakness_count: {data['weakness_count']}")
-    print(f"due_review_count: {data['due_review_count']}")
-    print(f"practice_count: {data['practice_count']}")
-    print("by_domain:")
-    for domain, counts in data["by_domain"].items():
-        print(f"  {domain}: planned={counts['planned']} done={counts['done']}")
+    content = ContentLoader(root).load()
+    events = EventLoader(root).load_all()
+    if not events:
+        print("No learning history yet. 先执行 checkin → plan → study 开始学习。")
+        return 0
+    engine = ProgressEngine(content, Projector().project(events), events)
+    if args.explain:
+        item = content.items_by_slug.get(args.explain) or content.items.get(args.explain)
+        if item is None:
+            print(f"ERROR: item {args.explain!r} not found", file=sys.stderr)
+            return 1
+        explanation = engine.explain_item(item.item_id, ref_date=date)
+        print(f"# {explanation['slug']} 进度解释（{date}）")
+        for reason in explanation["reasons"]:
+            print(f"  - {reason}")
+        return 0
+    if args.module:
+        module_view = None
+        for curriculum in content.curricula:
+            for module in curriculum.modules:
+                if module.module_id == args.module:
+                    module_view = engine.module_progress(curriculum.curriculum_id, module.module_id, ref_date=date)
+        if module_view is None:
+            print(f"ERROR: module {args.module!r} not found", file=sys.stderr)
+            return 1
+        print(f"# Module {module_view['module_id']}（{module_view['module_title']}）")
+        print(f"completed: {module_view['module_completed_items']} / {module_view['module_total_items']}")
+        print(f"progress_ratio: {module_view['module_progress_ratio']:.1%}（完成 ≠ 掌握）")
+        print(
+            f"started: {module_view['module_started_items']}  mastered: {module_view['module_mastered_items']}  "
+            f"weak: {module_view['module_weak_items']}  due: {module_view['module_due_items']}  "
+            f"overdue: {module_view['module_overdue_items']}"
+        )
+        return 0
+    if args.domain:
+        view = engine.domain_progress(args.domain, ref_date=date)
+        print(f"# {args.domain} Progress（{date}）")
+        print(f"total: {view['total_items']}  started: {view['started_items']}  completed: {view['completed_items']}")
+        print(f"completion_ratio: {view['completion_ratio']:.1%}  mastered: {view['mastered_items']}")
+        print(f"weak: {view['weak_items']}  due: {view['due_items']}  overdue: {view['overdue_items']}")
+        print(f"review_count: {view['review_count']}  practice_count: {view['practice_count']}")
+        return 0
+    view = engine.overall_progress(ref_date=date)
+    print(f"# Overall Progress（{date}）")
+    print(
+        f"Items: {view['total_items']}  Started: {view['started_items']}  "
+        f"Completed: {view['completed_items']}  Completion: {view['completion_ratio']:.1%}"
+    )
+    print(
+        f"Mastered: {view['mastered_items']}  Weak: {view['weak_items']}  "
+        f"Due: {view['due_items']}  Overdue: {view['overdue_items']}"
+    )
+    for domain, dview in view["domains"].items():
+        print(
+            f"  {domain}: completed {dview['completed_items']}/{dview['total_items']} "
+            f"({dview['completion_ratio']:.0%}) weak {dview['weak_items']} due {dview['due_items']} "
+            f"overdue {dview['overdue_items']}"
+        )
     return 0
+
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    date = args.date or _today()
+    content = ContentLoader(root).load()
+    events = EventLoader(root).load_all()
+    if not events:
+        print(f"No learning history yet.（{date}）")
+        return 0
+    engine = ProgressEngine(content, Projector().project(events), events)
+    summary = engine.summary(ref_date=date, days=args.days)
+    print(f"Period: {summary['period_start']} ~ {summary['period_end']}")
+    print(f"Study Days: {summary['study_days']}")
+    print(f"Tasks Completed: {summary['tasks_completed']}")
+    print(f"Study Time: {summary['study_time_min']} min")
+    for domain, counts in summary["domains"].items():
+        print(
+            f"{domain}: completed {counts['completed']} review {counts['review']} "
+            f"practice {counts['practice']} errors {counts['errors']}"
+        )
+    print(f"Review: due {summary['review']['due']} overdue {summary['review']['overdue']}")
+    print(f"Weakness: high {summary['weakness']['high']} medium {summary['weakness']['medium']}")
+    return 0
+
+
+def cmd_progress_stats(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    date = args.date or _today()
+    content = ContentLoader(root).load()
+    events = EventLoader(root).load_all()
+    engine = ProgressEngine(content, Projector().project(events), events)
+    yaml.safe_dump(
+        engine.stats(ref_date=date),
+        sys.stdout,
+        sort_keys=True,
+        allow_unicode=True,
+        default_flow_style=False,
+    )
+    return 0
+
+
+def cmd_validate_progress(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    date = args.date or _today()
+    content = ContentLoader(root).load()
+    events = EventLoader(root).load_all()
+    engine = ProgressEngine(content, Projector().project(events), events)
+    stats = engine.stats(ref_date=date)
+    problems: list[str] = []
+    for key, value in _walk(stats):
+        if isinstance(value, (int, float)):
+            if value < 0:
+                problems.append(f"negative value: {key}={value}")
+            if isinstance(value, float) and value != value:
+                problems.append(f"NaN value: {key}")
+    if problems:
+        for problem in problems:
+            print(problem, file=sys.stderr)
+        print(f"FAIL: {len(problems)} problem(s)", file=sys.stderr)
+        return 1
+    print(f"PROGRESS OK: {len(events)} event(s), overall {stats['overall']['completion_ratio']:.1%}")
+    return 0
+
+
+def _walk(node, prefix=""):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            yield from _walk(value, f"{prefix}.{key}" if prefix else key)
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            yield from _walk(value, f"{prefix}[{index}]")
+    else:
+        yield prefix, node
 
 
 def cmd_validate_runtime(args: argparse.Namespace) -> int:
@@ -915,8 +1072,27 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_progress = sub.add_parser("progress", help="show daily progress")
     p_progress.add_argument("--date")
+    p_progress.add_argument("--domain")
+    p_progress.add_argument("--module")
+    p_progress.add_argument("--explain", help="explain progress for an item")
     p_progress.add_argument("--root")
     p_progress.set_defaults(func=cmd_progress)
+
+    p_summary = sub.add_parser("summary", help="weekly/period summary")
+    p_summary.add_argument("--days", type=int, default=7)
+    p_summary.add_argument("--date")
+    p_summary.add_argument("--root")
+    p_summary.set_defaults(func=cmd_summary)
+
+    p_progress_stats = sub.add_parser("progress-stats", help="deterministic progress statistics")
+    p_progress_stats.add_argument("--date")
+    p_progress_stats.add_argument("--root")
+    p_progress_stats.set_defaults(func=cmd_progress_stats)
+
+    p_validate_progress = sub.add_parser("validate-progress", help="validate progress invariants")
+    p_validate_progress.add_argument("--date")
+    p_validate_progress.add_argument("--root")
+    p_validate_progress.set_defaults(func=cmd_validate_progress)
 
     p_validate_runtime = sub.add_parser("validate-runtime", help="validate all tasks are executable")
     p_validate_runtime.add_argument("--root")

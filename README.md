@@ -72,6 +72,8 @@ Phase 2.7 已实现 Runtime Learning Loop：`learning study start/complete/resul
 
 Phase 2.8 已完成 User Journey / Content / Planner / Study UX Audit：`validate-self-contained-runtime`（21/21 无需外部材料）、`content-stats --quality`（确定性质量报告）、Runtime Acceptance Tests（JP40 / LV60 / 错题恢复 / 技能恢复 / Replan / 跨日 / Multi-device）。
 
+Phase 2.9 已实现 Progress Intelligence：`learning progress`（Overall/Domain/Module/Item）、`summary --days 7`、`progress-stats`、`validate-progress`、`today`/`study start` UX 增强（完成率 ≠ 掌握、Activity、Streak 均从 History+State 派生）。
+
 > 声明：Japanese 为 N2-oriented 自包含课程，不声称覆盖官方 JLPT N2 全部词汇/语法；LabVIEW 为面向测量/测试工作场景的 Core Curriculum。
 
 ## Quick Start

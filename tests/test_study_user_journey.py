@@ -43,7 +43,8 @@ def test_scenario_a_japanese_40_minutes(tmp_path, repo_root, capsys):
     assert "Review:" in out
     assert main(["progress", "--date", "2026-08-30", "--root", str(root)]) == 0
     out = capsys.readouterr().out
-    assert "completed:" in out
+    assert "Overall Progress" in out
+    assert "Completed:" in out
 
 
 def test_scenario_b_labview_60_minutes(tmp_path, repo_root, capsys):

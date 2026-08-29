@@ -2,7 +2,7 @@
 
 ## 当前状态
 
-Phase 1 / Architecture Decision Finalization / Phase 2.1 / Phase 2.2 / Phase 2.3 / Phase 2.4 / Phase 2.5 / Phase 2.6 / Phase 2.7 / Phase 2.8 均已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.9。
+Phase 1 / Architecture Decision Finalization / Phase 2.1 / Phase 2.2 / Phase 2.3 / Phase 2.4 / Phase 2.5 / Phase 2.6 / Phase 2.7 / Phase 2.8 / Phase 2.9 均已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.10。
 
 - Phase 2.1：4 份数据契约文档（learning-data-model / event-schema / state-projection / data-lifecycle）。
 - Phase 2.2：Event Store + 确定性 Projector + CLI 已实现，`src/` 与 `tests/` 已有真实代码与测试。
@@ -12,6 +12,7 @@ Phase 1 / Architecture Decision Finalization / Phase 2.1 / Phase 2.2 / Phase 2.3
 - Phase 2.6：Daily Check-in 与自适应 Planner（AvailableTime 规则、确定性评分/选择、Minimum/Standard/Deep、前置约束、plan_created/plan_replanned、planner CLI×5、docs/planner-system.md）。
 - Phase 2.7：Runtime Learning Loop 与用户学习工作流（study 模块：Task 解析/Session/Event Mapping/Result/Daily Progress；study CLI×5 + today/progress/validate-runtime；会话事件可选 session_id 契约细化；docs/study-runtime.md）。
 - Phase 2.8：User Journey / Content / Planner / Study UX Audit（validate-self-contained-runtime 21/21、content-stats --quality、Runtime Acceptance Tests、内容深度补齐：troubleshooting/common_confusion/example_sentences、Planner backlog 解析修复、progress UX 增强）。
+- Phase 2.9：Progress Intelligence（progress 模块：Overall/Domain/Module/Item、Activity、Streak、Summary、Explain、progress-stats；CLI progress/summary/progress-stats/validate-progress；today/study UX 增强；docs/progress-system.md）。
 
 ## 阶段临时 Warning（已消除）
 
@@ -29,6 +30,7 @@ Phase 1 / Architecture Decision Finalization / Phase 2.1 / Phase 2.2 / Phase 2.3
 - 计划基线：`docs/planner-system.md`（Check-in→AvailableTime→候选/评分/选择、buffer 0.9、显式 date 确定性）
 - 运行时基线：`docs/study-runtime.md`（PlanItem→Task→Content→Event→History→State→Next Plan）
 - 质量审计基线：`learning content-stats --quality` + `learning validate-self-contained-runtime`
+- Progress 基线：`docs/progress-system.md`（completion ≠ mastery、Activity/Streak/Summary 全由 History+State 派生）
 - 基础设施基线：`src/learning/`（events / store / projection / cli）、`uv run learning` 四个子命令
 - 内容基线：`docs/content-system.md`、`content/`（curriculum/tasks/items）、`uv run learning validate-content`
 
@@ -46,3 +48,4 @@ Phase 1 / Architecture Decision Finalization / Phase 2.1 / Phase 2.2 / Phase 2.3
 - Phase 2.6 检查：pytest 139 passed；planner determinism / budget / prerequisite / replan / CLI smoke 通过；governance-check 6 PASS；encoding-check 通过
 - Phase 2.7 检查：pytest 159 passed；validate-runtime 21/21；JP/LV E2E、User Journey、Rebuild、Multi-device 通过；governance-check 6 PASS；encoding-check 通过
 - Phase 2.8 检查：pytest 176 passed；validate-self-contained-runtime 21/21；content-stats --quality（0 weak / 0 missing / 0 external）；governance-check 6 PASS；encoding-check 通过
+- Phase 2.9 检查：pytest 193 passed；progress determinism / rebuild / multi-device / empty-state 通过；validate-progress OK；governance-check 6 PASS；encoding-check 通过
