@@ -26,6 +26,8 @@
 | EVID-0007 | EVID | AI | pytest 193 passed（Progress/Activity/Streak/Summary/Determinism/Rebuild/Multi-device/Empty） | Passed | DES-0007 | - | TSK-0011 | 真实命令输出 | 待确认 |
 | DES-0008 | DES | AI | docs/runtime-integrity.md | Draft | ADR-0001 | - | TSK-0012 | pytest 212 passed + integrity/doctor | 待确认 |
 | EVID-0008 | EVID | AI | pytest 212 passed（Integrity/Doctor/Crash/Plan Lifecycle/30-day/Multi-device Long-run） | Passed | DES-0008 | - | TSK-0012 | 真实命令输出 | 待确认 |
+| DES-0009 | DES | AI | docs/runtime-contract.md + docs/releases/ + VERSION | Review | ADR-0001 | - | TSK-0013 | pytest 220 passed + 全部 validation | 待确认 |
+| EVID-0009 | EVID | AI | pytest 220 passed（Release Entry / Exit Codes / JSON / Release Gate） | Passed | DES-0009 | - | TSK-0013 | 真实命令输出 | 待确认 |
 
 ## Traceability Matrix
 
@@ -67,6 +69,10 @@ EVID-0007
 DES-0008
  ↓
 EVID-0008
+ ↓
+DES-0009
+ ↓
+EVID-0009
 ```
 
 - `TSK-####` 是 Task Instance 引用，不是 Artifact ID。

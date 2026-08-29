@@ -20,6 +20,6 @@ def test_doctor_degraded_on_bad_content(repo_root, tmp_path, capsys):
     text = bad.read_text(encoding="utf-8")
     text = text.replace("formation: ", "removed: ")
     bad.write_text(text, encoding="utf-8", newline="\n")
-    assert main(["doctor", "--root", str(tmp_path)]) == 1
+    assert main(["doctor", "--root", str(tmp_path)]) == 2  # 数据一致性错误 → exit 2
     out = capsys.readouterr().out
     assert "Overall: DEGRADED" in out

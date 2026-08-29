@@ -6,7 +6,7 @@
 
 ## 当前里程碑
 
-Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3 + Phase 2.4 + Phase 2.5 + Phase 2.6 + Phase 2.7 + Phase 2.8 + Phase 2.9 + Phase 2.10（Production Readiness）已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.11。
+Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3 + Phase 2.4 + Phase 2.5 + Phase 2.6 + Phase 2.7 + Phase 2.8 + Phase 2.9 + Phase 2.10 + Phase 2.11（Productization & Release）已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.12。
 
 ## 已完成
 
@@ -26,18 +26,19 @@ Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3
 - Phase 2.8 用户旅程与质量审计（TSK-0010）：validate-self-contained-runtime（21/21 无需外部材料）；content-stats --quality 报告；Runtime Acceptance Tests（JP40/LV60/恢复×2/Replan/跨日/Multi-device）；内容深度补齐（troubleshooting/common_confusion/example_sentences/vi 完成标准）；Planner backlog 解析修复；progress/today UX 增强；pytest 176 passed。
 - Phase 2.9 Progress Intelligence（TSK-0011）：progress 模块（Overall/Domain/Module/Item、Activity、Streak、Summary、Explain、stats，全部由 History+State 派生）；CLI progress/summary/progress-stats/validate-progress；today/study start UX 增强（模块进度/条目历史）；docs/progress-system.md；pytest 193 passed。
 - Phase 2.10 产品级稳定性（TSK-0012）：integrity 模块（models/checker/rules/report）；learning integrity（--domain/--date/--strict/--json/--rebuild/--versions）与 doctor；重复完成保护；友好错误 UX；30 天长跑模拟 + 多设备长跑 + 性能 smoke；docs/runtime-integrity.md；pytest 212 passed。
+- Phase 2.11 产品化与发布基线（TSK-0013）：v0.1.0 Baseline（VERSION、docs/runtime-contract.md、docs/releases/v0.1.0.md）；CLI Exit Code 契约（0/1/2/3）与 --json（8 个命令）；README 环境安装/首次运行/进度/健康；Fresh Entry / Exit Codes / JSON 稳定性 / Release Gate 测试；pytest 220 passed。
 - 领域 profile：`.ai/profiles/japanese-learning.md`、`.ai/profiles/labview-learning.md` 已按最终架构更新。
 - 治理验证：governance-check 6 PASS；ai-health-check 0 failure、2 warning（见 `docs/quality-status.md`）；encoding-check 通过。
 
 ## 进行中
 
-无（等待用户确认 Phase 2.10 结果）。
+无（等待用户确认 Phase 2.11 结果）。
 
 ## 阻塞项
 
-- 无（等待用户确认后进入 Phase 2.11）。
+- 无（等待用户确认后进入 Phase 2.12）。
 
 ## 下一步
 
-1. 用户确认 Phase 2.10 Production Readiness 结果。
-2. 用户确认后定义 Phase 2.11 范围（Reminder 最小实现 / 可视化仪表 / 更多内容）。
+1. 用户确认 Phase 2.11 产品化与 v0.1.0 Baseline。
+2. 用户确认后定义 Phase 2.12 范围（Reminder 最小实现 / 可视化仪表 / 更多内容）。

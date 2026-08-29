@@ -2,7 +2,7 @@
 
 ## 当前状态
 
-Phase 1 / Architecture Decision Finalization / Phase 2.1 / Phase 2.2 / Phase 2.3 / Phase 2.4 / Phase 2.5 / Phase 2.6 / Phase 2.7 / Phase 2.8 / Phase 2.9 / Phase 2.10 均已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.11。
+Phase 1 / Architecture Decision Finalization / Phase 2.1 / Phase 2.2 / Phase 2.3 / Phase 2.4 / Phase 2.5 / Phase 2.6 / Phase 2.7 / Phase 2.8 / Phase 2.9 / Phase 2.10 / Phase 2.11 均已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.12。
 
 - Phase 2.1：4 份数据契约文档（learning-data-model / event-schema / state-projection / data-lifecycle）。
 - Phase 2.2：Event Store + 确定性 Projector + CLI 已实现，`src/` 与 `tests/` 已有真实代码与测试。
@@ -14,6 +14,7 @@ Phase 1 / Architecture Decision Finalization / Phase 2.1 / Phase 2.2 / Phase 2.3
 - Phase 2.8：User Journey / Content / Planner / Study UX Audit（validate-self-contained-runtime 21/21、content-stats --quality、Runtime Acceptance Tests、内容深度补齐：troubleshooting/common_confusion/example_sentences、Planner backlog 解析修复、progress UX 增强）。
 - Phase 2.9：Progress Intelligence（progress 模块：Overall/Domain/Module/Item、Activity、Streak、Summary、Explain、progress-stats；CLI progress/summary/progress-stats/validate-progress；today/study UX 增强；docs/progress-system.md）。
 - Phase 2.10：Production Readiness（integrity 模块：Event/History/State/Plan/Study/Version/Rebuild 检查；learning integrity/doctor；重复完成保护；友好错误；30 天模拟 + 多设备长跑；docs/runtime-integrity.md）。
+- Phase 2.11：Productization & Release Readiness（v0.1.0 Baseline：docs/runtime-contract.md、VERSION、docs/releases/v0.1.0.md；CLI Exit Code 0/1/2/3 契约；--json 覆盖 8 个机器命令；README 环境/首次运行/进度/健康；Fresh Entry/Exit Codes/JSON/Release Gate 测试）。
 
 ## 阶段临时 Warning（已消除）
 
@@ -33,6 +34,7 @@ Phase 1 / Architecture Decision Finalization / Phase 2.1 / Phase 2.2 / Phase 2.3
 - 质量审计基线：`learning content-stats --quality` + `learning validate-self-contained-runtime`
 - Progress 基线：`docs/progress-system.md`（completion ≠ mastery、Activity/Streak/Summary 全由 History+State 派生）
 - 完整性基线：`docs/runtime-integrity.md`（Integrity/Doctor 只读验证；rebuild 确定性检查；版本边界）
+- 发布基线：v0.1.0（`VERSION`、`docs/runtime-contract.md`、`docs/releases/v0.1.0.md`）
 - 基础设施基线：`src/learning/`（events / store / projection / cli）、`uv run learning` 四个子命令
 - 内容基线：`docs/content-system.md`、`content/`（curriculum/tasks/items）、`uv run learning validate-content`
 
@@ -52,3 +54,4 @@ Phase 1 / Architecture Decision Finalization / Phase 2.1 / Phase 2.2 / Phase 2.3
 - Phase 2.8 检查：pytest 176 passed；validate-self-contained-runtime 21/21；content-stats --quality（0 weak / 0 missing / 0 external）；governance-check 6 PASS；encoding-check 通过
 - Phase 2.9 检查：pytest 193 passed；progress determinism / rebuild / multi-device / empty-state 通过；validate-progress OK；governance-check 6 PASS；encoding-check 通过
 - Phase 2.10 检查：pytest 212 passed；integrity（含 rebuild/versions）OK；doctor HEALTHY；30 天模拟 + 多设备长跑通过；governance-check 6 PASS；encoding-check 通过
+- Phase 2.11 检查：pytest 220 passed；Exit Code / JSON / Fresh Entry / Release Gate 通过；integrity/doctor/content quality PASS；governance-check 6 PASS；encoding-check 通过

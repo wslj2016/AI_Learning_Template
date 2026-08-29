@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import os
 import socket
@@ -19,7 +20,7 @@ from .events.model import EventType, Result, Subject
 from .events.factory import EventFactory
 from .events.validator import DomainValidator, SchemaValidator, ValidationError
 from .integrity import IntegrityChecker
-from .integrity.report import render_json, render_text
+from .integrity.report import render_text
 from .planner import Planner, PlannerError, deterministic_plan_id
 from .progress import ProgressEngine
 from .projection import Projector, StateWriter
@@ -27,6 +28,16 @@ from .review.engine import ReviewEngine
 from .study import RuntimeValidator, SelfContainedRuntimeValidator, StudyEngine, StudyError
 from .store import DuplicateEventError, EventLoader, EventStore, LoadError
 from .store.loader import normalize_datetimes
+
+
+EXIT_OK = 0
+EXIT_USER_ERROR = 1
+EXIT_DATA_ERROR = 2
+EXIT_ENV_ERROR = 3
+
+
+def _emit_json(data) -> None:
+    print(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True))
 
 
 def find_repo_root(start: Path | None = None) -> Path:
@@ -209,15 +220,29 @@ def cmd_validate_content(args: argparse.Namespace) -> int:
     index = ContentLoader(root).load()
     diagnostics = ContentValidator().validate(index)
     if diagnostics:
-        for diagnostic in diagnostics:
-            print(diagnostic, file=sys.stderr)
-        print(f"FAIL: {len(diagnostics)} diagnostic(s)", file=sys.stderr)
-        return 1
+        if args.json:
+            _emit_json({"ok": False, "diagnostic_count": len(diagnostics), "diagnostics": diagnostics})
+        else:
+            for diagnostic in diagnostics:
+                print(diagnostic, file=sys.stderr)
+            print(f"FAIL: {len(diagnostics)} diagnostic(s)", file=sys.stderr)
+        return EXIT_DATA_ERROR
+    if args.json:
+        _emit_json(
+            {
+                "ok": True,
+                "curriculum_count": len(index.curricula),
+                "item_count": len(index.items),
+                "task_count": len(index.tasks),
+                "external_material_count": len(index.external_materials),
+            }
+        )
+        return EXIT_OK
     print(
         f"OK: {len(index.curricula)} curriculum, {len(index.items)} items, "
         f"{len(index.tasks)} tasks, {len(index.external_materials)} external materials"
     )
-    return 0
+    return EXIT_OK
 
 
 def cmd_list_tasks(args: argparse.Namespace) -> int:
@@ -282,10 +307,14 @@ def cmd_content_stats(args: argparse.Namespace) -> int:
     root = find_repo_root(Path(args.root) if args.root else None)
     index = ContentLoader(root).load()
     if args.quality:
-        print(ContentStats.quality_to_yaml(index))
+        data = ContentStats.compute_quality(index)
     else:
-        print(ContentStats.to_yaml(index))
-    return 0
+        data = ContentStats.compute(index)
+    if args.json:
+        _emit_json(data)
+    else:
+        yaml.safe_dump(data, sys.stdout, sort_keys=True, allow_unicode=True, default_flow_style=False)
+    return EXIT_OK
 
 
 def _build_review_engine(root: Path):
@@ -840,14 +869,12 @@ def cmd_progress_stats(args: argparse.Namespace) -> int:
     content = ContentLoader(root).load()
     events = EventLoader(root).load_all()
     engine = ProgressEngine(content, Projector().project(events), events)
-    yaml.safe_dump(
-        engine.stats(ref_date=date),
-        sys.stdout,
-        sort_keys=True,
-        allow_unicode=True,
-        default_flow_style=False,
-    )
-    return 0
+    data = engine.stats(ref_date=date)
+    if args.json:
+        _emit_json(data)
+    else:
+        yaml.safe_dump(data, sys.stdout, sort_keys=True, allow_unicode=True, default_flow_style=False)
+    return EXIT_OK
 
 
 def cmd_validate_progress(args: argparse.Namespace) -> int:
@@ -865,12 +892,18 @@ def cmd_validate_progress(args: argparse.Namespace) -> int:
             if isinstance(value, float) and value != value:
                 problems.append(f"NaN value: {key}")
     if problems:
-        for problem in problems:
-            print(problem, file=sys.stderr)
-        print(f"FAIL: {len(problems)} problem(s)", file=sys.stderr)
-        return 1
+        if args.json:
+            _emit_json({"ok": False, "problems": problems})
+        else:
+            for problem in problems:
+                print(problem, file=sys.stderr)
+            print(f"FAIL: {len(problems)} problem(s)", file=sys.stderr)
+        return EXIT_DATA_ERROR
+    if args.json:
+        _emit_json({"ok": True, "event_count": len(events), "overall_completion_ratio": stats["overall"]["completion_ratio"]})
+        return EXIT_OK
     print(f"PROGRESS OK: {len(events)} event(s), overall {stats['overall']['completion_ratio']:.1%}")
-    return 0
+    return EXIT_OK
 
 
 def cmd_integrity(args: argparse.Namespace) -> int:
@@ -878,10 +911,10 @@ def cmd_integrity(args: argparse.Namespace) -> int:
     checker = IntegrityChecker(root, domain=args.domain, date=args.date)
     report = checker.run(rebuild=args.rebuild, versions=args.versions, strict=args.strict)
     if args.json:
-        print(render_json(report))
+        _emit_json(report.to_dict())
     else:
         print(render_text(report, strict=args.strict))
-    return 0 if report.ok(strict=args.strict) else 1
+    return EXIT_OK if report.ok(strict=args.strict) else EXIT_DATA_ERROR
 
 
 def cmd_doctor(args: argparse.Namespace) -> int:
@@ -925,15 +958,26 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 
     errors = sum(1 for _, status in rows if status == "FAIL")
     warnings = sum(1 for _, status in rows if status == "WARN")
-    print("Learning Runtime Health")
-    print("-" * 28)
-    for name, status in rows:
-        print(f"{name:<18} {status}")
-    print(f"Overall: {'HEALTHY' if errors == 0 else 'DEGRADED'}")
-    if errors or warnings:
-        print(f"{errors} ERROR / {warnings} WARNING")
-        print("Run: learning integrity")
-    return 0 if errors == 0 else 1
+    overall = "HEALTHY" if errors == 0 else "DEGRADED"
+    if args.json:
+        _emit_json(
+            {
+                "overall": overall,
+                "checks": [{"name": name, "status": status} for name, status in rows],
+                "error_count": errors,
+                "warning_count": warnings,
+            }
+        )
+    else:
+        print("Learning Runtime Health")
+        print("-" * 28)
+        for name, status in rows:
+            print(f"{name:<18} {status}")
+        print(f"Overall: {overall}")
+        if errors or warnings:
+            print(f"{errors} ERROR / {warnings} WARNING")
+            print("Run: learning integrity")
+    return EXIT_OK if errors == 0 else EXIT_DATA_ERROR
 
 
 def _walk(node, prefix=""):
@@ -952,12 +996,18 @@ def cmd_validate_runtime(args: argparse.Namespace) -> int:
     content = ContentLoader(root).load()
     diagnostics = RuntimeValidator(content).validate()
     if diagnostics:
-        for diagnostic in diagnostics:
-            print(diagnostic, file=sys.stderr)
-        print(f"FAIL: {len(diagnostics)} diagnostic(s)", file=sys.stderr)
-        return 1
+        if args.json:
+            _emit_json({"ok": False, "diagnostics": diagnostics})
+        else:
+            for diagnostic in diagnostics:
+                print(diagnostic, file=sys.stderr)
+            print(f"FAIL: {len(diagnostics)} diagnostic(s)", file=sys.stderr)
+        return EXIT_DATA_ERROR
+    if args.json:
+        _emit_json({"ok": True, "executable": len(content.tasks), "total": len(content.tasks)})
+        return EXIT_OK
     print(f"RUNTIME OK: {len(content.tasks)}/{len(content.tasks)} tasks executable")
-    return 0
+    return EXIT_OK
 
 
 def cmd_validate_self_contained_runtime(args: argparse.Namespace) -> int:
@@ -965,15 +1015,21 @@ def cmd_validate_self_contained_runtime(args: argparse.Namespace) -> int:
     content = ContentLoader(root).load()
     diagnostics = SelfContainedRuntimeValidator(content).validate()
     if diagnostics:
-        for diagnostic in diagnostics:
-            print(diagnostic, file=sys.stderr)
-        print(f"FAIL: {len(diagnostics)} diagnostic(s)", file=sys.stderr)
-        return 1
+        if args.json:
+            _emit_json({"ok": False, "diagnostics": diagnostics})
+        else:
+            for diagnostic in diagnostics:
+                print(diagnostic, file=sys.stderr)
+            print(f"FAIL: {len(diagnostics)} diagnostic(s)", file=sys.stderr)
+        return EXIT_DATA_ERROR
+    if args.json:
+        _emit_json({"ok": True, "executable": len(content.tasks), "total": len(content.tasks)})
+        return EXIT_OK
     print(
         f"SELF-CONTAINED RUNTIME OK: {len(content.tasks)}/{len(content.tasks)} tasks "
         "fully executable without external material"
     )
-    return 0
+    return EXIT_OK
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -1026,6 +1082,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_validate_content = sub.add_parser("validate-content", help="validate all content")
     p_validate_content.add_argument("--root")
+    p_validate_content.add_argument("--json", action="store_true", help="JSON output")
     p_validate_content.set_defaults(func=cmd_validate_content)
 
     p_list_tasks = sub.add_parser("list-tasks", help="list learning tasks")
@@ -1046,6 +1103,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_stats = sub.add_parser("content-stats", help="deterministic content statistics")
     p_stats.add_argument("--root")
     p_stats.add_argument("--quality", action="store_true", help="extended content quality report")
+    p_stats.add_argument("--json", action="store_true", help="JSON output")
     p_stats.set_defaults(func=cmd_content_stats)
 
     p_review_due = sub.add_parser("review-due", help="list due/overdue/weak/lapsed review candidates")
@@ -1162,11 +1220,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_progress_stats = sub.add_parser("progress-stats", help="deterministic progress statistics")
     p_progress_stats.add_argument("--date")
     p_progress_stats.add_argument("--root")
+    p_progress_stats.add_argument("--json", action="store_true", help="JSON output")
     p_progress_stats.set_defaults(func=cmd_progress_stats)
 
     p_validate_progress = sub.add_parser("validate-progress", help="validate progress invariants")
     p_validate_progress.add_argument("--date")
     p_validate_progress.add_argument("--root")
+    p_validate_progress.add_argument("--json", action="store_true", help="JSON output")
     p_validate_progress.set_defaults(func=cmd_validate_progress)
 
     p_integrity = sub.add_parser("integrity", help="runtime integrity checks")
@@ -1182,10 +1242,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_doctor = sub.add_parser("doctor", help="learning runtime health")
     p_doctor.add_argument("--date")
     p_doctor.add_argument("--root")
+    p_doctor.add_argument("--json", action="store_true", help="JSON output")
     p_doctor.set_defaults(func=cmd_doctor)
 
     p_validate_runtime = sub.add_parser("validate-runtime", help="validate all tasks are executable")
     p_validate_runtime.add_argument("--root")
+    p_validate_runtime.add_argument("--json", action="store_true", help="JSON output")
     p_validate_runtime.set_defaults(func=cmd_validate_runtime)
 
     p_self_contained = sub.add_parser(
@@ -1193,6 +1255,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="validate all tasks are executable without external material",
     )
     p_self_contained.add_argument("--root")
+    p_self_contained.add_argument("--json", action="store_true", help="JSON output")
     p_self_contained.set_defaults(func=cmd_validate_self_contained_runtime)
 
     p_study.set_defaults(func=cmd_study)

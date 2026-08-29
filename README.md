@@ -55,6 +55,8 @@ uv run learning rebuild-state                     # 从 history/ 重建 state/
 - 复习系统：`docs/review-system.md`
 - 计划系统：`docs/planner-system.md`
 - 数据生命周期与追踪：`docs/data-lifecycle.md`
+- Runtime Contract：`docs/runtime-contract.md`
+- Release Notes：`docs/releases/`
 - 决策记录：`docs/decisions/`
 - 术语表：`docs/glossary.md`
 - LabVIEW 学习管理约定：`docs/labview/README.md`
@@ -75,6 +77,8 @@ Phase 2.8 已完成 User Journey / Content / Planner / Study UX Audit：`validat
 Phase 2.9 已实现 Progress Intelligence：`learning progress`（Overall/Domain/Module/Item）、`summary --days 7`、`progress-stats`、`validate-progress`、`today`/`study start` UX 增强（完成率 ≠ 掌握、Activity、Streak 均从 History+State 派生）。
 
 Phase 2.10 已实现 Production Readiness：`learning integrity`（Event/History/State/Plan/Study/Version/Rebuild 检查）、`learning doctor`（Runtime Health）、重复完成保护、友好错误、30 天长跑模拟与多设备长跑测试。
+
+Phase 2.11 已发布 **v0.1.0 Baseline**：Runtime Contract（`docs/runtime-contract.md`）、Release Notes（`docs/releases/v0.1.0.md`）、Exit Code / JSON 契约、环境安装与首次运行指南。
 
 > 声明：Japanese 为 N2-oriented 自包含课程，不声称覆盖官方 JLPT N2 全部词汇/语法；LabVIEW 为面向测量/测试工作场景的 Core Curriculum。
 
@@ -106,6 +110,76 @@ learning plan --date 2026-08-31
 ```
 
 用户无需理解 YAML / Event / UUID / State；所有学习材料由 content/ 自包含提供。
+
+## 环境要求与安装
+
+- Python **3.12**；依赖管理 **uv**（首次运行 `python -m pip install uv` 或按官方方式安装）。
+
+```text
+# 安装依赖（生成 .venv 与 uv.lock）
+uv sync
+
+# 查看版本与帮助
+uv run learning --version
+uv run learning --help
+
+# 运行测试
+uv run pytest -q
+
+# 快速健康检查
+uv run learning doctor
+```
+
+## 第一次运行
+
+### 日语（今晚 40 分钟）
+
+```text
+uv run learning checkin --date <今天> --slots evening:40:u
+uv run learning plan --date <今天> --mode standard
+uv run learning today --date <今天>
+uv run learning study start <plan_item_id>
+uv run learning study complete <plan_item_id> --session <session_id> --result correct
+uv run learning progress --date <今天>
+```
+
+### LabVIEW（今晚 60 分钟）
+
+```text
+uv run learning checkin --date <今天> --slots evening:60:c
+uv run learning plan --date <今天> --mode deep
+uv run learning today --date <今天>
+uv run learning study start <plan_item_id>
+uv run learning study complete <plan_item_id> --session <session_id> --result pass
+uv run learning progress --domain labview --date <今天>
+```
+
+## 进度与错题
+
+```text
+uv run learning progress [--domain japanese|labview] [--module <module_id>] [--explain <item>]
+uv run learning summary --days 7
+uv run learning review-mistakes
+uv run learning progress --explain <item_id|slug>
+```
+
+完成率 ≠ 掌握度：`progress` 同时显示 completed 与 mastered；弱项、到期/逾期复习均从 History + State 派生。
+
+## 系统健康
+
+```text
+uv run learning doctor                # Runtime Health（HEALTHY / DEGRADED）
+uv run learning integrity             # Event/History/State/Plan/Study 一致性
+uv run learning integrity --rebuild   # 删除 state 后重建并比对（确定性）
+uv run learning integrity --versions  # 版本兼容性
+```
+
+## 版本
+
+- 当前版本：`0.1.0`（`VERSION` / `uv run learning --version`）
+- Runtime Contract：`docs/runtime-contract.md`
+- Release Notes：`docs/releases/v0.1.0.md`
+- 范围声明：Japanese 为 N2-oriented 自包含课程；LabVIEW 为测量/测试场景 Core Curriculum（不夸大覆盖度）。
 
 ## 目录结构
 

@@ -17,6 +17,7 @@
 | 2026-08-29 | Codex | Phase 2.8：User Journey 与内容/计划/UX 质量审计（TSK-0010） | study/validation（self-contained-runtime）、content/stats（quality）、planner（backlog 修复）、study/engine（progress UX）、cli、content/**（深度补齐）、审计测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 176 passed；validate-self-contained-runtime 21/21；quality 0 weak/0 missing/0 external；governance-check 6 PASS） |
 | 2026-08-29 | Codex | Phase 2.9：Learning Experience / Progress Intelligence（TSK-0011） | progress 模块（engine.py）、cli（progress/summary/progress-stats/validate-progress + today/study UX）、docs/progress-system.md、progress 测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 193 passed；progress determinism/rebuild/multi-device/empty-state 通过；governance-check 6 PASS） |
 | 2026-08-29 | Codex | Phase 2.10：Product Readiness（TSK-0012） | integrity 模块（models/checker/rules/report）、cli（integrity/doctor/友好错误）、study/engine（重复完成保护）、docs/runtime-integrity.md、integrity/doctor/crash/plan-lifecycle/30 天模拟/多设备长跑测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 212 passed；integrity/rebuild/versions OK；doctor HEALTHY；governance-check 6 PASS） |
+| 2026-08-29 | Codex | Phase 2.11：Productization & Release Readiness（TSK-0013） | VERSION、docs/runtime-contract.md、docs/releases/（README + v0.1.0.md）、cli（Exit Code 0/1/2/3 + --json×8）、README（环境/首次运行/进度/健康/版本）、release 测试（entry/exit-codes/json/gate） | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 220 passed；Exit Code/JSON/Fresh Entry/Release Gate 通过；governance-check 6 PASS） |
 
 ## 填写规则
 
