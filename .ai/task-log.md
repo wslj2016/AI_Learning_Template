@@ -1,0 +1,15 @@
+# 任务日志
+
+每次 AI 会话结束前追加一条记录，不删除历史。
+
+| 日期 | AI 工具 | 任务 | 改动文件 | 关联 Spec/ADR | 结果 |
+| ---- | ------- | ---- | -------- | ------------- | ---- |
+| 2026-08-29 | Codex | Phase 0：AI_Project_Template 只读分析 | -（未修改原模板） | - | 完成 |
+| 2026-08-29 | Codex | Phase 1：创建 AI_Learning_Template 骨架与设计文档（TSK-0001） | 全仓库 | ADR-0001（Proposed） | 完成（governance-check 6 PASS；ai-health-check 0 failure、2 warning 见 `docs/quality-status.md`） |
+
+## 填写规则
+
+- 日期使用 YYYY-MM-DD。
+- 结果注明：完成 / 部分完成 / 阻塞 / 失败，失败需写原因。
+- 关联字段填写 Spec 或 ADR 编号，无则写“-”；如任务已创建 Task Instance Record，在任务列注明 TSK ID。
+- 任务修改架构或决策时，必须先有对应 ADR。
