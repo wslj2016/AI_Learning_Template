@@ -39,6 +39,7 @@ class MasteryState:
 @dataclass
 class ReviewState:
     item_id: str
+    domain: str | None = None
     state: str = "learning"  # new | learning | review | lapsed
     due_at: str | None = None
     interval_days: int = 0
@@ -48,10 +49,20 @@ class ReviewState:
     srs_algorithm: str = "simple_ladder"
     srs_params: dict[str, Any] = field(default_factory=lambda: {"ladder": [1, 2, 4, 7, 15, 30, 60]})
     last_review_event_id: str | None = None
+    first_review_at: str | None = None
+    last_review_at: str | None = None
+    last_grade: int | None = None
+    total_reviews: int = 0
+    total_correct: int = 0
+    total_incorrect: int = 0
+    consecutive_correct: int = 0
+    consecutive_incorrect: int = 0
+    next_review_reason: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "item_id": self.item_id,
+            "domain": self.domain,
             "state": self.state,
             "due_at": self.due_at,
             "interval_days": self.interval_days,
@@ -61,6 +72,15 @@ class ReviewState:
             "srs_algorithm": self.srs_algorithm,
             "srs_params": self.srs_params,
             "last_review_event_id": self.last_review_event_id,
+            "first_review_at": self.first_review_at,
+            "last_review_at": self.last_review_at,
+            "last_grade": self.last_grade,
+            "total_reviews": self.total_reviews,
+            "total_correct": self.total_correct,
+            "total_incorrect": self.total_incorrect,
+            "consecutive_correct": self.consecutive_correct,
+            "consecutive_incorrect": self.consecutive_incorrect,
+            "next_review_reason": self.next_review_reason,
         }
 
 

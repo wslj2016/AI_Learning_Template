@@ -250,6 +250,7 @@ stats / weakness → 次日 planner 输入（backlog / 错误率 / 完成率 →
 - SRSAlgorithm 可插拔接口；第一版使用简单算法：艾宾浩斯间隔阶梯（间隔配置化，1d → 2d → 4d → 7d → 15d → 30d → 60d 仅为默认值，非固定事实）+ 简版 SM-2；未来可接 FSRS。
 - MemoryState 统一输出：interval / ease / repetitions / lapses / stability / retrievability / next_review，并携带 srs_algorithm 与 srs_params。
 - 算法唯一输入为复习/测试事件；更换算法 = 更换投影规则重算，无需数据迁移。
+- 复习调度与错题恢复的正式定义见 `docs/review-system.md`（Phase 2.5：SimpleSRS、grade 语义、Candidate/Priority、Mistake Recovery）。
 
 ### 10.4 Check-in / Adaptive Planner / Reminder
 

@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from ..events.model import Event, EventType, Subject
+from ..review.srs import apply_review
 from .ordering import sort_events
 from .states import (
     CategoryWeakness,
@@ -126,7 +127,7 @@ class Projector:
         correct = bool(event.payload["correct"])
         category = str(event.payload.get("category") or "general")
         self._update_mastery(item_id, correct, event, mode=event.payload.get("mode"))
-        self._update_review(item_id, correct, event)
+        self._update_review(item_id, event.subject, int(event.payload["grade"]), event)
         if not correct:
             self._update_weakness(item_id, event.subject, category, event)
         self._progress(event).reviews += 1
@@ -144,9 +145,10 @@ class Projector:
             item_id = attempt["item_id"]
             correct = bool(attempt.get("correct", False))
             category = str(attempt.get("category") or "general")
+            grade = int(attempt.get("grade", 4 if correct else 1))
             self._mastery_order.setdefault(item_id, event.subject)
             self._update_mastery(item_id, correct, event, mode=attempt.get("mode"))
-            self._update_review(item_id, correct, event)
+            self._update_review(item_id, event.subject, grade, event)
             if not correct:
                 self._update_weakness(item_id, event.subject, category, event)
             daily.tests["correct"] += 1 if correct else 0
@@ -311,30 +313,20 @@ class Projector:
         setattr(mastery, "_recent", recent)
         mastery.recent_correct_rate = sum(recent) / len(recent)
 
-    def _update_review(self, item_id: str, correct: bool, event: Event) -> None:
-        review = self._reviews.setdefault(
-            item_id,
-            ReviewState(item_id=item_id, srs_params={"ladder": self.ladder}),
-        )
+    def _update_review(self, item_id: str, subject: Subject, grade: int, event: Event) -> None:
+        """Formalized SimpleSRS update (docs/review-system.md)."""
+        current = self._reviews.get(item_id)
         event_dt = datetime.fromisoformat(event.timestamp).astimezone(timezone.utc)
-        if correct:
-            if review.state in ("new", "lapsed"):
-                review.state = "learning"
-                review.repetitions = 1
-            else:
-                review.repetitions += 1
-            review.interval_days = self.ladder[
-                min(review.repetitions - 1, len(self.ladder) - 1)
-            ]
-        else:
-            review.lapses += 1
-            review.repetitions = 0
-            review.interval_days = 1
-            review.state = "lapsed"
-        review.due_at = (event_dt + timedelta(days=review.interval_days)).isoformat(
-            timespec="seconds"
+        new_state = apply_review(
+            current.to_dict() if current else None,
+            item_id=item_id,
+            domain=subject.value,
+            grade=grade,
+            timestamp=event_dt.isoformat(timespec="seconds"),
+            event_id=event.event_id,
+            ladder=self.ladder,
         )
-        review.last_review_event_id = event.event_id
+        self._reviews[item_id] = ReviewState(**new_state)
 
     def _update_weakness(
         self, item_id: str, subject: Subject, category: str, event: Event

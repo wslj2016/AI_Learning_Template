@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import shutil
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Sequence
 
@@ -15,6 +16,7 @@ from .content import ContentLoader, ContentStats, ContentValidationError, Conten
 from .events.model import EventType
 from .events.validator import DomainValidator, SchemaValidator, ValidationError
 from .projection import Projector, StateWriter
+from .review.engine import ReviewEngine
 from .store import DuplicateEventError, EventLoader, EventStore, LoadError
 from .store.loader import normalize_datetimes
 
@@ -275,6 +277,92 @@ def cmd_content_stats(args: argparse.Namespace) -> int:
     return 0
 
 
+def _build_review_engine(root: Path):
+    index = ContentLoader(root).load()
+    events = EventLoader(root).load_all()
+    projected = Projector().project(events)
+    engine = ReviewEngine(projected, index, datetime.now(timezone.utc))
+    return engine
+
+
+def _print_candidates(candidates) -> None:
+    for candidate in candidates:
+        due = candidate.due_at or "-"
+        print(
+            f"[{candidate.priority:>3} {candidate.priority_label}] "
+            f"{candidate.slug} ({candidate.domain}/{candidate.item_type}) "
+            f"state={candidate.review_state} due={due} overdue_by={candidate.overdue_by}d "
+            f"weak={candidate.weakness_level} reasons={','.join(candidate.reason)}"
+        )
+
+
+def cmd_review_due(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    engine = _build_review_engine(root)
+    candidates = engine.select_candidates(domain=args.domain, limit=args.limit)
+    _print_candidates(candidates)
+    print(f"TOTAL: {len(candidates)}")
+    return 0
+
+
+def cmd_review_item(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    index = ContentLoader(root).load()
+    item = index.items_by_slug.get(args.item) or index.items.get(args.item)
+    if item is None:
+        print(f"ERROR: item {args.item!r} not found", file=sys.stderr)
+        return 1
+    engine = _build_review_engine(root)
+    review = engine.review_state_for(item)
+    candidate = next(
+        (c for c in engine.select_candidates(include_new=True) if c.item_id == item.item_id),
+        None,
+    )
+    weakness = engine.weakness_for(item)
+    print(f"# {item.slug} ({item.domain}/{item.item_type})")
+    print(f"interval_days: {(review or {}).get('interval_days', 0)}")
+    if candidate:
+        print(f"review_state: {candidate.review_state}")
+        print(f"review_policy: {candidate.review_policy}")
+        print(f"due_at: {candidate.due_at}")
+        print(f"overdue_by: {candidate.overdue_by}")
+        print(f"last_grade: {candidate.last_grade}")
+        print(f"last_review_at: {candidate.last_review_at}")
+        print(f"lapses: {candidate.lapses}")
+        print(f"reason: {','.join(candidate.reason)}")
+        print(f"priority: {candidate.priority} ({candidate.priority_label})")
+        print(f"last_review_event_id: {candidate.last_review_event_id}")
+    else:
+        print("review_state: new")
+        print("reason: no_review_history")
+    print(f"weakness_level: {(weakness or {}).get('weakness_level', 'low')}")
+    print(f"error_count: {(weakness or {}).get('error_count', 0)}")
+    print(f"last_error_event_id: {(weakness or {}).get('last_error_event_id', '-')}")
+    return 0
+
+
+def cmd_review_mistakes(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    engine = _build_review_engine(root)
+    candidates = engine.select_candidates(domain=args.domain, limit=args.limit, mistakes_only=True)
+    _print_candidates(candidates)
+    print(f"TOTAL: {len(candidates)}")
+    return 0
+
+
+def cmd_review_stats(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    engine = _build_review_engine(root)
+    yaml.safe_dump(
+        engine.stats(domain=args.domain),
+        sys.stdout,
+        sort_keys=True,
+        allow_unicode=True,
+        default_flow_style=False,
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="learning",
@@ -345,6 +433,28 @@ def build_parser() -> argparse.ArgumentParser:
     p_stats = sub.add_parser("content-stats", help="deterministic content statistics")
     p_stats.add_argument("--root")
     p_stats.set_defaults(func=cmd_content_stats)
+
+    p_review_due = sub.add_parser("review-due", help="list due/overdue/weak/lapsed review candidates")
+    p_review_due.add_argument("--domain")
+    p_review_due.add_argument("--limit", type=int)
+    p_review_due.add_argument("--root")
+    p_review_due.set_defaults(func=cmd_review_due)
+
+    p_review_item = sub.add_parser("review-item", help="show review detail for one item")
+    p_review_item.add_argument("item")
+    p_review_item.add_argument("--root")
+    p_review_item.set_defaults(func=cmd_review_item)
+
+    p_review_mistakes = sub.add_parser("review-mistakes", help="list weak/mistake recovery candidates")
+    p_review_mistakes.add_argument("--domain")
+    p_review_mistakes.add_argument("--limit", type=int)
+    p_review_mistakes.add_argument("--root")
+    p_review_mistakes.set_defaults(func=cmd_review_mistakes)
+
+    p_review_stats = sub.add_parser("review-stats", help="deterministic review statistics")
+    p_review_stats.add_argument("--domain")
+    p_review_stats.add_argument("--root")
+    p_review_stats.set_defaults(func=cmd_review_stats)
 
     return parser
 

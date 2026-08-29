@@ -52,6 +52,7 @@ uv run learning rebuild-state                     # 从 history/ 重建 state/
 - 内容系统：`docs/content-system.md`
 - 事件契约：`docs/event-schema.md`
 - 状态投影：`docs/state-projection.md`
+- 复习系统：`docs/review-system.md`
 - 数据生命周期与追踪：`docs/data-lifecycle.md`
 - 决策记录：`docs/decisions/`
 - 术语表：`docs/glossary.md`
@@ -61,6 +62,8 @@ uv run learning rebuild-state                     # 从 history/ 重建 state/
 - 领域 Profile：`.ai/profiles/`
 
 Phase 2.3/2.4 已建立并扩充 Self-Contained Curriculum：`content/japanese/`（133 条目 / 9 模块 / 9 任务）与 `content/labview/`（45 条目 / 8 模块 / 12 任务）各含完整课程链（Goal → Curriculum → Syllabus → Content → Task），外部材料仅为可选旁路；`uv run learning validate-content` / `content-stats` / `validate-independence` 提供内容质量校验与统计。
+
+Phase 2.5 已实现 Review / SRS 引擎与错题恢复：`uv run learning review-due` / `review-item` / `review-mistakes` / `review-stats`（SimpleSRS，兼容 Phase 2.2 的 0–5 grade 量表，可重建、领域无关）。
 
 ## 目录结构
 

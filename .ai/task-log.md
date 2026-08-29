@@ -11,6 +11,7 @@
 | 2026-08-29 | Codex | Phase 2.2：Event Store + 确定性 State Projector + CLI 实现（TSK-0004） | src/learning/**、tests/**、pyproject.toml、uv.lock、scripts/build.ps1、.github/workflows/ci.yml、docs/event-store.md、docs/projector.md、治理记录 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 56 passed；build/test passed；governance-check 6 PASS；health-check 0 warning） |
 | 2026-08-29 | Codex | Phase 2.3：Self-Contained Curriculum & Learning Content System（TSK-0005） | content/**（japanese/labview/external）、src/learning/content/**、cli、docs/content-system.md、architecture/learning-data-model/spec 更新、测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 77 passed；validate-content OK；build/test passed；governance-check 6 PASS） |
 | 2026-08-29 | Codex | Phase 2.4：Curriculum Expansion & Learning Content Completion（TSK-0006） | content/**（178 条目）、content stats/validator/CLI、docs/content-system.md、learning-data-model、labview README、测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 86 passed；validate-content OK；0 orphan/0 unresolved；build/test passed；governance-check 6 PASS） |
+| 2026-08-29 | Codex | Phase 2.5：Review / SRS 引擎与错题恢复（TSK-0007） | src/learning/review/**、projection（ReviewState/SRS）、cli（review×4）、docs/review-system.md、测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 115 passed；review rebuild/multi-device/candidate determinism 通过；governance-check 6 PASS） |
 
 ## 填写规则
 

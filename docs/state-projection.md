@@ -126,3 +126,5 @@ last_review_event_id: 3f2a9c10-0000-0000-0000-000000000001
 - 为什么安排 Review？→ ReviewState `last_review_event_id` + `due_at` → SRS 规则。
 - 某次 Mastery 变化来自哪些行为？→ MasteryState `last_update_event_id` 及事件流。
 - 删除 `state/` 能否重建？→ **Yes**（本文件 §3 所有 State 均由 history 事件派生）。
+
+复习决策（Review Candidate）由 Review Engine 从 ReviewState + WeaknessState + content 派生，详见 `docs/review-system.md`。
