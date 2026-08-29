@@ -12,4 +12,4 @@
 
 | ID | 标题 | 状态 | 日期 |
 | -- | ---- | ---- | ---- |
-| 0001 | AI_Learning_Template 架构 | Proposed | 2026-08-29 |
+| 0001 | AI_Learning_Template 架构 | Accepted | 2026-08-29 |

@@ -2,7 +2,7 @@
 
 | ID | 标题 | 状态 | 作者 | 更新时间 |
 | -- | ---- | ---- | ---- | -------- |
-| 0001 | AI_Learning_Template 项目定义 | Draft | Codex | 2026-08-29 |
+| 0001 | AI_Learning_Template 项目定义 | Review | Codex | 2026-08-29 |
 
 ## 规则
 

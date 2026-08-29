@@ -7,9 +7,10 @@
 
 | Artifact ID | Type | Origin | Path | Status | Parent | Child | Task | Evidence | Human Confirm |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| REQ-0001 | REQ | HUMAN | docs/project-context.md + spec/0001-project-spec.md | Draft | - | SPEC-0001 | TSK-0001 | 待登记 | 待确认 |
-| SPEC-0001 | SPEC | AI | spec/0001-project-spec.md | Draft | REQ-0001 | DES-0001 | TSK-0001 | 待登记 | 待确认 |
-| DES-0001 | DES | AI | docs/architecture.md + docs/system-boundary.md | Draft | SPEC-0001 | - | TSK-0001 | 待登记 | 待确认 |
+| REQ-0001 | REQ | HUMAN | docs/project-context.md + spec/0001-project-spec.md | Review | - | SPEC-0001 | TSK-0001 | 待登记 | 是（2026-08-29） |
+| SPEC-0001 | SPEC | AI | spec/0001-project-spec.md | Review | REQ-0001 | ADR-0001 | TSK-0001 | 待登记 | 是（2026-08-29） |
+| DES-0001 | DES | AI | docs/architecture.md + docs/system-boundary.md | Review | SPEC-0001 | ADR-0001 | TSK-0001 | 待登记 | 是（2026-08-29） |
+| ADR-0001 | ADR | MIX | docs/decisions/0001-learning-template-architecture.md | Accepted | SPEC-0001 | - | TSK-0002 | governance/health/encoding 检查通过 | 是（2026-08-29） |
 
 ## Traceability Matrix
 
@@ -19,6 +20,8 @@ REQ-0001
 SPEC-0001
  ↓
 DES-0001
+ ↓
+ADR-0001
 ```
 
 - `TSK-####` 是 Task Instance 引用，不是 Artifact ID。

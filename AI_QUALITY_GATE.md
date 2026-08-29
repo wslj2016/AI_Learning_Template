@@ -75,7 +75,7 @@ Release 必须满足：所有 G-xxx 通过。
 
 ### Phase Exception Handling
 
-本工程为 AI_Project_Template 的实例化，模板例外已全部移除；Phase 1 阶段允许的临时 Warning 见 `docs/quality-status.md`，进入 Phase 3 前必须消除。
+本工程是独立学习系统，继承 AI_Project_Template 的治理设计思想，模板例外已全部移除；Phase 1 阶段允许的临时 Warning 见 `docs/quality-status.md`，进入 Phase 3 前必须消除。
 
 ## 9. References
 

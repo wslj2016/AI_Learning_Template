@@ -2,24 +2,31 @@
 
 ## 适用内容
 
-概念、VI 模式、实践任务。
+概念（Concept）、模式（Pattern）、VI、练习（Practice）、习题（Exercise）、项目任务（Project Task）。
 
-## 卡片模板
+## 学习管线
 
-- 概念卡：名称、定义、用途、示意图引用
-- 模式卡：模式名、适用场景、实施步骤、VI 引用
-- 实践任务卡：练习目标、验收标准、附件引用
+Understand → Follow Example → Reproduce → Modify → Independent Practice → Project Application
 
-## 测试模式
+## 内容模型
+
+- 概念：名称、定义、用途、示意图引用
+- 模式：模式名、适用场景、实施步骤、VI 引用
+- VI：结构、接口、用法、示例
+- Practice / Exercise：description、objective、difficulty、prerequisite、expected_result、evidence、completion、self_evaluation
+- 项目任务：目标、验收标准、附件引用、示例工程引用
+
+## 测试 / 练习模式
 
 - 概念卡：自评 / 选择
-- 实践任务卡：不进入选择题，进入“练习计划”，完成后自评并登记
+- Practice / Exercise：进入练习计划，完成后自评并登记证据（skill_practice_completed 事件）
+
+## Skill / Mastery
+
+- 技能掌握度由练习/测试事件派生，影响 SRS 与后续计划。
 
 ## 内容来源
 
-- `docs/labview/` 专项约定（ate-conventions、hardware-abstraction、vi-architecture）
-- LabVIEW 官方文档与个人项目经验
-
-## 附件
-
-- 卡片支持附件引用（图片、.vi 路径、说明文档），由 infrastructure 层解析为可展示内容。
+- `content/labview/`：学习内容本体。
+- `docs/labview/`：模板管理约定；现有 ATE 文档为待确认素材（见 `docs/labview/README.md`）。
+- 附件：图片、.vi、PDF、说明文档、示例工程。
