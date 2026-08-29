@@ -34,6 +34,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
       # LabVIEW 需要自托管 runner 并安装对应版本 LabVIEW 与驱动。
       - name: Resolve profile
         id: resolve

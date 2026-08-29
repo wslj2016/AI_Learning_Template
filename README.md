@@ -27,7 +27,18 @@
 2. 按 `spec/0001-project-spec.md` 确认 Project Definition。
 3. 按 `docs/system-boundary.md` 确认系统边界。
 4. 按 `docs/architecture.md` 了解整体架构（Content/History/State、Event Model、Projection、Multi-device、Planner）。
-5. 后续 Phase 按 Spec/ADR 驱动实施，先实现 Event Store、Projector 与 CLI（MVP）。
+5. Phase 2.2 已完成 Event Store、Projector 与 CLI 基础设施（MVP 核心链路已可运行）。
+
+## 基础设施 CLI
+
+```text
+uv run learning validate-event <file>             # 校验单个事件文件
+uv run learning append-event <file> [--device]    # 校验并追加到 history/
+uv run learning list-events [--type] [--date]     # 列出事件
+uv run learning rebuild-state                     # 从 history/ 重建 state/
+```
+
+实现说明见 `docs/event-store.md` 与 `docs/projector.md`。
 
 ## 文档索引
 

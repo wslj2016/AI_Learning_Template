@@ -143,7 +143,7 @@ Projector 对同实体的事件流按 §4 顺序规则处理：`supersedes_event
 - 同秒多个事件：event_id 前缀天然唯一，无需序号。
 - event_id 是否进入文件名：进入（前 8 位）——防冲突、便于调试；完整 event_id 在文件内。
 - device_id 规范化：小写字母数字与连字符。
-- 目录映射：`event_type` 即子目录名（imports / checkins / plans / sessions / reviews / tests / mistakes）。
+- 目录映射：`event_type` → 子目录名（content_imported→imports、checkin_recorded→checkins、plan_*→plans、study_session_completed→sessions、review_completed→reviews、test_completed→tests、mistake_recorded→mistakes、skill_practice_completed→skill_practices）。
 - 禁止所有设备共同修改一个大型 History 文件。
 
 ## 6. Schema Versioning

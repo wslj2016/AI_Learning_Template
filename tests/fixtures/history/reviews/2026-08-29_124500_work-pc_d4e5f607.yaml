@@ -1,0 +1,14 @@
+event_id: d4e5f607-0000-0000-0000-000000000004
+event_type: review_completed
+schema_version: 1
+timestamp: 2026-08-29T12:45:00+08:00
+device_id: work-pc
+subject: japanese
+item_id: 3f2a9c10-0000-0000-0000-000000000101
+result: failure
+payload:
+  mode: recall
+  correct: false
+  grade: 1
+  plan_item_id: 11111111-0000-0000-0000-000000000001
+  answer: かいしん

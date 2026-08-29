@@ -1,0 +1,19 @@
+event_id: a1b2c3d4-0000-0000-0000-000000000001
+event_type: checkin_recorded
+schema_version: 1
+timestamp: 2026-08-29T08:00:00+08:00
+device_id: work-pc
+subject: global
+item_id: null
+result: success
+payload:
+  date: 2026-08-29
+  slots:
+    - period: lunch
+      available_min: 20
+      certain: true
+    - period: evening
+      available_min: null
+      certain: false
+  note: 晚上可能加班
+  declared_mode: standard

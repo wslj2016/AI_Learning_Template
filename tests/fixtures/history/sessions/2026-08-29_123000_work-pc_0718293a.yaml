@@ -1,0 +1,22 @@
+event_id: 0718293a-0000-0000-0000-000000000006
+event_type: study_session_completed
+schema_version: 1
+timestamp: 2026-08-29T12:30:00+08:00
+device_id: work-pc
+subject: japanese
+item_id: 0718293a-0000-0000-0000-000000000006
+result: success
+payload:
+  session_id: 0718293a-0000-0000-0000-000000000006
+  started_at: 2026-08-29T12:00:00+08:00
+  ended_at: 2026-08-29T12:35:00+08:00
+  duration_min: 35
+  subject: japanese
+  plan_id: b2c3d4e5-0000-0000-0000-000000000002
+  item_count: 3
+  summary:
+    reviews: 2
+    tests: 0
+    practices: 0
+    correct: 1
+    incorrect: 1

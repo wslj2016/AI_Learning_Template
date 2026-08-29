@@ -1,0 +1,15 @@
+event_id: c3d4e5f6-0000-0000-0000-000000000003
+event_type: review_completed
+schema_version: 1
+timestamp: 2026-08-29T12:30:00+08:00
+device_id: work-pc
+subject: japanese
+item_id: 3f2a9c10-0000-0000-0000-000000000101
+result: success
+payload:
+  mode: quiz
+  correct: true
+  grade: 4
+  plan_item_id: 11111111-0000-0000-0000-000000000001
+  response_ms: 3200
+  content_version: 1

@@ -52,8 +52,13 @@ function Invoke-BuildStep {
             Write-Report -Name $Name -Profile $Profile -Status 'not_configured' -Message 'TODO: LabVIEW build via VI Scripting ...'
         }
         'python-automation' {
-            # TODO: replace with e.g. uv build
-            Write-Report -Name $Name -Profile $Profile -Status 'not_configured' -Message 'TODO: package build ...'
+            & uv sync --quiet 2>$null
+            & uv run python -m compileall -q src tests 2>&1 | Out-Null
+            if ($LASTEXITCODE -eq 0) {
+                Write-Report -Name $Name -Profile $Profile -Status 'passed' -Message 'uv sync + compileall OK'
+            } else {
+                Write-Report -Name $Name -Profile $Profile -Status 'failed' -Message 'compileall failed'
+            }
         }
         default {
             Write-Report -Name $Name -Profile $Profile -Status 'skipped' -Message 'No profile configured; set language_profile in config/project.yaml'
@@ -78,8 +83,12 @@ function Invoke-TestStep {
             Write-Report -Name $Name -Profile $Profile -Status 'not_configured' -Message 'TODO: run ATE self-test VIs ...'
         }
         'python-automation' {
-            # TODO: replace with e.g. uv run pytest
-            Write-Report -Name $Name -Profile $Profile -Status 'not_configured' -Message 'TODO: pytest ...'
+            $output = & uv run pytest tests -q 2>&1
+            if ($LASTEXITCODE -eq 0) {
+                Write-Report -Name $Name -Profile $Profile -Status 'passed' -Message 'pytest passed'
+            } else {
+                Write-Report -Name $Name -Profile $Profile -Status 'failed' -Message ($output | Out-String)
+            }
         }
         default {
             Write-Report -Name $Name -Profile $Profile -Status 'skipped' -Message 'No profile configured; set language_profile in config/project.yaml'

@@ -1,0 +1,22 @@
+event_id: 18293a4b-0000-0000-0000-000000000008
+event_type: skill_practice_completed
+schema_version: 1
+timestamp: 2026-08-30T20:30:00+08:00
+device_id: home-pc
+subject: labview
+item_id: 4a5b6c7d-0000-0000-0000-000000000201
+result: success
+payload:
+  practice_item_id: 4a5b6c7d-0000-0000-0000-000000000201
+  skill_id:
+    - vi-basics
+  stage: reproduce
+  outcome: pass
+  self_evaluation:
+    difficulty: 2
+    confidence: high
+    notes: 独立完成
+  evidence:
+    - type: vi
+      path: examples/led-toggle.vi
+  duration_min: 25

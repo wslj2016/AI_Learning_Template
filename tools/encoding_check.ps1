@@ -14,7 +14,7 @@
 param(
     [string]$Path = '.',
     [string[]]$Extensions = @('.md', '.yaml', '.yml', '.json', '.xml', '.txt', '.csv', '.py', '.ps1', '.bat', '.psm1'),
-    [string[]]$ExcludeDirs = @('.git', 'build', 'third_party', 'node_modules')
+    [string[]]$ExcludeDirs = @('.git', '.venv', 'venv', 'build', 'third_party', 'node_modules')
 )
 
 $ErrorActionPreference = 'Stop'
