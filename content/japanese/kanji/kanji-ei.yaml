@@ -1,0 +1,25 @@
+slug: kanji-ei
+domain: japanese
+item_type: kanji
+title: 影（エイ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 影
+onyomi: エイ
+kunyomi: かげ
+meaning: 影子；影像；影响
+jlpt_level: N2
+compounds:
+  - 影響（えいきょう）— 影响
+  - 映画（えいが）— 电影（注意 映 vs 影）
+relations:
+  - relation_type: related_to
+    target_slug: vocab-eikyo
+  - relation_type: related_to
+    target_slug: kanji-kyo
+example_vocabulary:
+  - vocab-eikyo
+common_mistakes:
+  - 「映（エイ）」是映照、放映，与「影」字形相近，注意区分。

@@ -1,0 +1,24 @@
+slug: kanji-kai
+domain: japanese
+item_type: kanji
+title: 改（カイ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 改
+onyomi: カイ
+kunyomi: あらた-める、あらた-まる
+meaning: 改；修改；革新
+jlpt_level: N2
+compounds:
+  - 改善（かいぜん）— 改善
+  - 改革（かいかく）— 改革
+relations:
+  - relation_type: related_to
+    target_slug: vocab-kaizen
+  - relation_type: related_to
+    target_slug: kanji-zen
+example_vocabulary:
+  - vocab-kaizen
+common_mistakes: []

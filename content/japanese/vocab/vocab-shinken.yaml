@@ -1,0 +1,21 @@
+slug: vocab-shinken
+domain: japanese
+item_type: vocabulary
+title: 真剣（しんけん）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 真剣
+kana: しんけん
+meaning: 认真；严肃；正经
+part_of_speech: 名詞・ナ形容詞
+jlpt_level: N2
+examples:
+  - text: 彼は真剣に勉強している。
+    translation: 他在认真地学习。
+  - text: 真剣な態度で話す。
+    translation: 以严肃的态度说话。
+relations: []
+common_mistakes:
+  - 不要与「本気（ほんき）」混用场合：真剣强调态度认真，本気强调非开玩笑。

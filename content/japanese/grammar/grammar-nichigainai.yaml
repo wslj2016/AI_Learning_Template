@@ -1,0 +1,29 @@
+slug: grammar-nichigainai
+domain: japanese
+item_type: grammar
+title: ～に違いない
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～に違いない
+meaning: 一定是…；想必是…（强烈推测）
+formation: 動詞/い形容詞普通形 ＋ に違いない；な形容詞語幹＋な ＋ に違いない；名詞＋に違いない
+usage: >
+  表达说话人根据证据做出的强烈主观推测，确信度高于「かもしれない」，
+  口语中也可用「にちがいない」。可与「きっと」呼应。
+examples:
+  - text: あの人は田中さんに違いない。
+    translation: 那个人一定是田中先生。
+  - text: こんなに遅いから、何かあったに違いない。
+    translation: 这么晚，一定是出了什么事。
+  - text: 彼女なら合格するに違いない。
+    translation: 她的话一定会合格。
+common_mistakes:
+  - 与「にすぎない」（只不过）混淆：一个是推测，一个是限定。
+jlpt_level: N2
+relations:
+  - relation_type: related_to
+    target_slug: grammar-wake-dewa-nai
+practice:
+  - 用「～に違いない」完成：門の前に鍵が落ちている。さっき誰かが（    ）。

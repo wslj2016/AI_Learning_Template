@@ -1,0 +1,106 @@
+tasks:
+  - task_id: t-jp-vocab-recall
+    domain: japanese
+    title: 词汇 Recall（日→中）
+    kind: recall_meaning
+    item_slugs:
+      - vocab-kaizen
+      - vocab-shinken
+      - vocab-sekkyokuteki
+      - vocab-kekka
+      - vocab-eikyo
+      - vocab-zoka
+      - vocab-gensho
+      - vocab-tekisetsu
+      - vocab-mendou
+      - vocab-tokui
+      - vocab-nigate
+      - vocab-tetsudau
+    event_type: review_completed
+    instructions:
+      - 看到每个词的 expression，说出读音（kana）与中文 meaning。
+      - 对每个词按 0-5 自评，>=3 记 success，<3 记 failure 并记录错词。
+    estimated_min: 10
+    self_contained: true
+    assessment:
+      question: 该词的读音与中文意思是什么？
+      expected_answer: 见各词条 kana / meaning 字段
+      evaluation_rule: self_grade 0-5，>=3 通过
+  - task_id: t-jp-kanji-recall
+    domain: japanese
+    title: 汉字 Recall（形→音）
+    kind: recall_reading
+    item_slugs:
+      - kanji-kai
+      - kanji-zen
+      - kanji-ketsu
+      - kanji-ka
+      - kanji-ei
+      - kanji-kyo
+      - kanji-zo
+      - kanji-gen
+    event_type: review_completed
+    instructions:
+      - 看到 character，说出 onyomi 与一个常见 compound 的读音。
+      - 每个汉字按 0-5 自评，>=3 记 success。
+    estimated_min: 8
+    self_contained: true
+    assessment:
+      question: 该汉字的音读与一个组词是什么？
+      expected_answer: 见各词条 onyomi / compounds 字段
+      evaluation_rule: self_grade 0-5，>=3 通过
+  - task_id: t-jp-grammar-quiz
+    domain: japanese
+    title: 语法用法判断（N2 句型）
+    kind: choose_usage
+    item_slugs:
+      - grammar-wake-dewa-nai
+      - grammar-nichigainai
+      - grammar-niyotte
+      - grammar-toshite
+      - grammar-bakaridenaku
+      - grammar-ippou
+      - grammar-monono
+      - grammar-nikagitte
+    event_type: test_completed
+    instructions:
+      - 对每个语法条目完成其 practice 小题（选择/填空）。
+      - 对照词条 usage 与 examples 检查答案，逐题记录 correct/incorrect。
+    estimated_min: 15
+    self_contained: true
+    assessment:
+      question: 该句型在句中的用法是否正确？
+      expected_answer: 各词条 practice 题的答案
+      evaluation_rule: 正确率 >= 80% 通过
+  - task_id: t-jp-reading-comprehension
+    domain: japanese
+    title: 阅读理解（短文）
+    kind: reading_comprehension
+    item_slugs:
+      - reading-shigoto-no-mail
+    event_type: test_completed
+    instructions:
+      - 阅读 text，回答 questions 中的选择题。
+      - 对照 answers 与 explanation 自评。
+    estimated_min: 12
+    self_contained: true
+    assessment:
+      question: 短文理解选择题
+      expected_answer: 见词条 answers 字段
+      evaluation_rule: 全部答对通过
+  - task_id: t-jp-listening-comprehension
+    domain: japanese
+    title: 听力理解（广播文本）
+    kind: listening_comprehension
+    item_slugs:
+      - listening-station-announcement
+    event_type: test_completed
+    instructions:
+      - 通读 transcript 模拟听力场景，回答 questions。
+      - 对照 answers 与 explanation 自评。
+    estimated_min: 10
+    self_contained: true
+    assessment:
+      question: 广播内容理解选择题
+      expected_answer: 见词条 answers 字段
+      evaluation_rule: 全部答对通过

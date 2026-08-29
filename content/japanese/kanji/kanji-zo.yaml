@@ -1,0 +1,25 @@
+slug: kanji-zo
+domain: japanese
+item_type: kanji
+title: 増（ゾウ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 増
+onyomi: ゾウ
+kunyomi: ま-す、ふ-える、ふ-やす
+meaning: 增加
+jlpt_level: N2
+compounds:
+  - 増加（ぞうか）— 增加
+  - 増える／増やす — 增加（自动/他动）
+relations:
+  - relation_type: related_to
+    target_slug: vocab-zoka
+  - relation_type: related_to
+    target_slug: kanji-gen
+example_vocabulary:
+  - vocab-zoka
+common_mistakes:
+  - 自动词「増える」与他动词「増やす」的区分。

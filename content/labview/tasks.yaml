@@ -1,0 +1,120 @@
+tasks:
+  - task_id: t-lv-concept-selfcheck
+    domain: labview
+    title: 概念自检（VI / Dataflow / 错误簇）
+    kind: concept_recall
+    item_slugs:
+      - concept-vi
+      - concept-front-panel-block-diagram
+      - concept-dataflow
+      - concept-error-cluster
+    event_type: review_completed
+    instructions:
+      - 用自己的话解释每个概念的 definition 与 why_it_matters。
+      - 逐概念自评 0-5，>=3 记 success。
+    estimated_min: 8
+    self_contained: true
+    assessment:
+      question: 能否用自己的话解释该概念？
+      expected_answer: 对照各词条 explanation / example
+      evaluation_rule: self_grade 0-5，>=3 通过
+  - task_id: t-lv-practice-vi
+    domain: labview
+    title: 创建简单 VI（相加）
+    kind: vi_build
+    item_slugs:
+      - vi-measurement
+      - practice-simple-vi
+    event_type: skill_practice_completed
+    instructions:
+      - 按 practice-simple-vi 步骤创建并运行相加 VI。
+      - 按 completion_criteria 逐项核验，提交自评与 evidence。
+    estimated_min: 20
+    self_contained: true
+    assessment:
+      question: 相加 VI 是否满足完成标准？
+      expected_answer: 输入 3+5 显示 8
+      evaluation_rule: completion_criteria 全部满足
+  - task_id: t-lv-practice-loop
+    domain: labview
+    title: 循环与移位寄存器（累加 + 求和练习）
+    kind: loop_practice
+    item_slugs:
+      - practice-while-loop
+      - exercise-loop-sum
+    event_type: skill_practice_completed
+    instructions:
+      - 完成 practice-while-loop 后，完成 exercise-loop-sum。
+      - 验证 N=1/10/100 的输出。
+    estimated_min: 25
+    self_contained: true
+    assessment:
+      question: 求和结果是否正确？
+      expected_answer: N=10 → 55
+      evaluation_rule: 三个测试值全部正确
+  - task_id: t-lv-practice-error
+    domain: labview
+    title: 错误处理（实现 + 传播练习）
+    kind: error_handling
+    item_slugs:
+      - practice-error-handling
+      - exercise-error-propagation
+    event_type: skill_practice_completed
+    instructions:
+      - 完成 practice-error-handling，再完成 exercise-error-propagation。
+      - 用注入错误验证后续步骤被跳过。
+    estimated_min: 25
+    self_contained: true
+    assessment:
+      question: 错误传播是否按预期工作？
+      expected_answer: 注入错误后第二步骤跳过
+      evaluation_rule: 观察执行标记
+  - task_id: t-lv-practice-state-machine
+    domain: labview
+    title: 状态机模式（三状态）
+    kind: state_machine
+    item_slugs:
+      - pattern-state-machine
+      - practice-state-machine
+    event_type: skill_practice_completed
+    instructions:
+      - 阅读 pattern-state-machine 的结构说明。
+      - 按 practice-state-machine 实现 Initialize→Wait→Stop。
+    estimated_min: 30
+    self_contained: true
+    assessment:
+      question: 状态迁移是否按枚举顺序工作？
+      expected_answer: Initialize→Wait→Stop
+      evaluation_rule: 迁移表核验
+  - task_id: t-lv-project-measurement
+    domain: labview
+    title: 小型测量 VI 项目
+    kind: project_task
+    item_slugs:
+      - project-measurement-vi
+    event_type: skill_practice_completed
+    instructions:
+      - 按 project-measurement-vi 的 steps 构建 VI。
+      - 对照 acceptance_criteria 逐项自检并提交 evidence。
+    estimated_min: 45
+    self_contained: true
+    assessment:
+      question: 项目是否满足全部验收标准？
+      expected_answer: 读值/显示/报告/错误处理均可用
+      evaluation_rule: acceptance_criteria 全部满足
+  - task_id: t-lv-practice-daq
+    domain: labview
+    title: 读取一个测量值（DAQ）
+    kind: measurement_practice
+    item_slugs:
+      - practice-read-measurement
+    event_type: skill_practice_completed
+    instructions:
+      - 按 practice-read-measurement 读取一个测量值并显示。
+      - 无硬件时使用模拟输入完成，有硬件时使用 DAQmx。
+    estimated_min: 20
+    self_contained: true
+    assessment:
+      question: 测量值是否被正确读取并显示？
+      expected_answer: 指示器显示读数且错误簇正常
+      evaluation_rule: completion_criteria 全部满足

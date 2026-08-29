@@ -58,6 +58,14 @@ AI_Learning_Template/
 
 详细数据契约见 `docs/learning-data-model.md`、`docs/event-schema.md`、`docs/state-projection.md`、`docs/data-lifecycle.md`。
 
+### 3.1 Self-Contained Curriculum 原则
+
+- 每个受支持的学习领域必须独立提供完成既定目标所需的核心大纲、课程结构、学习内容与学习任务（`content/`），用户无需自行购买教材、搜索网页或准备资料即可执行系统安排的学习任务。
+- 外部教材、网页、课程、PDF、视频与用户材料属于 **Optional External Materials**：可以补充、扩展、替换部分核心内容，但绝不是 Core Learning System 正常工作的前置条件。
+- Planner 只从 Curriculum + Learning Content + Learning Task 中选择与调度，不负责创造课程、生成核心内容或搜索学习材料。
+- 层级：Learning Goal → Curriculum → Syllabus/Learning Path → Learning Content → Learning Task → Planner → Learning Activity → Event → History → Projector → State。
+- 具体模型与文件结构见 `docs/content-system.md`。
+
 ## 4. Event Model
 
 ### 4.1 Event Envelope

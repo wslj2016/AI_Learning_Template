@@ -24,6 +24,8 @@
 - REQ-0010：CLI（checkin / plan / review / test / practice / stats / import / remind）。
 - REQ-0011：Multi-device Git 同步（Work/Home 对等、无 Master、不共同维护大型可变状态文件）。
 - REQ-0012：Local-first / Offline-capable（无网络可学习、测试、记录、生成计划；网络仅用于 Git 同步）。
+- REQ-0013：Self-Contained Curriculum（每个领域独立提供 Learning Goal → Curriculum → Syllabus → Learning Content → Learning Task 的最小课程链；不依赖 External Material 才能 validate / load / plan / execute）。
+- REQ-0014：Content 校验与任务映射（Schema + Semantic 校验、item→task 引用完整性、Content/Curriculum 版本化、复用既有 Event Types）。
 
 ## 验收标准
 
@@ -34,6 +36,8 @@
 - [ ] MVP：SRS 算法接口支持至少两种实现并可切换（换算法 = 重投影）。
 - [ ] MVP：Planner 支持三档模式与当天 Re-plan；Backlog / 错误率影响新卡量且受上下限约束。
 - [ ] MVP：离线（无网络）可完成基本学习流程。
+- [ ] MVP：Japanese 与 LabVIEW Core Curriculum 在无任何 External Material 时可验证、加载并可执行任务。
+- [ ] MVP：Content → Task → Event → History → State 的 Japanese 与 LabVIEW 两条 E2E 学习闭环通过。
 
 ## 范围
 

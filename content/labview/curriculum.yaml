@@ -1,0 +1,71 @@
+curriculum_id: labview-core
+domain: labview
+goal: 独立掌握 LabVIEW 编程基础与简单测量/测试应用能力（面向测量与测试工作场景）
+title: LabVIEW 核心课程（测量/测试方向）
+description: >
+  自包含的 LabVIEW 核心课程：从编程基础、VI 基础、数据流、循环/结构、
+  错误处理到设计模式与简单测量应用。全部内容自带解释、示例与练习任务，
+  不依赖外部教程；docs/labview/ 中的 ATE 约定仅作参考（Optional）。
+version: 1
+prerequisites: []
+completion_criteria:
+  - 概念自检通过（Virtual Instrument / Dataflow / 前面板/程序框图 / 错误簇）
+  - 完成循环、错误处理练习并满足完成标准
+  - 完成小型测量 VI 项目任务并通过验收标准
+modules:
+  - module_id: labview-fundamentals
+    title: Programming Fundamentals
+    objective: 理解 VI、前面板/程序框图与数据流的基础概念
+    order: 1
+    prerequisite_modules: []
+    items:
+      - concept-vi
+      - concept-front-panel-block-diagram
+      - concept-dataflow
+  - module_id: labview-vi-basics
+    title: VI Basics
+    objective: 能创建简单 VI，放置控件/指示器并连线
+    order: 2
+    prerequisite_modules: [labview-fundamentals]
+    items:
+      - vi-measurement
+      - practice-simple-vi
+  - module_id: labview-structures
+    title: Structures & Loops
+    objective: 掌握 While/For 循环与移位寄存器，完成循环练习
+    order: 3
+    prerequisite_modules: [labview-vi-basics]
+    items:
+      - practice-while-loop
+      - exercise-loop-sum
+  - module_id: labview-error-handling
+    title: Error Handling
+    objective: 理解错误簇与 error in/error out 约定，实现错误传播
+    order: 4
+    prerequisite_modules: [labview-structures]
+    items:
+      - concept-error-cluster
+      - practice-error-handling
+      - exercise-error-propagation
+  - module_id: labview-patterns
+    title: Design Patterns
+    objective: 掌握状态机模式并在简单场景中实现
+    order: 5
+    prerequisite_modules: [labview-error-handling]
+    items:
+      - pattern-state-machine
+      - practice-state-machine
+  - module_id: labview-daq
+    title: Data Acquisition Basics
+    objective: 能读取一个测量值并在前面板显示
+    order: 6
+    prerequisite_modules: [labview-patterns]
+    items:
+      - practice-read-measurement
+  - module_id: labview-project-practice
+    title: Project Practice
+    objective: 完成一个小型测量 VI 项目任务（读值、显示、生成报告）
+    order: 7
+    prerequisite_modules: [labview-daq]
+    items:
+      - project-measurement-vi

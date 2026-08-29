@@ -1,0 +1,20 @@
+slug: concept-front-panel-block-diagram
+domain: labview
+item_type: concept
+title: 前面板与程序框图
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: 前面板（Front Panel）是 VI 的用户界面；程序框图（Block Diagram）是 VI 的图形化代码。
+why_it_matters: 知道“哪个对象放在哪一层面板”是 LabVIEW 学习中最常见的困惑来源。
+explanation: >
+  前面板上的控件/指示器会在框图中生成对应端子；框图上的函数与结构不会出现在前面板。
+  双击框图端子可跳回前面板对象。数据流方向决定连线的“源→目标”。
+example: 数值控件在框图中是带实心细边的端子；数值指示器是带粗边的端子。
+common_mistakes:
+  - 把函数拖到前面板或把控件当指示器使用，导致端子方向错误。
+related_concepts:
+  - concept-vi
+  - concept-dataflow
+practice: 在 practice-simple-vi 中同时观察前面板与框图。

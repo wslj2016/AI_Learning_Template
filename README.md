@@ -49,6 +49,7 @@ uv run learning rebuild-state                     # 从 history/ 重建 state/
 - 系统边界：`docs/system-boundary.md`
 - 架构：`docs/architecture.md`
 - 数据模型：`docs/learning-data-model.md`
+- 内容系统：`docs/content-system.md`
 - 事件契约：`docs/event-schema.md`
 - 状态投影：`docs/state-projection.md`
 - 数据生命周期与追踪：`docs/data-lifecycle.md`
@@ -58,6 +59,8 @@ uv run learning rebuild-state                     # 从 history/ 重建 state/
 - Spec：`spec/`
 - Artifact Registry：`artifacts/`
 - 领域 Profile：`.ai/profiles/`
+
+Phase 2.3 已建立 Self-Contained Curriculum：`content/japanese/`（JLPT N2：词汇/汉字/语法/阅读/听力）与 `content/labview/`（概念/模式/VI/练习/习题/项目）各含完整课程链（Goal → Curriculum → Syllabus → Content → Task），外部材料仅为可选旁路。
 
 ## 目录结构
 

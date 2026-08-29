@@ -1,0 +1,29 @@
+slug: grammar-monono
+domain: japanese
+item_type: grammar
+title: ～ものの
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～ものの
+meaning: 虽然…但是…
+formation: 動詞/い形容詞普通形 ＋ ものの；な形容詞語幹＋な ＋ ものの；名詞＋の ＋ ものの
+usage: >
+  承认前项事实，但后项结果与前项预期相反。多用于书面/正式场合，
+  与「が／けど」类似，但含有“事实如此，却…”的遗憾或转折语气。
+examples:
+  - text: 約束したものの、行けなくなった。
+    translation: 虽然约好了，却去不了了。
+  - text: 買ったものの、一度も使っていない。
+    translation: 虽然买了，却一次也没用。
+  - text: 難しいものの、やりがいがある。
+    translation: 虽然难，但值得做。
+common_mistakes:
+  - 与「のに」区别：ものの后项是客观事实，のに后项带强烈不满/意外语气。
+jlpt_level: N2
+relations:
+  - relation_type: related_to
+    target_slug: grammar-nikagitte
+practice:
+  - 用「～ものの」完成：「辞書を買った（    ）、ほとんど使っていない。」

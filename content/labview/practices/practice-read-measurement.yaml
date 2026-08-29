@@ -1,0 +1,24 @@
+slug: practice-read-measurement
+domain: labview
+item_type: practice
+title: 读取一个测量值
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 用 DAQmx（或模拟输入）读取一个测量值并显示
+difficulty: 4
+prerequisites:
+  - practice-state-machine
+expected_result: 前面板显示读取到的测量值（真实硬件或模拟值）
+completion_criteria:
+  - 使用 DAQmx Read 或模拟输入源
+  - 错误簇正确连线
+  - 数值指示器显示测量值
+instructions:
+  - 有硬件时：放置 DAQmx Create Channel → Read → 指示器；无硬件时用前面板数值控件模拟输入。
+  - 连接错误簇并显示错误。
+  - 运行并记录读数。
+self_evaluation:
+  question: 能否解释 DAQmx 采集流程（创建通道→读取→清理）？
+  scale: 0-5

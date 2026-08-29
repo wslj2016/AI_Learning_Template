@@ -6,7 +6,7 @@
 
 ## 当前里程碑
 
-Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2（Event Store & Deterministic State Projector）已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.3。
+Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3（Self-Contained Curriculum）已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.4。
 
 ## 已完成
 
@@ -18,18 +18,19 @@ Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2（Event Sto
 - Architecture Finalization（TSK-0002）：按用户确认的最终架构修订架构/边界/Spec/ADR-0001（Accepted）；明确 content/history/state 职责、Event Model、State Projection、Multi-device 对等、第一版无 SQLite。
 - Phase 2.1 数据契约设计（TSK-0003）：产出 `docs/learning-data-model.md`、`docs/event-schema.md`、`docs/state-projection.md`、`docs/data-lifecycle.md`；定义 Content/Japanese/LabVIEW 模型、Event Envelope 与 10 事件 payload 契约、确定性排序与文件布局、Schema Versioning、Mastery/Weakness/Review 投影、Planner/Check-in 模型与 Traceability。
 - Phase 2.2 基础设施实现（TSK-0004）：`src/learning/`（events/store/projection/cli）；Event Store 原子追加与重复检测、Loader 严格诊断、确定性排序、7 类 State 投影、rebuild-state；CLI validate/append/list/rebuild；pytest 56 passed；build/test 报告 passed（原 2 个 Warning 已消除）。
+- Phase 2.3 内容系统（TSK-0005）：Self-Contained Curriculum 原则落地；content 模块（Loader + Schema/Semantic Validator + 5 个 CLI 命令）；Japanese JLPT N2 课程（30 条目）与 LabVIEW Core 课程（14 条目）共 12 个 Learning Tasks；外部材料仅元数据；pytest 77 passed。
 - 领域 profile：`.ai/profiles/japanese-learning.md`、`.ai/profiles/labview-learning.md` 已按最终架构更新。
 - 治理验证：governance-check 6 PASS；ai-health-check 0 failure、2 warning（见 `docs/quality-status.md`）；encoding-check 通过。
 
 ## 进行中
 
-无（等待用户确认 Phase 2.2 结果）。
+无（等待用户确认 Phase 2.3 结果）。
 
 ## 阻塞项
 
-- 无（等待用户确认后进入 Phase 2.3）。
+- 无（等待用户确认后进入 Phase 2.4）。
 
 ## 下一步
 
-1. 用户确认 Phase 2.2 基础设施结果。
-2. 用户确认后定义 Phase 2.3 范围（内容种子 / SRS / Planner / CLI 扩展）。
+1. 用户确认 Phase 2.3 内容系统结果。
+2. 用户确认后定义 Phase 2.4 范围（SRS / Planner / 更多内容种子 / CLI 扩展）。

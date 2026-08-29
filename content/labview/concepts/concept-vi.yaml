@@ -1,0 +1,20 @@
+slug: concept-vi
+domain: labview
+item_type: concept
+title: Virtual Instrument（VI）
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: VI 是 LabVIEW 的程序单元，由前面板（Front Panel）与程序框图（Block Diagram）组成。
+why_it_matters: 理解 VI 的组成是 LabVIEW 一切工作的起点；一个 VI 既可以作为独立程序，也可以作为子 VI 被其他 VI 调用。
+explanation: >
+  前面板是用户界面，放置控件（输入）与指示器（输出）；
+  程序框图是代码区域，放置函数与连线。数据从控件流入框图，经处理后在指示器输出。
+example: 一个“加法 VI”：前面板放置两个数值控件和一个数值指示器，框图中用「加」函数连接。
+common_mistakes:
+  - 混淆控件（Control，输入）与指示器（Indicator，输出）的端子方向。
+  - 忘记保存为子 VI 时设置好图标/连线板，导致调用困难。
+related_concepts:
+  - concept-front-panel-block-diagram
+practice: 创建第一个简单 VI（见 practice-simple-vi）。

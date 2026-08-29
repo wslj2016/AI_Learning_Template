@@ -1,0 +1,29 @@
+slug: grammar-nikagitte
+domain: japanese
+item_type: grammar
+title: ～に限って
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～に限って
+meaning: 偏偏…；仅限于…（常带“偏偏在…时候出问题”语气）
+formation: 名詞 ＋ に限って
+usage: >
+  两种用法：①偏偏（在某个特定场合/日子发生不好的事，带抱怨语气）；
+  ②表示限定“仅限于…”。第①义最常考。
+examples:
+  - text: 大事な日に限って、電車が遅れる。
+    translation: 偏偏在重要的日子，电车就晚点。
+  - text: 今日に限って雨が降るなんて。
+    translation: 偏偏今天下雨。
+  - text: この商品は期間限定で、今日に限って半額だ。
+    translation: 这个商品限时，仅今天半价。
+common_mistakes:
+  - 与「に限らず」（不仅…也…）相反，注意不要混淆。
+jlpt_level: N2
+relations:
+  - relation_type: related_to
+    target_slug: grammar-monono
+practice:
+  - 选择：出かけようとした時（a. に限って b. に限らず）雨が降り出した。

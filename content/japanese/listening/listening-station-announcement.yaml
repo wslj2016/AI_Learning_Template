@@ -1,0 +1,44 @@
+slug: listening-station-announcement
+domain: japanese
+item_type: listening
+title: 駅のアナウンス
+content_version: 1
+status: active
+source:
+  type: synthetic
+level: N2
+learning_objective: 听懂车站广播中的延误信息与换乘指引
+audio_ref:
+  type: optional_placeholder
+  note: 暂无真实音频；核心学习使用 transcript 文本
+transcript: |
+  お知らせいたします。本日は強風のため、中央線は全線で最大三十分の遅れが
+  出ております。ご利用のお客様には大変ご迷惑をおかけしております。
+
+  また、新宿駅で人身事故のため、快速列車は各駅に停車いたします。
+  急いでいらっしゃるお客様は、お時間に余裕を持ってご利用ください。
+questions:
+  - id: q1
+    question: 中央線が遅れている理由は何か。
+    options:
+      - 大雨のため
+      - 強風のため
+      - 人身事故のため
+    expected: 2
+  - id: q2
+    question: 快速列車はどうなると言っているか。
+    options:
+      - 運転を中止する
+      - 各駅に停車する
+      - 時間通りに走る
+    expected: 2
+answers:
+  q1: 2
+  q2: 2
+explanation: |
+  q1：广播开头「強風のため、中央線は全線で最大三十分の遅れが出ております」，
+  原因是强风（选项2）。
+  q2：后段「快速列車は各駅に停車いたします」，即变为每站停车（选项2）。
+relations: []
+common_mistakes:
+  - 不要把「人身事故」误听成延误原因——延误原因是强风，事故是快速列车停车的原因。

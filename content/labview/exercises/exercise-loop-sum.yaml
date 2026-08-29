@@ -1,0 +1,26 @@
+slug: exercise-loop-sum
+domain: labview
+item_type: exercise
+title: 循环求和练习
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 用 While 循环 + 移位寄存器计算 1..N 的和
+inputs:
+  - N（数值控件，>=1）
+outputs:
+  - sum（数值指示器）
+goal: 用户输入 N 后，程序输出 1+2+…+N 的和
+constraints:
+  - 必须使用 While 循环与移位寄存器
+  - 不可以使用公式节点或数组求和捷径（练习数据流）
+expected_output: N=10 时输出 55
+completion_criteria:
+  - N=1 → 1；N=10 → 55；N=100 → 5050
+hints:
+  - 移位寄存器保存当前累计值与计数器。
+  - 当计数器 > N 时停止循环。
+evaluation:
+  question: 结果是否满足 1..N 求和？
+  rule: 三个测试值全部正确

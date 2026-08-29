@@ -1,0 +1,26 @@
+# Optional External Materials：仅元数据，不作为 Core Curriculum 前置条件。
+materials:
+  - material_id: ext-jlpt-sample
+    type: official_reference
+    title: JLPT 官方样题（N2）
+    ref: https://www.jlpt.jp/samples/sample12.html
+    note: 可选：用于模拟真实考试题型
+    domains: [japanese]
+  - material_id: ext-genki
+    type: book
+    title: 日语教材（如 Genki / 大家的日语）
+    ref: ""
+    note: 可选补充练习；Core Content 已自包含
+    domains: [japanese]
+  - material_id: ext-ni-labview-manual
+    type: official_documentation
+    title: NI LabVIEW 用户手册 / Core 1 课程
+    ref: https://www.ni.com/docs
+    note: 可选：官方参考，不替代 Core Content
+    domains: [labview]
+  - material_id: ext-ate-conventions
+    type: company_document
+    title: 工作项目 LabVIEW ATE 约定（docs/labview/）
+    ref: docs/labview/
+    note: 可选参考；Core 内容中的错误处理/命名约定与之对齐
+    domains: [labview]

@@ -1,0 +1,25 @@
+slug: vocab-kekka
+domain: japanese
+item_type: vocabulary
+title: 結果（けっか）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 結果
+kana: けっか
+meaning: 结果；后果
+part_of_speech: 名詞
+jlpt_level: N2
+examples:
+  - text: 試験の結果を聞く。
+    translation: 打听考试结果。
+  - text: 努力した結果、合格した。
+    translation: 努力的结果，及格了。
+relations:
+  - relation_type: related_to
+    target_slug: kanji-ketsu
+  - relation_type: related_to
+    target_slug: kanji-ka
+common_mistakes:
+  - 「結果」指结果本身，「原因（げんいん）」指原因，注意因果方向。

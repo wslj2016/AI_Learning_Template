@@ -1,0 +1,29 @@
+slug: grammar-toshite
+domain: japanese
+item_type: grammar
+title: ～として
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～として
+meaning: 作为…；以…身份
+formation: 名詞 ＋ として／としての＋名詞
+usage: >
+  表示身份、立场、资格；也可表示“把…当作…”（～を～として）。
+  强调身份时常用「としての」修饰名词。
+examples:
+  - text: 留学生として日本に来た。
+    translation: 作为留学生来到了日本。
+  - text: これは私個人の意見として言っている。
+    translation: 这是作为我个人意见来说的。
+  - text: 経験者としてのアドバイスだ。
+    translation: 这是作为过来人的建议。
+common_mistakes:
+  - 与「にとって」（从…角度来看）区别：として是身份/立场，にとって是评价角度。
+jlpt_level: N2
+relations:
+  - relation_type: related_to
+    target_slug: grammar-niyotte
+practice:
+  - 填空：彼は会社の代表（    ）会議に出席した。

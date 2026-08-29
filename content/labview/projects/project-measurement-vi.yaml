@@ -1,0 +1,21 @@
+slug: project-measurement-vi
+domain: labview
+item_type: project_task
+title: 小型测量 VI 项目任务
+content_version: 1
+status: active
+source:
+  type: synthetic
+goal: 构建一个“读取电压 → 显示 → 生成简单报告”的小型测量 VI
+acceptance_criteria:
+  - VI 具有 error in/error out 簇且不吞错误
+  - 显示测量值与时间戳
+  - 点击保存后生成文本报告文件（含测量值与时间）
+  - 状态机或简单顺序均可，但流程清晰
+steps:
+  - 基于 vi-measurement 模板构建前面板（显示、保存按钮、错误指示）。
+  - 读入测量值（模拟控件或 DAQmx）。
+  - 保存报告：写入文件（Write to Text File），路径可配置。
+  - 用错误簇串联所有步骤并验证错误传播。
+  - 完成自评与完成标准核验。
+attachments: []

@@ -1,0 +1,73 @@
+curriculum_id: jlpt-n2-japanese
+domain: japanese
+goal: 通过 JLPT N2：具备日常生活与社会场景所需的词汇、汉字、语法、阅读与听力能力
+title: JLPT N2 核心课程
+description: >
+  自包含的 N2 导向核心课程。每个模块都提供 Core Content 与 Learning Tasks，
+  用户不需要额外教材即可完成本课程的学习与练习；外部资料仅作为可选补充。
+version: 1
+prerequisites: []
+completion_criteria:
+  - 各模块核心任务完成（词汇/汉字 Recall、语法与阅读/听力测试）
+  - 语法与阅读/听力任务达到 self_grade >= 4 或测试正确率 >= 80%
+modules:
+  - module_id: n2-vocabulary
+    title: N2 Vocabulary
+    objective: 掌握核心 N2 词汇的读音、意义与基本用法
+    order: 1
+    prerequisite_modules: []
+    items:
+      - vocab-kaizen
+      - vocab-shinken
+      - vocab-sekkyokuteki
+      - vocab-kekka
+      - vocab-eikyo
+      - vocab-zoka
+      - vocab-gensho
+      - vocab-tekisetsu
+      - vocab-mendou
+      - vocab-tokui
+      - vocab-nigate
+      - vocab-tetsudau
+  - module_id: n2-kanji
+    title: N2 Kanji
+    objective: 掌握核心 N2 汉字的音读、训读与常见组词
+    order: 2
+    prerequisite_modules: [n2-vocabulary]
+    items:
+      - kanji-kai
+      - kanji-zen
+      - kanji-ketsu
+      - kanji-ka
+      - kanji-ei
+      - kanji-kyo
+      - kanji-zo
+      - kanji-gen
+  - module_id: n2-grammar
+    title: N2 Grammar
+    objective: 掌握高频 N2 语法句型的意义、接续与用法，并完成用法判断练习
+    order: 3
+    prerequisite_modules: [n2-kanji]
+    items:
+      - grammar-wake-dewa-nai
+      - grammar-nichigainai
+      - grammar-niyotte
+      - grammar-toshite
+      - grammar-bakaridenaku
+      - grammar-ippou
+      - grammar-monono
+      - grammar-nikagitte
+  - module_id: n2-reading
+    title: N2 Reading
+    objective: 能阅读并理解日常与商务场景短文，回答理解题
+    order: 4
+    prerequisite_modules: [n2-grammar]
+    items:
+      - reading-shigoto-no-mail
+  - module_id: n2-listening
+    title: N2 Listening
+    objective: 能听懂公共场景广播/说明并抓住关键信息
+    order: 5
+    prerequisite_modules: [n2-reading]
+    items:
+      - listening-station-announcement

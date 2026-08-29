@@ -1,0 +1,29 @@
+slug: grammar-wake-dewa-nai
+domain: japanese
+item_type: grammar
+title: ～わけではない
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～わけではない
+meaning: 并不是…；并非…（部分否定）
+formation: 動詞/い形容詞普通形 ＋ わけではない；な形容詞語幹＋な ＋ わけではない；名詞＋の ＋ わけではない
+usage: >
+  用于部分否定：并非完全否定，而是“不完全是那样/也有例外”。
+  常与「必ずしも」「別に」等呼应，表达“虽然不完全，但存在例外”的语气。
+examples:
+  - text: 日本語ができるわけではない。少し話せるだけだ。
+    translation: 并不是会日语，只是会说一点。
+  - text: この店はいつも安いわけではない。
+    translation: 这家店并不总是便宜。
+  - text: 好きで留学したわけではない。
+    translation: 并不是因为喜欢才去留学的。
+common_mistakes:
+  - 与「わけがない」（不可能）混淆：わけではない是部分否定，わけがない是完全不可能。
+jlpt_level: N2
+relations:
+  - relation_type: related_to
+    target_slug: grammar-nichigainai
+practice:
+  - 用「～わけではない」改写“不是不喜欢日本料理”：「日本料理が嫌いな（    ）」。

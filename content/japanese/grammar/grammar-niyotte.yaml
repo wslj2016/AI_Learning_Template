@@ -1,0 +1,29 @@
+slug: grammar-niyotte
+domain: japanese
+item_type: grammar
+title: ～によって
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～によって（は）
+meaning: 根据…；因…而异；通过…；被…（被动主体）
+formation: 名詞 ＋ によって／によっては
+usage: >
+  三种主要用法：①根据情况/方法不同而结果不同（によっては带“有时/个别”含义）；
+  ②表示手段、方式（等同于「で」）；③表示被动句的动作主体（书面语）。
+examples:
+  - text: 人によって考え方が違う。
+    translation: 想法因人而异。
+  - text: この薬は医者によって処方される。
+    translation: 这种药由医生开处方。
+  - text: 天気によっては中止になることもある。
+    translation: 根据天气情况，有时会中止。
+common_mistakes:
+  - 第①义与「によって違う」固定搭配常用；「によっては」表达个别/例外情形。
+jlpt_level: N2
+relations:
+  - relation_type: related_to
+    target_slug: grammar-toshite
+practice:
+  - 选择：国の習慣は国（a. にとって b. によって c. に対して）違う。

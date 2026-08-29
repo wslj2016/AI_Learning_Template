@@ -1,0 +1,29 @@
+slug: grammar-ippou
+domain: japanese
+item_type: grammar
+title: ～一方（で）
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～一方（で）
+meaning: 一方面…另一方面…；与…相反
+formation: 動詞/い形容詞普通形 ＋ 一方で；な形容詞語幹＋な ＋ 一方で；名詞＋の ＋ 一方で
+usage: >
+  表示对比：同一主体或两个事物同时存在两个相反/不同的侧面。
+  也可表示“越来越…（～一方だ）”但那是另一句型，注意区分。
+examples:
+  - text: 都市では人口が増える一方で、田舎では減っている。
+    translation: 城市人口在增加，而农村在减少。
+  - text: 彼は厳しい一方で、優しいところもある。
+    translation: 他一方面严厉，另一方面也有温柔之处。
+  - text: この会社は売上を伸ばす一方、利益が減っている。
+    translation: 这家公司销售额增长，但利润却在下降。
+common_mistakes:
+  - 「～一方だ」表示持续变化（不断增加），与「～一方で」对比句型不同。
+jlpt_level: N2
+relations:
+  - relation_type: related_to
+    target_slug: grammar-bakaridenaku
+practice:
+  - 判断：下面哪句是“持续变化”用法？（a. 値段が上がる一方だ b. 値段が上がる一方で、質も上がる）

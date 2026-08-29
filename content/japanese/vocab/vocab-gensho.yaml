@@ -1,0 +1,20 @@
+slug: vocab-gensho
+domain: japanese
+item_type: vocabulary
+title: 減少（げんしょう）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 減少
+kana: げんしょう
+meaning: 减少；下降
+part_of_speech: 名詞・スル動詞
+jlpt_level: N2
+examples:
+  - text: 交通事故が減少した。
+    translation: 交通事故减少了。
+relations:
+  - relation_type: related_to
+    target_slug: kanji-gen
+common_mistakes: []

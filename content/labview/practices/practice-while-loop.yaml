@@ -1,0 +1,25 @@
+slug: practice-while-loop
+domain: labview
+item_type: practice
+title: 使用 While 循环与移位寄存器
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 用 While 循环 + 移位寄存器实现累加，掌握循环与停止条件
+difficulty: 2
+prerequisites:
+  - practice-simple-vi
+expected_result: 每按一次运行，累加一个输入值并显示当前累计
+completion_criteria:
+  - 使用 While 循环与移位寄存器
+  - 提供停止按钮（Boolean Control）
+  - 累计值正确
+instructions:
+  - 在框图中放置 While 循环。
+  - 在循环边框放置移位寄存器（右键循环边框 → Add Shift Register）。
+  - 循环内：上一轮值 + 本轮输入 → 下一轮移位寄存器。
+  - 前面板加停止按钮，接到循环条件端子（条件为真时停止）。
+self_evaluation:
+  question: 能否解释移位寄存器初始值的作用？
+  scale: 0-5

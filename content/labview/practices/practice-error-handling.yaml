@@ -1,0 +1,25 @@
+slug: practice-error-handling
+domain: labview
+item_type: practice
+title: 实现错误处理
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 在 VI 上添加 error in/error out 并实现错误传播
+difficulty: 3
+prerequisites:
+  - practice-while-loop
+expected_result: 上游错误传入时，VI 不执行主体并直接输出该错误
+completion_criteria:
+  - 顶层 VI 具有 error in/error out 簇
+  - 主体节点串联错误簇连线
+  - 用错误 Case（Simple Error Handler）显示错误
+instructions:
+  - 在函数面板选择 error in/error out 簇常量并放置到 VI 接线端。
+  - 将主体函数的 error out 依次连接到下一步的 error in。
+  - 放置 Simple Error Handler 显示错误信息。
+  - 注入一个错误（用错误簇常量置 status=true）验证传播。
+self_evaluation:
+  question: 能否说明错误为真时后续节点为何自动跳过？
+  scale: 0-5

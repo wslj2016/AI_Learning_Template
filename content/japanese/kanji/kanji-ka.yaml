@@ -1,0 +1,24 @@
+slug: kanji-ka
+domain: japanese
+item_type: kanji
+title: 果（カ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 果
+onyomi: カ
+kunyomi: は-たす、は-てる
+meaning: 果实；结果；完成
+jlpt_level: N2
+compounds:
+  - 結果（けっか）— 结果
+  - 効果（こうか）— 效果
+relations:
+  - relation_type: related_to
+    target_slug: vocab-kekka
+  - relation_type: related_to
+    target_slug: kanji-ketsu
+example_vocabulary:
+  - vocab-kekka
+common_mistakes: []

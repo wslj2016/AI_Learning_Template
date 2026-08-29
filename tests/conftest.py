@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import pytest
 
@@ -10,6 +11,12 @@ from learning.store import EventLoader, EventStore
 
 
 TZ = timezone(timedelta(hours=8))
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture
+def repo_root():
+    return REPO_ROOT
 
 
 @pytest.fixture

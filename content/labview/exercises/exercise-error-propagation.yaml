@@ -1,0 +1,26 @@
+slug: exercise-error-propagation
+domain: labview
+item_type: exercise
+title: 错误传播练习
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 验证错误簇能否沿数据流传播并跳过后续节点
+inputs:
+  - inject_error（Boolean Control）
+outputs:
+  - status display（error out 指示）
+goal: 当 inject_error 为真时，主体步骤不执行并直接输出错误
+constraints:
+  - 主体至少包含两个串联步骤
+  - 错误簇必须串联连线
+expected_output: inject_error=true 时，error out.status=true 且第二个步骤未执行
+completion_criteria:
+  - 用布尔控件注入错误簇（status=true）
+  - 第二个步骤用“执行标记”证明被跳过
+hints:
+  - 第二个步骤后加一个字符串指示器写入“executed”，若未执行则不更新。
+evaluation:
+  question: 错误注入后第二个步骤是否被跳过？
+  rule: 观察执行标记未更新

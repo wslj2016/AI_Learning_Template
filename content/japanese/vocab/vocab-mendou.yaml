@@ -1,0 +1,21 @@
+slug: vocab-mendou
+domain: japanese
+item_type: vocabulary
+title: 面倒（めんどう）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 面倒
+kana: めんどう
+meaning: 麻烦；费事；繁琐
+part_of_speech: 名詞・ナ形容詞
+jlpt_level: N2
+examples:
+  - text: 手続きが面倒だ。
+    translation: 手续很麻烦。
+  - text: 面倒な仕事を引き受ける。
+    translation: 接下麻烦的工作。
+relations: []
+common_mistakes:
+  - 「面倒を見る」意为照料、照顾，与「麻烦」义不同。

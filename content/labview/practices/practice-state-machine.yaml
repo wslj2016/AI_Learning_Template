@@ -1,0 +1,25 @@
+slug: practice-state-machine
+domain: labview
+item_type: practice
+title: 构建小型状态机
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 实现 Initialize → Wait → Stop 三状态状态机
+difficulty: 4
+prerequisites:
+  - practice-error-handling
+expected_result: 程序按状态顺序运行，按下停止按钮后退出
+completion_criteria:
+  - 使用 While 循环 + Case 结构 + 枚举移位寄存器
+  - 初始状态为 Initialize
+  - 停止按钮使状态迁移到 Stop 并退出循环
+instructions:
+  - 定义枚举类型（Initialize / Wait / Stop）。
+  - While 循环边框放置枚举移位寄存器并初始化为 Initialize。
+  - Case 结构按枚举分支：Initialize 里做初始化并跳 Wait；Wait 检查停止按钮并跳 Stop；Stop 停止循环。
+  - 运行并验证迁移顺序。
+self_evaluation:
+  question: 能否画出状态迁移表并说明每个 Case 的输出状态？
+  scale: 0-5

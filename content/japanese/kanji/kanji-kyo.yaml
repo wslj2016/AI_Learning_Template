@@ -1,0 +1,24 @@
+slug: kanji-kyo
+domain: japanese
+item_type: kanji
+title: 響（キョウ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 響
+onyomi: キョウ
+kunyomi: ひび-く
+meaning: 响；回响；影响
+jlpt_level: N2
+compounds:
+  - 影響（えいきょう）— 影响
+  - 反響（はんきょう）— 反响
+relations:
+  - relation_type: related_to
+    target_slug: vocab-eikyo
+  - relation_type: related_to
+    target_slug: kanji-ei
+example_vocabulary:
+  - vocab-eikyo
+common_mistakes: []

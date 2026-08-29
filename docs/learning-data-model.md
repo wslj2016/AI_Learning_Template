@@ -242,3 +242,65 @@ Weakness Projection（State 推断：state/ 中的 WeaknessState）
 - LearningSession 1—N Attempt（payload 内）。
 - Skill 1—N LearningItem（labview，经 `skill_id` / relations）。
 - Event 0—N PlanItem（执行事件 payload 可携带 `plan_item_id`）。
+
+## 12. Curriculum / Syllabus / Module / Learning Task / External Material / Assessment
+
+### 12.1 层级与语义
+
+```text
+Learning Goal → Curriculum → Syllabus / Learning Path → Learning Content → Learning Task
+```
+
+| 概念 | 回答的问题 | 说明 |
+| --- | --- | --- |
+| Learning Goal | 要达到什么目标？ | 如「通过 JLPT N2」「独立掌握 LabVIEW 测量/测试基础」 |
+| Curriculum | 为了达到目标需要学什么？ | curriculum_id、domain、goal、modules、prerequisites、completion_criteria、version |
+| Syllabus / Learning Path | 按什么结构和顺序学？ | module_order、item_order、prerequisite_modules、prerequisites；第一版用简单顺序，不用复杂图算法 |
+| Learning Module | 课程中的逻辑学习单元 | module_id、title、objective、order、prerequisite_modules、items |
+| Learning Content | 具体知识是什么 | LearningItem（见 §3）；至少 Explanation + Example + Practice；重要知识点加 Common Mistakes / Relations / Assessment |
+| Learning Task | 用户现在具体做什么动作 | task_id、kind、引用 item、instructions、assessment、event_type 映射；Task 引用 Item，不写死在 Item 内部 |
+| Assessment | 怎么判断学会了 | question、expected_answer、evaluation_rule（最小语义，不做复杂考试系统） |
+
+### 12.2 Self-Contained Curriculum 原则
+
+- Core Curriculum 自带最小可学习内容：每个核心 Task 用户可以直接开始，不允许以「请自行搜索/购买教材/阅读未指定章节」作为唯一材料。
+- External Material 只能作为旁路增强（support / supplement / reference / replace / extend），不得成为 Core Curriculum 的唯一内容来源，也不是 validate / load / plan / execute 的前置条件。
+
+### 12.3 Content 文件结构与稳定标识
+
+```text
+content/<domain>/curriculum.yaml        # Curriculum + Modules（顺序/前置/完成标准）
+content/<domain>/tasks.yaml             # Learning Tasks（引用 item slug）
+content/<domain>/<type>/<slug>.yaml     # Learning Items
+content/external/materials.yaml         # Optional External Materials（仅元数据）
+```
+
+- 内容文件使用人类可读 `slug` 作为稳定标识（如 `grammar-wake-dewa-nai`）。
+- 系统将 slug 确定性映射为 `item_id = uuid5(NAMESPACE, "ai-learning:<domain>:<item_type>:<slug>")`，跨设备一致、无需手工维护 UUID；文件也可显式提供 `item_id` 覆盖。
+- 每个 Item / Curriculum 必须带 `content_version` / `version`（正整数）；内容修改只递增版本，历史 Event 不修改。
+- 禁止在 Content 中保存：user_answer、score、completion_time、mastery、weakness、review_due（这些属于 History / State）。
+
+### 12.4 内容深度要求
+
+- 每个 Core Item 至少达到：Explanation + Example + Practice（实践经 Learning Task 提供）。
+- 词汇：expression、reading、meaning、part_of_speech、example、JLPT、related、common_mistakes。
+- 汉字：character、readings、meanings、JLPT、example_vocabulary、related_kanji；Kanji 与 Vocabulary 分开，用 relations 关联。
+- 语法：pattern、meaning、formation、usage、examples、common_mistakes、related_grammar、JLPT。
+- 阅读：title、text、level、learning_objective、questions、answers、explanation。
+- 听力：title、level、learning_objective、transcript、questions、answers；音频引用仅为可选（audio_ref）。
+- LabVIEW Concept：definition、why_it_matters、core_explanation、example、common_mistakes、related_concepts、practice。
+- LabVIEW Pattern：pattern_name、problem、when_to_use、structure、example、tradeoffs、common_mistakes、practice。
+- LabVIEW VI：objective、inputs、outputs、expected_behavior、explanation、related_concepts、related_skills、exercise。
+- Practice / Exercise / Project Task：明确的目标、步骤/约束、预期结果、完成标准、自评/评估；用户无需额外搜索即可开始。
+
+### 12.5 Learning Task → Event 映射（复用既有 Event Types，不新增）
+
+| Task 类型示例 | Event Type |
+| --- | --- |
+| 词汇/汉字/概念 Recall | review_completed |
+| 语法/阅读/听力答题 | test_completed |
+| 错题记录 | mistake_recorded |
+| LabVIEW Practice / Exercise / Project | skill_practice_completed |
+| 学习会话结束 | study_session_completed |
+
+详细内容系统实现见 `docs/content-system.md`。

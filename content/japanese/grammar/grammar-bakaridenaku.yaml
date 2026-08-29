@@ -1,0 +1,29 @@
+slug: grammar-bakaridenaku
+domain: japanese
+item_type: grammar
+title: ～ばかりでなく
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～ばかりでなく ～も
+meaning: 不仅…而且…
+formation: 名詞/普通形 ＋ ばかりでなく
+usage: >
+  表示递进：不仅前者，后者也如此。与「だけでなく」基本同义，
+  书面色彩稍强，可与「も」呼应构成「ばかりでなく…も…」。
+examples:
+  - text: 彼は英語ばかりでなく、中国語も話せる。
+    translation: 他不仅会英语，还会中文。
+  - text: 子供ばかりでなく、大人も楽しめる。
+    translation: 不仅是孩子，大人也能享受。
+  - text: 値段が高いばかりでなく、品質も悪い。
+    translation: 不仅价格贵，质量也差。
+common_mistakes:
+  - 与「ばかり」（光是…）区别：ばかりでなく是递进，ばかり是限定。
+jlpt_level: N2
+relations:
+  - relation_type: related_to
+    target_slug: grammar-ippou
+practice:
+  - 改写：「彼は頭がいい。それに、性格もいい。」→「彼は頭がいいばかりでなく、性格も（    ）。」

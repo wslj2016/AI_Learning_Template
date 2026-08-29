@@ -1,0 +1,20 @@
+slug: concept-dataflow
+domain: labview
+item_type: concept
+title: 数据流执行模型（Dataflow）
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: LabVIEW 的程序执行由数据驱动：一个节点只有在其全部输入数据就绪时才会执行。
+why_it_matters: 数据流决定了 VI 的执行顺序，也解释了为什么不需要“程序从第一行开始”的概念。
+explanation: >
+  节点按数据到达顺序执行，而非按摆放位置；并行分支可同时执行。
+  需要控制顺序时，使用顺序结构、错误簇连线或数据依赖来强制顺序。
+example: 两个不相关的加法运算可以并行执行；若 B 需要 A 的结果，则 B 必须等 A 完成（通过连线形成依赖）。
+common_mistakes:
+  - 用摆放位置猜测执行顺序（错误）。
+  - 为强制顺序而滥用顺序结构；优先用错误簇或数据依赖。
+related_concepts:
+  - concept-vi
+practice: 在 exercise-loop-sum 中观察循环内数据依赖如何决定迭代顺序。

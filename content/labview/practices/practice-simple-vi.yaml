@@ -1,0 +1,24 @@
+slug: practice-simple-vi
+domain: labview
+item_type: practice
+title: 创建第一个简单 VI
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 创建并运行一个“数值相加”VI，掌握控件/指示器与连线
+difficulty: 1
+prerequisites: []
+expected_result: 运行后前面板显示两个输入之和
+completion_criteria:
+  - 前面板有两个数值控件与一个数值指示器
+  - 框图使用「加」函数正确连线
+  - 点击运行可得到正确结果
+instructions:
+  - 新建 VI，打开前面板。
+  - 放置两个 Numeric Control 与一个 Numeric Indicator。
+  - 打开程序框图，放置「Add」函数并连线：两个控件 → Add → 指示器。
+  - 输入 3 和 5，运行，确认显示 8。
+self_evaluation:
+  question: 我能否独立完成并解释连线方向？
+  scale: 0-5

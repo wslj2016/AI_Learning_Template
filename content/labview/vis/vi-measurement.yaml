@@ -1,0 +1,28 @@
+slug: vi-measurement
+domain: labview
+item_type: vi
+title: 简单测量 VI（模板）
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 演示“读一个测量值 → 显示 → 记录”的最小 VI 结构
+inputs:
+  - name: measurement_value
+    type: DBL
+    source: 模拟输入或前面板数值控件
+outputs:
+  - name: displayed_value
+    type: DBL indicator
+  - name: error out
+    type: error cluster
+expected_behavior: VI 执行一次即读取输入值并在指示器显示；若 error in 为真则直接输出错误。
+explanation: >
+  这是测量类 VI 的最小骨架：输入（测量值）→ 处理（可选比例换算）→ 输出（显示 + 错误传递）。
+  真实 DAQ 读值只是把输入替换为 DAQmx 读取节点。
+related_concepts:
+  - concept-vi
+  - concept-error-cluster
+related_skills:
+  - vi-basics
+exercise: 修改本 VI：加入比例系数（scale），输出为 value × scale。

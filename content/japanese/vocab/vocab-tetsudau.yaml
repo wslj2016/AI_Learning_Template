@@ -1,0 +1,21 @@
+slug: vocab-tetsudau
+domain: japanese
+item_type: vocabulary
+title: 手伝う（てつだう）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 手伝う
+kana: てつだう
+meaning: 帮忙；帮助
+part_of_speech: 動詞（五段）
+jlpt_level: N2
+examples:
+  - text: 母の料理を手伝う。
+    translation: 帮妈妈做饭。
+  - text: 引っ越しを手伝ってもらう。
+    translation: 请人帮忙搬家。
+relations: []
+common_mistakes:
+  - 与「助ける」区别：手伝う是一起做、帮一把；助ける是救助、支援。

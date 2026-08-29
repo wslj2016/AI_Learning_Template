@@ -1,0 +1,25 @@
+slug: pattern-state-machine
+domain: labview
+item_type: pattern
+title: 状态机模式（State Machine）
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern_name: State Machine
+problem: 需要根据当前状态和用户输入/事件决定下一步做什么，且状态数量有限、可枚举。
+when_to_use: 适合交互式流程（初始化→等待命令→执行→退出）、测试序列与简单 UI 流程。
+structure: >
+  While 循环 + Case 结构 + 移位寄存器（保存当前状态枚举）+ 状态迁移连线。
+  每次迭代读取当前状态，执行该 Case 内的动作，并通过移位寄存器写出下一个状态。
+example: 三个状态：Initialize → Wait → Stop。Initialize 里初始化并跳转 Wait；
+  Wait 等待按钮，按下停止则跳转 Stop；Stop 退出循环。
+tradeoffs:
+  - 优点：流程清晰、易扩展新状态。
+  - 缺点：状态很多时代码分散、缺少集中状态表；过度嵌套会难维护。
+common_mistakes:
+  - 忘记给移位寄存器初始化（会产生未定义初始状态）。
+  - 把状态枚举存成魔法数字而非枚举类型。
+related_concepts:
+  - concept-error-cluster
+practice: 见 practice-state-machine。

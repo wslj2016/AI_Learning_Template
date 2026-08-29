@@ -1,0 +1,23 @@
+slug: vocab-zoka
+domain: japanese
+item_type: vocabulary
+title: 増加（ぞうか）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 増加
+kana: ぞうか
+meaning: 增加；增长
+part_of_speech: 名詞・スル動詞
+jlpt_level: N2
+examples:
+  - text: 人口が増加している。
+    translation: 人口在增加。
+  - text: 売り上げの増加が見込まれる。
+    translation: 预计销售额增长。
+relations:
+  - relation_type: related_to
+    target_slug: kanji-zo
+common_mistakes:
+  - 反义词「減少（げんしょう）」，注意「増える/減る」是自动词，「増やす/減らす」是他动词。

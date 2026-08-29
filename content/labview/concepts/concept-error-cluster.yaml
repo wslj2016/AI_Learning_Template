@@ -1,0 +1,20 @@
+slug: concept-error-cluster
+domain: labview
+item_type: concept
+title: 错误簇与错误处理
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: 错误簇是一个包含 status、code、source 三个元素的数据类型，用于在 VI 之间传递错误信息。
+why_it_matters: 项目约定（docs/labview/ate-conventions.md）要求顶层 VI 必须有 error in/error out 簇，不吞错误。
+explanation: >
+  每个支持错误簇的函数/子 VI 都带 error in 与 error out；将上一个节点的 error out
+  连到下一个节点的 error in，即可让错误自动沿数据流传播并在出现错误时跳过后续节点。
+example: 文件读取 → 写入文件：把读取的错误输出接到写入的错误输入，读取失败时写入自动跳过。
+common_mistakes:
+  - 不连线错误簇，导致错误被“吞掉”，排障困难。
+  - 在错误输入为真时仍执行无关操作。
+related_concepts:
+  - pattern-state-machine
+practice: 见 practice-error-handling 与 exercise-error-propagation。
