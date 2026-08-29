@@ -12,6 +12,7 @@
 | 2026-08-29 | Codex | Phase 2.3：Self-Contained Curriculum & Learning Content System（TSK-0005） | content/**（japanese/labview/external）、src/learning/content/**、cli、docs/content-system.md、architecture/learning-data-model/spec 更新、测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 77 passed；validate-content OK；build/test passed；governance-check 6 PASS） |
 | 2026-08-29 | Codex | Phase 2.4：Curriculum Expansion & Learning Content Completion（TSK-0006） | content/**（178 条目）、content stats/validator/CLI、docs/content-system.md、learning-data-model、labview README、测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 86 passed；validate-content OK；0 orphan/0 unresolved；build/test passed；governance-check 6 PASS） |
 | 2026-08-29 | Codex | Phase 2.5：Review / SRS 引擎与错题恢复（TSK-0007） | src/learning/review/**、projection（ReviewState/SRS）、cli（review×4）、docs/review-system.md、测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 115 passed；review rebuild/multi-device/candidate determinism 通过；governance-check 6 PASS） |
+| 2026-08-29 | Codex | Phase 2.6：Daily Check-in 与自适应 Planner（TSK-0008） | src/learning/planner/**、projection（daily 按 payload date）、cli（planner×5）、docs/planner-system.md、测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 139 passed；planner determinism/budget/prereq/replan/CLI 通过；governance-check 6 PASS） |
 
 ## 填写规则
 

@@ -17,6 +17,8 @@
 | EVID-0002 | EVID | AI | validate-content + content-stats + pytest 86 passed（2 curriculum / 178 items / 21 tasks） | Passed | DES-0003 | - | TSK-0006 | 真实命令输出 | 待确认 |
 | DES-0004 | DES | AI | docs/review-system.md | Draft | ADR-0001 | - | TSK-0007 | pytest 115 passed + CLI smoke | 待确认 |
 | EVID-0003 | EVID | AI | pytest 115 passed（SRS/Due/Candidate/Mistake/JP/LV/Rebuild/Multi-device/CLI） | Passed | DES-0004 | - | TSK-0007 | 真实命令输出 | 待确认 |
+| DES-0005 | DES | AI | docs/planner-system.md | Draft | ADR-0001 | - | TSK-0008 | pytest 139 passed + CLI smoke | 待确认 |
+| EVID-0004 | EVID | AI | pytest 139 passed（Planner/Check-in/AvailableTime/Replan/CLI） | Passed | DES-0005 | - | TSK-0008 | 真实命令输出 | 待确认 |
 
 ## Traceability Matrix
 
@@ -40,6 +42,10 @@ EVID-0002
 DES-0004
  ↓
 EVID-0003
+ ↓
+DES-0005
+ ↓
+EVID-0004
 ```
 
 - `TSK-####` 是 Task Instance 引用，不是 Artifact ID。

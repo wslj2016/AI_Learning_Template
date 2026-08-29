@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import shutil
+import os
+import socket
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -13,8 +15,10 @@ import yaml
 
 from . import __version__
 from .content import ContentLoader, ContentStats, ContentValidationError, ContentValidator
-from .events.model import EventType
+from .events.model import EventType, Result, Subject
+from .events.factory import EventFactory
 from .events.validator import DomainValidator, SchemaValidator, ValidationError
+from .planner import Planner, PlannerError, deterministic_plan_id
 from .projection import Projector, StateWriter
 from .review.engine import ReviewEngine
 from .store import DuplicateEventError, EventLoader, EventStore, LoadError
@@ -363,6 +367,174 @@ def cmd_review_stats(args: argparse.Namespace) -> int:
     return 0
 
 
+def _default_device() -> str:
+    env = os.environ.get("LEARNING_DEVICE_ID")
+    if env:
+        return env
+    return "".join(ch for ch in socket.gethostname().lower() if ch.isalnum() or ch in "-")[:32] or "local"
+
+
+def _parse_slots(spec: str) -> list[dict]:
+    slots: list[dict] = []
+    for part in spec.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        pieces = part.split(":")
+        if len(pieces) < 2:
+            raise ValueError(f"slot must be period:minutes[:c|u], got {part!r}")
+        period = pieces[0].strip()
+        if period not in {"lunch", "evening", "other"}:
+            raise ValueError(f"period must be lunch/evening/other, got {period!r}")
+        minutes_raw = pieces[1].strip()
+        minutes = int(minutes_raw) if minutes_raw else None
+        flag = pieces[2].strip() if len(pieces) > 2 else "c"
+        certain = flag in {"c", "certain", "true"}
+        if minutes is not None and minutes < 0:
+            raise ValueError("available_min must be non-negative")
+        if minutes is None and certain:
+            raise ValueError("slot without minutes must be uncertain (u)")
+        slots.append(
+            {"period": period, "available_min": minutes, "certain": certain}
+        )
+    if not slots:
+        raise ValueError("at least one slot required")
+    return slots
+
+
+def cmd_checkin(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    try:
+        slots = _parse_slots(args.slots)
+        payload: dict = {"date": args.date, "slots": slots}
+        if args.note:
+            payload["note"] = args.note
+        if args.mode:
+            payload["declared_mode"] = args.mode
+        event = EventFactory(_default_device()).create(
+            EventType.CHECKIN_RECORDED,
+            Subject.GLOBAL,
+            payload,
+            result=Result.SUCCESS,
+        )
+        target = EventStore(root).append(event)
+    except (ValueError, ValidationError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    print(f"CHECKIN: {event.event_id} {args.date} -> {target}")
+    return 0
+
+
+def _load_planner(root: Path) -> Planner:
+    index = ContentLoader(root).load()
+    events = EventLoader(root).load_all()
+    projected = Projector().project(events)
+    return Planner(content=index, projected=projected)
+
+
+def cmd_plan(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    try:
+        planner = _load_planner(root)
+        plan = planner.generate(date=args.date, mode=args.mode)
+        plan_id = deterministic_plan_id(plan.date, plan.mode, plan.available.allocated_min)
+        payload = planner.build_plan_created_event_data(plan, plan_id=plan_id)
+        event = EventFactory(_default_device()).create(
+            EventType.PLAN_CREATED,
+            Subject.GLOBAL,
+            payload,
+            item_id=plan_id,
+            result=Result.SUCCESS,
+        )
+        EventStore(root).append(event)
+    except (PlannerError, ValidationError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    print(f"PLAN: {plan_id} {plan.date} mode={plan.mode} "
+          f"allocated={plan.available.allocated_min}min items={len(plan.items)}")
+    for item in plan.items:
+        print(
+            f"  {item['seq']:>2}. [{item['action']}/{item['kind']}] "
+            f"{item['slug']} ({item['domain']}/{item['item_type']}) "
+            f"task={item['task_id']} est={item['estimated_min']}min "
+            f"priority={item['priority']} reasons={','.join(item['reason'])}"
+        )
+    return 0
+
+
+def cmd_plan_show(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    daily = Projector().project(EventLoader(root).load_all()).files.get(
+        f"state/global/daily/{args.date}.yaml"
+    )
+    if not daily or not daily.get("plan"):
+        print(f"ERROR: no plan found for {args.date}", file=sys.stderr)
+        return 1
+    plan = daily["plan"]
+    print(f"# Plan {args.date} mode={plan.get('mode')} version={plan.get('version_event_id')}")
+    for item in sorted(plan.get("items", []), key=lambda i: i.get("seq", 0)):
+        print(
+            f"  {item.get('seq')}. {item.get('kind')} {item.get('item_id')} "
+            f"est={item.get('estimated_min')}min"
+        )
+    print(f"executed: {sorted(daily.get('executed_plan_item_ids', []))}")
+    print(f"missed: {sorted(daily.get('missed_plan_item_ids', []))}")
+    return 0
+
+
+def cmd_plan_explain(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    daily = Projector().project(EventLoader(root).load_all()).files.get(
+        f"state/global/daily/{args.date}.yaml"
+    )
+    if not daily or not daily.get("plan"):
+        print(f"ERROR: no plan found for {args.date}", file=sys.stderr)
+        return 1
+    rationale = daily["plan"].get("rationale") or {}
+    yaml.safe_dump(
+        rationale,
+        sys.stdout,
+        sort_keys=True,
+        allow_unicode=True,
+        default_flow_style=False,
+    )
+    return 0
+
+
+def cmd_plan_replan(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    try:
+        planner = _load_planner(root)
+        daily = planner.projected.files.get(f"state/global/daily/{args.date}.yaml") or {}
+        plan = daily.get("plan") or {}
+        if not plan:
+            raise PlannerError(f"no plan found for {args.date}")
+        payload = planner.replan(
+            date=args.date,
+            replanned_from_event_id=plan["version_event_id"],
+            reason=args.reason,
+            remaining_time_min=args.remaining_min,
+            completed_plan_item_ids=args.completed or [],
+            new_mode=args.mode,
+        )
+        event = EventFactory(_default_device()).create(
+            EventType.PLAN_REPLANNED,
+            Subject.GLOBAL,
+            payload,
+            item_id=plan["plan_id"],
+            result=Result.SUCCESS,
+        )
+        EventStore(root).append(event)
+    except (PlannerError, ValidationError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    print(
+        f"REPLAN: {event.event_id} kept={len(payload['kept_items'])} "
+        f"dropped={len(payload['dropped_items'])} remaining={args.remaining_min}min"
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="learning",
@@ -455,6 +627,39 @@ def build_parser() -> argparse.ArgumentParser:
     p_review_stats.add_argument("--domain")
     p_review_stats.add_argument("--root")
     p_review_stats.set_defaults(func=cmd_review_stats)
+
+    p_checkin = sub.add_parser("checkin", help="record daily check-in")
+    p_checkin.add_argument("--date", required=True)
+    p_checkin.add_argument("--slots", required=True, help="lunch:20:c,evening:60:u")
+    p_checkin.add_argument("--note")
+    p_checkin.add_argument("--mode", choices=["minimum", "standard", "deep"])
+    p_checkin.add_argument("--root")
+    p_checkin.set_defaults(func=cmd_checkin)
+
+    p_plan = sub.add_parser("plan", help="generate today's plan (plan_created)")
+    p_plan.add_argument("--date", required=True)
+    p_plan.add_argument("--mode", choices=["minimum", "standard", "deep", "auto"], default="auto")
+    p_plan.add_argument("--root")
+    p_plan.set_defaults(func=cmd_plan)
+
+    p_plan_show = sub.add_parser("plan-show", help="show today's plan from state")
+    p_plan_show.add_argument("--date", required=True)
+    p_plan_show.add_argument("--root")
+    p_plan_show.set_defaults(func=cmd_plan_show)
+
+    p_plan_explain = sub.add_parser("plan-explain", help="show plan rationale")
+    p_plan_explain.add_argument("--date", required=True)
+    p_plan_explain.add_argument("--root")
+    p_plan_explain.set_defaults(func=cmd_plan_explain)
+
+    p_plan_replan = sub.add_parser("plan-replan", help="replan today's plan")
+    p_plan_replan.add_argument("--date", required=True)
+    p_plan_replan.add_argument("--reason", required=True)
+    p_plan_replan.add_argument("--remaining-min", type=int, required=True)
+    p_plan_replan.add_argument("--completed", nargs="*", default=[])
+    p_plan_replan.add_argument("--mode", choices=["minimum", "standard", "deep"])
+    p_plan_replan.add_argument("--root")
+    p_plan_replan.set_defaults(func=cmd_plan_replan)
 
     return parser
 

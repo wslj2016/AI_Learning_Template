@@ -372,7 +372,8 @@ class Projector:
 
     # --------------------------------------------------------------- helpers
     def _daily(self, event: Event) -> DailyState:
-        date = event.timestamp[:10]
+        payload_date = event.payload.get("date")
+        date = payload_date if isinstance(payload_date, str) and len(payload_date) == 10 else event.timestamp[:10]
         return self._daily_by_date.setdefault(date, DailyState(date=date))
 
     def _progress(self, event: Event) -> LearningProgress:

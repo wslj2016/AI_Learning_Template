@@ -6,7 +6,7 @@
 
 ## 当前里程碑
 
-Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3 + Phase 2.4 + Phase 2.5（Review/SRS）已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.6。
+Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3 + Phase 2.4 + Phase 2.5 + Phase 2.6（Planner）已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.7。
 
 ## 已完成
 
@@ -21,18 +21,19 @@ Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3
 - Phase 2.3 内容系统（TSK-0005）：Self-Contained Curriculum 原则落地；content 模块（Loader + Schema/Semantic Validator + 5 个 CLI 命令）；Japanese JLPT N2 课程（30 条目）与 LabVIEW Core 课程（14 条目）共 12 个 Learning Tasks；外部材料仅元数据；pytest 77 passed。
 - Phase 2.4 课程扩充与内容完成（TSK-0006）：Japanese 133 条目 / 9 模块 / 9 任务；LabVIEW 45 条目 / 8 模块 / 12 任务；内容质量基础设施（stats、validate-independence、DAG/覆盖/深度校验、target_level、transcript_only、语法对比组）；pytest 86 passed。
 - Phase 2.5 复习系统（TSK-0007）：SimpleSRS 正式化（保留 simple_ladder、grade 0–5 兼容语义、Hard 软重置）；ReviewState 扩展（domain/last_grade/计数/next_review_reason）；Review Engine（Candidate 类型/Priority 公式/确定性排序/领域无关）；Mistake Recovery；review CLI×4；docs/review-system.md；pytest 115 passed。
+- Phase 2.6 计划系统（TSK-0008）：Daily Check-in（checkin CLI）与 AvailableTime（certain/uncertain/budget/buffer 0.9）；Planner 引擎（候选/确定性评分/前置/三模式/时间预算/PlanItem/Rationale）；plan_created/plan_replanned 事件；planner CLI×5；docs/planner-system.md；pytest 139 passed。
 - 领域 profile：`.ai/profiles/japanese-learning.md`、`.ai/profiles/labview-learning.md` 已按最终架构更新。
 - 治理验证：governance-check 6 PASS；ai-health-check 0 failure、2 warning（见 `docs/quality-status.md`）；encoding-check 通过。
 
 ## 进行中
 
-无（等待用户确认 Phase 2.5 结果）。
+无（等待用户确认 Phase 2.6 结果）。
 
 ## 阻塞项
 
-- 无（等待用户确认后进入 Phase 2.6）。
+- 无（等待用户确认后进入 Phase 2.7）。
 
 ## 下一步
 
-1. 用户确认 Phase 2.5 复习系统结果。
-2. 用户确认后定义 Phase 2.6 范围（Check-in / Planner 最小实现 / 学习会话 CLI / 更多内容）。
+1. 用户确认 Phase 2.6 计划系统结果。
+2. 用户确认后定义 Phase 2.7 范围（学习会话 CLI / Reminder 最小实现 / 更多内容 / 统计仪表）。
