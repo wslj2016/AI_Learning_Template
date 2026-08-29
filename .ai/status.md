@@ -6,7 +6,7 @@
 
 ## 当前里程碑
 
-Phase 1 + Architecture Decision Finalization 已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2。
+Phase 1 + Architecture Decision Finalization + Phase 2.1（Learning Data Model & Event Schema Design）已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.2（实现）。
 
 ## 已完成
 
@@ -16,18 +16,19 @@ Phase 1 + Architecture Decision Finalization 已完成；ADR-0001 Accepted；等
 - Phase 1：System Boundary（`docs/system-boundary.md`）。
 - Phase 1：Architecture Design（`docs/architecture.md`、`docs/decisions/0001-learning-template-architecture.md`）。
 - Architecture Finalization（TSK-0002）：按用户确认的最终架构修订架构/边界/Spec/ADR-0001（Accepted）；明确 content/history/state 职责、Event Model、State Projection、Multi-device 对等、第一版无 SQLite。
+- Phase 2.1 数据契约设计（TSK-0003）：产出 `docs/learning-data-model.md`、`docs/event-schema.md`、`docs/state-projection.md`、`docs/data-lifecycle.md`；定义 Content/Japanese/LabVIEW 模型、Event Envelope 与 10 事件 payload 契约、确定性排序与文件布局、Schema Versioning、Mastery/Weakness/Review 投影、Planner/Check-in 模型与 Traceability。
 - 领域 profile：`.ai/profiles/japanese-learning.md`、`.ai/profiles/labview-learning.md` 已按最终架构更新。
 - 治理验证：governance-check 6 PASS；ai-health-check 0 failure、2 warning（见 `docs/quality-status.md`）；encoding-check 通过。
 
 ## 进行中
 
-无（等待用户确认 Architecture Finalization 结果）。
+无（等待用户确认 Phase 2.1 结果）。
 
 ## 阻塞项
 
-- 无（等待用户确认后进入 Phase 2）。
+- 无（等待用户确认后进入 Phase 2.2）。
 
 ## 下一步
 
-1. 用户确认 Architecture Decision Finalization 结果。
-2. 用户确认后定义 Phase 2 范围（Event Store、Projector、SRS、Planner、CLI 实施顺序与内容种子）。
+1. 用户确认 Phase 2.1 数据契约结果。
+2. 用户确认后定义 Phase 2.2 范围（Event Store / Projector 实现顺序与内容种子）。

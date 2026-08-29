@@ -37,6 +37,10 @@
 - 项目定义：`docs/project-context.md`
 - 系统边界：`docs/system-boundary.md`
 - 架构：`docs/architecture.md`
+- 数据模型：`docs/learning-data-model.md`
+- 事件契约：`docs/event-schema.md`
+- 状态投影：`docs/state-projection.md`
+- 数据生命周期与追踪：`docs/data-lifecycle.md`
 - 决策记录：`docs/decisions/`
 - 术语表：`docs/glossary.md`
 - LabVIEW 学习管理约定：`docs/labview/README.md`

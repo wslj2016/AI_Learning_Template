@@ -10,7 +10,14 @@
 | Learning Event | Event | 一次学习行为的不可变记录 |
 | Append-only | - | 只追加、不修改/不删除的历史写入模式 |
 | State Projection | Projection | 由事件历史确定性重算当前状态的过程 |
+| Projector | - | 执行 State Projection 的组件（纯函数） |
 | Derived State | - | 由历史派生的、可删除重建的状态（`state/`） |
+| Event Envelope | - | 统一事件外壳（event_id / event_type / schema_version / timestamp / device_id / subject / item_id / result / payload） |
+| Schema Version | - | 事件契约版本（正整数），非 Git 版本 |
+| Learning Task | - | 工作单元：内容定义（Practice/Exercise 模板）或计划实例（PlanItem） |
+| Learning Attempt | - | 一次作答/练习尝试（记录于事件 payload） |
+| PlanItem | - | 日计划中的任务实例（planned → done/skipped） |
+| Mastery / Weakness | - | State 派生：掌握程度估计 / 弱项推断 |
 | Daily Check-in | Check-in | 每日报告当天可用时间/状态的行为 |
 | Adaptive Planner | - | 根据可用时间、到期复习、Backlog 等生成/调整日计划 |
 | Review Backlog | Backlog | 逾期未完成复习的累积量 |

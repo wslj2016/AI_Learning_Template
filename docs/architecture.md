@@ -56,6 +56,8 @@ AI_Learning_Template/
 ├── src/ tests/ scripts/ tools/ docs/ spec/ artifacts/ .ai/
 ```
 
+详细数据契约见 `docs/learning-data-model.md`、`docs/event-schema.md`、`docs/state-projection.md`、`docs/data-lifecycle.md`。
+
 ## 4. Event Model
 
 ### 4.1 Event Envelope
@@ -108,7 +110,7 @@ payload:
 
 ### 4.3 文件命名与不变量
 
-- 文件命名：`history/<type>/YYYY-MM-DD_HHMMSS_<device>.yaml`，一个事件一个文件；同秒多事件追加序号。
+- 文件命名：一个事件一个文件，`history/<type>/YYYY-MM-DD_HHMMSS_<device>_<event_id前8位>.yaml`（同秒由 event_id 前缀保证唯一）；详细规则见 `docs/event-schema.md` §5。
 - Immutable / Append-only：已写入事件不修改、不删除；作废使用显式 void 事件或标记，不做物理删除。
 - 稳定 ID：event_id / item_id / card_id 一律 UUID，禁止依赖本机自增序列。
 - schema_version 支撑事件结构演进；Projector 按版本兼容读取。

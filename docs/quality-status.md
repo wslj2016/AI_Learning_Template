@@ -4,6 +4,8 @@
 
 Phase 1（Project Definition / System Boundary / Architecture Design）与 Architecture Decision Finalization 已完成；ADR-0001 已 Accepted；等待用户确认后进入 Phase 2。尚未编写业务代码，`src/` 与 `tests/` 仅保留占位。
 
+Phase 2.1（Learning Data Model & Event Schema Design）已完成：新增 4 份数据契约文档（learning-data-model / event-schema / state-projection / data-lifecycle），无业务代码。
+
 ## 阶段允许的临时 Warning（非模板例外）
 
 | Warning | 原因 | 移除条件 |
@@ -18,6 +20,7 @@ Phase 1（Project Definition / System Boundary / Architecture Design）与 Archi
 - language_profile：python-automation（`config/project.yaml`）
 - 治理骨架：七层治理模型、Task Lifecycle、Artifact Management
 - 架构基线：ADR-0001 Accepted（Text Files + Git、Event History、Derived State、Multi-device 对等、第一版无 SQLite）
+- 数据契约基线：`docs/event-schema.md` v1（Event Envelope + 10 事件类型 payload 契约、文件布局、Schema Versioning）
 
 ## 验收记录
 
@@ -25,3 +28,4 @@ Phase 1（Project Definition / System Boundary / Architecture Design）与 Archi
 - ai-health-check：0 failure、2 warning（上述两项）
 - encoding-check：通过（UTF-8 without BOM、LF）
 - 残留检查：SQLite MVP、固定 07:00 Planner、Multi-device Out-of-Scope 均已清除（文档最终版以 ADR-0001 / docs/architecture.md 为准）
+- Phase 2.1 检查：governance-check 6 PASS；ai-health-check 0 failure、2 warning（build/test）；encoding-check 通过

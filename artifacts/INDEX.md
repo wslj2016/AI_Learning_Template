@@ -11,6 +11,7 @@
 | SPEC-0001 | SPEC | AI | spec/0001-project-spec.md | Review | REQ-0001 | ADR-0001 | TSK-0001 | 待登记 | 是（2026-08-29） |
 | DES-0001 | DES | AI | docs/architecture.md + docs/system-boundary.md | Review | SPEC-0001 | ADR-0001 | TSK-0001 | 待登记 | 是（2026-08-29） |
 | ADR-0001 | ADR | MIX | docs/decisions/0001-learning-template-architecture.md | Accepted | SPEC-0001 | - | TSK-0002 | governance/health/encoding 检查通过 | 是（2026-08-29） |
+| DES-0002 | DES | AI | docs/learning-data-model.md + docs/event-schema.md + docs/state-projection.md + docs/data-lifecycle.md | Draft | ADR-0001 | - | TSK-0003 | governance/health/encoding 检查通过 | 待确认 |
 
 ## Traceability Matrix
 
@@ -22,6 +23,8 @@ SPEC-0001
 DES-0001
  ↓
 ADR-0001
+ ↓
+DES-0002
 ```
 
 - `TSK-####` 是 Task Instance 引用，不是 Artifact ID。
