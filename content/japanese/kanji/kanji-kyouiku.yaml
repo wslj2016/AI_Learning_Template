@@ -1,0 +1,25 @@
+slug: kanji-kyouiku
+domain: japanese
+item_type: kanji
+title: 教（キョウ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 教
+onyomi: キョウ
+kunyomi: おし-える、おそ-わる
+meaning: 教导；教育
+target_level: N2
+compounds:
+  - 教育（きょういく）— 教育
+  - 教師（きょうし）— 教师
+example_sentences:
+  - text: 教育の大切さを実感した。
+    translation: 深切体会到教育的重要性。
+reading_distinction: 教育读きょういく；教える读おしえる。
+confused_with: 与「教」形近的「敬（ケイ）」意为尊敬。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-kyoiku
+practice: 写出「教育」的读音。

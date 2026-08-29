@@ -1,0 +1,25 @@
+slug: kanji-sai
+domain: japanese
+item_type: kanji
+title: 済（サイ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 済
+onyomi: サイ
+kunyomi: す-む、す-ます
+meaning: 完成；解决；救济
+target_level: N2
+compounds:
+  - 経済（けいざい）— 经济
+  - 救済（きゅうさい）— 救济
+example_sentences:
+  - text: 支払いはもう済んだ。
+    translation: 款项已经付清了。
+reading_distinction: 経済读けいざい；済む读すむ。
+confused_with: 与「済」形近的「斉（セイ）」。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-keiki
+practice: 写出「済む」的汉字。

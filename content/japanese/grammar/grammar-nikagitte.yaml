@@ -2,7 +2,7 @@ slug: grammar-nikagitte
 domain: japanese
 item_type: grammar
 title: ～に限って
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -21,7 +21,7 @@ examples:
     translation: 这个商品限时，仅今天半价。
 common_mistakes:
   - 与「に限らず」（不仅…也…）相反，注意不要混淆。
-jlpt_level: N2
+target_level: N2
 relations:
   - relation_type: related_to
     target_slug: grammar-monono

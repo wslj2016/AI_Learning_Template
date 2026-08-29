@@ -2,7 +2,7 @@ slug: grammar-ippou
 domain: japanese
 item_type: grammar
 title: ～一方（で）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -21,7 +21,7 @@ examples:
     translation: 这家公司销售额增长，但利润却在下降。
 common_mistakes:
   - 「～一方だ」表示持续变化（不断增加），与「～一方で」对比句型不同。
-jlpt_level: N2
+target_level: N2
 relations:
   - relation_type: related_to
     target_slug: grammar-bakaridenaku

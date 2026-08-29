@@ -1,0 +1,20 @@
+slug: vocab-shigen
+domain: japanese
+item_type: vocabulary
+title: 資源（しげん）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 資源
+kana: しげん
+meaning: 资源
+part_of_speech: 名詞
+target_level: N2
+semantic_group: environment
+usage: 常见搭配「自然資源」「資源を節約する」。
+examples:
+  - text: 水は大切な資源だ。
+    translation: 水是重要的资源。
+relations: []
+common_confusion: 与「材料（ざいりょう）」区别：資源是天然储备。

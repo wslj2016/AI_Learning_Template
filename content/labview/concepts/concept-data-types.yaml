@@ -1,0 +1,20 @@
+slug: concept-data-types
+domain: labview
+item_type: concept
+title: 数据类型（数值/布尔/字符串）
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: LabVIEW 常用数据类型包括数值（整型/浮点）、布尔与字符串，以及数组/簇等复合类型。
+why_it_matters: 数据类型决定线颜色、运算与转换，也是错误高发区。
+explanation: >
+  数值默认是 DBL（双精度浮点）；布尔只有 TRUE/FALSE；字符串是一串字符。
+  不同类型的值不能直接连线，需要类型转换（如数值→字符串用于显示）。
+example: 用 Format Into String 把数值 3.5 变成字符串 "3.5" 再显示。
+common_mistakes:
+  - 忘记把数值转为字符串就在字符串指示器上显示（出现断线）。
+related_concepts:
+  - concept-terminals-wires
+  - concept-type-conversion
+practice: 在 exercise-loop-sum 中观察数值连线的颜色。

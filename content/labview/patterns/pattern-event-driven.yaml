@@ -1,0 +1,23 @@
+slug: pattern-event-driven
+domain: labview
+item_type: pattern
+title: 事件驱动设计（Event-Driven）
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern_name: Event-Driven
+problem: 前面板按钮、菜单动作需要即时响应，轮询会浪费 CPU 且响应慢。
+when_to_use: UI 交互为主、事件稀疏但要求即时响应的界面循环。
+structure: >
+  Event Structure 放在 While 循环内，只注册需要响应的事件（按钮按下、值改变）。
+  空闲时事件结构等待事件，不占用 CPU。
+example: 主界面循环用事件结构处理「开始」「停止」按钮；停止事件退出循环。
+tradeoffs:
+  - 优点：响应快、CPU 占用低、代码意图清晰。
+  - 缺点：事件结构内不应做耗时操作（会阻塞 UI）。
+common_mistakes:
+  - 在事件分支里做长时间测量，界面假死。
+related_concepts:
+  - pattern-producer-consumer
+practice: 在 practice-state-machine 的 UI 部分尝试用事件结构触发状态迁移。

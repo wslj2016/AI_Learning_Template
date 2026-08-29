@@ -1,0 +1,34 @@
+slug: vi-limit-check
+domain: labview
+item_type: vi
+title: 限值判定 VI（模板）
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 实现「测量值 + 上下限 → PASS/FAIL + 判定明细」的通用判定子 VI
+inputs:
+  - name: measured_value
+    type: DBL
+  - name: lower_limit
+    type: DBL
+  - name: upper_limit
+    type: DBL
+  - name: error in
+    type: error cluster
+outputs:
+  - name: result
+    type: enum (PASS/FAIL)
+  - name: detail
+    type: cluster (value, lower, upper, judgment)
+  - name: error out
+    type: error cluster
+expected_behavior: lower_limit <= measured_value <= upper_limit 时返回 PASS，否则 FAIL；error in 为真时直接透传错误。
+explanation: >
+  判定规则集中在一个子 VI，保证全系统边界处理一致（闭区间）。
+  输出 detail 供报告与追溯，不把判定逻辑散落在各个测试项里。
+related_concepts:
+  - concept-limit-checking
+related_skills:
+  - measurement-testing
+exercise: 为 VI 增加输入「mode」（auto/manual），manual 模式下忽略上限。

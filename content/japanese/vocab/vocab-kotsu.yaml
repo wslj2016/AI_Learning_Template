@@ -1,0 +1,20 @@
+slug: vocab-kotsu
+domain: japanese
+item_type: vocabulary
+title: 交通（こうつう）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 交通
+kana: こうつう
+meaning: 交通
+part_of_speech: 名詞
+target_level: N2
+semantic_group: society
+usage: 常见搭配「交通事故」「交通機関」「交通費」。
+examples:
+  - text: 朝の交通が混んでいる。
+    translation: 早上的交通很拥堵。
+relations: []
+common_confusion: 与「通勤（つうきん）」（上下班）区别：交通是整体概念。

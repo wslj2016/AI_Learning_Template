@@ -1,0 +1,20 @@
+slug: vocab-shiharai
+domain: japanese
+item_type: vocabulary
+title: 支払い（しはらい）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 支払い
+kana: しはらい
+meaning: 支付；付款
+part_of_speech: 名詞
+target_level: N2
+semantic_group: daily-life
+usage: 常见搭配「支払いをする」「支払いを済ませる」「支払い方法」。
+examples:
+  - text: 家賃の支払いを忘れないでください。
+    translation: 请不要忘记支付房租。
+relations: []
+common_confusion: 与「払う（はらう）」是动词/名词对应。

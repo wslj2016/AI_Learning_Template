@@ -1,0 +1,20 @@
+slug: vocab-keiyaku
+domain: japanese
+item_type: vocabulary
+title: 契約（けいやく）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 契約
+kana: けいやく
+meaning: 契约；合同
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: work-business
+usage: 常见搭配「契約を結ぶ」「契約を更新する」「契約書」。
+examples:
+  - text: 会社と契約を結んだ。
+    translation: 与公司签订了合同。
+relations: []
+common_confusion: 与「約束」区别：契約有法律效力。

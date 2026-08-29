@@ -1,0 +1,20 @@
+slug: vocab-uchiawase
+domain: japanese
+item_type: vocabulary
+title: 打ち合わせ（うちあわせ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 打ち合わせ
+kana: うちあわせ
+meaning: 商量；碰头会；事先商定
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: work-business
+usage: 工作场景常用「打ち合わせをする」「打ち合わせの時間を決める」。
+examples:
+  - text: 明日の午前中に打ち合わせをしましょう。
+    translation: 明天上午碰个面商量一下吧。
+relations: []
+common_confusion: 与「会議（かいぎ）」区别：打ち合わせ更随意、规模更小。

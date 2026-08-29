@@ -1,0 +1,47 @@
+slug: reading-joho-dokusho
+domain: japanese
+item_type: reading
+title: 読書の効用（情報文）
+content_version: 1
+status: active
+source:
+  type: synthetic
+target_level: N2
+difficulty: 4
+learning_objective: 从信息类文章提取事实与数据，理解举例作用
+vocabulary_support:
+  - 効用（こうよう）— 效用
+  - 調査（ちょうさ）— 调查
+text: |
+  ある調査によると、読書を習慣にしている人は、していない人に比べて、
+  語彙力テストの平均点が約二割高いという結果が出た。また、小説を読む人は
+  他者の気持ちを理解する能力が高いことも報告されている。
+
+  ただし、この調査は一部の地域の成人を対象にしたもので、すべての年代や
+  文化に当てはまるとは限らない。それでも、読書が言葉の理解や共感力を
+  育てる手助けになる可能性は十分にあると言えるだろう。
+questions:
+  - id: q1
+    question: 調査の結果、読書を習慣にしている人の語彙力はどうだったか。
+    options:
+      - していない人より約二割高かった
+      - していない人より約二割低かった
+      - していない人と同じだった
+    expected: 1
+  - id: q2
+    question: 筆者は調査結果をどのように扱っているか。
+    options:
+      - すべての年代に当てはまると断定している
+      - 限界を認めつつも可能性を指摘している
+      - 調査を信頼していない
+    expected: 2
+answers:
+  q1: 1
+  q2: 2
+explanation: |
+  q1：文中「平均点が約二割高い」，故选1。
+  q2：作者先指出调查范围有限（「当てはまるとは限らない」），
+  再以「可能性は十分にある」收束，故选2。
+common_traps:
+  - 注意「とは限らない」是否定部分，不是完全否定调查。
+relations: []

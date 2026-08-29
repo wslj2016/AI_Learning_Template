@@ -1,0 +1,25 @@
+slug: kanji-ren
+domain: japanese
+item_type: kanji
+title: 連（レン）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 連
+onyomi: レン
+kunyomi: つら-なる、つら-ねる
+meaning: 连接；连续
+target_level: N2
+compounds:
+  - 連絡（れんらく）— 联系
+  - 連続（れんぞく）— 连续
+example_sentences:
+  - text: 天気が悪い日が連続している。
+    translation: 天气不好的日子连续不断。
+reading_distinction: 連絡（れんらく）中读レン。
+confused_with: 与「連」相近的「達（たつ）」多用于复数人称。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-renraku
+practice: 写出「連絡」的读音并组成一句。

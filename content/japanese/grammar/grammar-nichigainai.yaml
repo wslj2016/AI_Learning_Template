@@ -2,7 +2,7 @@ slug: grammar-nichigainai
 domain: japanese
 item_type: grammar
 title: ～に違いない
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -21,7 +21,7 @@ examples:
     translation: 她的话一定会合格。
 common_mistakes:
   - 与「にすぎない」（只不过）混淆：一个是推测，一个是限定。
-jlpt_level: N2
+target_level: N2
 relations:
   - relation_type: related_to
     target_slug: grammar-wake-dewa-nai

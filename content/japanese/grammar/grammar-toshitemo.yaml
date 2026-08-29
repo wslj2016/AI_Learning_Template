@@ -1,0 +1,25 @@
+slug: grammar-toshitemo
+domain: japanese
+item_type: grammar
+title: ～としても
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～としても
+meaning: 即使…也…
+formation: 動詞/い形容詞普通形 ＋ としても；な形容詞語幹＋だ ＋ としても；名詞＋だ ＋ としても
+usage: 表示让步：即使前项成立，后项也不变；与「ても」近似，但更正式，常用于提出条件后的转折。
+examples:
+  - text: 今すぐ出発したとしても、間に合わない。
+    translation: 即使现在出发也赶不上。
+  - text: 彼が謝ったとしても、許せない。
+    translation: 即使他道歉，也无法原谅。
+common_mistakes:
+  - 与「として」（作为）区别：としても是让步。
+target_level: N2
+relations:
+  - relation_type: related_to
+    target_slug: grammar-toshite
+practice:
+  - 用「～としても」改写：「雨が降っても行きます。」→「雨が降った（    ）、行きます。」

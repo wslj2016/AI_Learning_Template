@@ -1,0 +1,48 @@
+slug: listening-shop-announce
+domain: japanese
+item_type: listening
+title: 店舗のお知らせ
+content_version: 1
+status: active
+source:
+  type: synthetic
+target_level: N2
+learning_objective: 听懂商场内关于促销与营业时间的广播
+transcript_only: true
+speaker_context: 商场内广播
+key_vocabulary:
+  - セール — 促销
+  - 閉店（へいてん）— 关店
+  - 最終日（さいしゅうび）— 最后一天
+key_grammar:
+  - ～までとなっております（敬语：截止到…）
+transcript: |
+  お客様にお知らせいたします。本日まで、地下食品売り場にて秋冬物の
+  セールを開催しております。一部の商品は三十パーセント引きとなって
+  おります。
+
+  また、本日の営業は午後八時までとなっております。閉店間際は大変
+  混み合いますので、お時間に余裕を持ってお買い物をお楽しみください。
+questions:
+  - id: q1
+    question: セールはいつまでか。
+    options:
+      - 今日まで
+      - 明日まで
+      - 来週まで
+    expected: 1
+  - id: q2
+    question: 今日の営業は何時までか。
+    options:
+      - 午後七時
+      - 午後八時
+      - 午後九時
+    expected: 2
+answers:
+  q1: 1
+  q2: 2
+explanation: |
+  q1：「本日まで…セールを開催しております」，故选1。
+  q2：「本日の営業は午後八時まで」，故选2。
+shadowing_practice: 跟读「となっております」「お楽しみください」。
+relations: []

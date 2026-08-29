@@ -1,0 +1,20 @@
+slug: concept-dut
+domain: labview
+item_type: concept
+title: DUT 与测试项
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: DUT（Device Under Test）是被测设备；测试项（Test Item）是 DUT 上的一项具体测试。
+why_it_matters: 测试系统围绕「识别 DUT → 逐项测量 → 判定 → 记录」组织，DUT 身份是追溯的锚点。
+explanation: >
+  通常先用条码/序列号识别 DUT，再按测试序列执行各测试项（电压、电流、功能等），
+  每项输出测量值、上下限与 PASS/FAIL 判定，最后汇总为测试结果。
+example: 一个测试项「输出电压」：测量值 4.98 V，上限 5.00 V，判定 PASS。
+common_mistakes:
+  - 测试结果不关联 DUT 标识，追溯失败。
+related_concepts:
+  - concept-limit-checking
+  - concept-traceability
+practice: 在 practice-dut-simulation 中为模拟 DUT 分配标识。

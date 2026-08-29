@@ -1,0 +1,20 @@
+slug: vocab-kikai
+domain: japanese
+item_type: vocabulary
+title: 機械（きかい）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 機械
+kana: きかい
+meaning: 机械；机器
+part_of_speech: 名詞
+target_level: N2
+semantic_group: technology
+usage: 常见搭配「機械を操作する」「機械化」。
+examples:
+  - text: この工場では機械が部品を作っている。
+    translation: 这个工厂用机械制造零件。
+relations: []
+common_confusion: 与「機会（きかい）」（机会）同音异义，注意区分。

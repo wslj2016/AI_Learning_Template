@@ -1,0 +1,25 @@
+slug: kanji-ken
+domain: japanese
+item_type: kanji
+title: 健（ケン）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 健
+onyomi: ケン
+kunyomi: すこ-やか
+meaning: 健康；强健
+target_level: N2
+compounds:
+  - 健康（けんこう）— 健康
+  - 保健（ほけん）— 保健
+example_sentences:
+  - text: 健康のために早寝早起きをする。
+    translation: 为了健康早睡早起。
+reading_distinction: 健康读けんこう。
+confused_with: 与「健」形近的「建（ケン）」意为建造。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-kenko
+practice: 写出「健康」的读音并造句。

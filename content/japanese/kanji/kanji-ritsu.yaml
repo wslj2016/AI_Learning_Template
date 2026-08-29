@@ -1,0 +1,25 @@
+slug: kanji-ritsu
+domain: japanese
+item_type: kanji
+title: 律（リツ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 律
+onyomi: リツ、リチ
+kunyomi: なし
+meaning: 规律；律法
+target_level: N2
+compounds:
+  - 法律（ほうりつ）— 法律
+  - 規律（きりつ）— 纪律
+example_sentences:
+  - text: 法律は社会のルールだ。
+    translation: 法律是社会的规则。
+reading_distinction: 法律读りつ。
+confused_with: 与「律」形近的「建（ケン）」。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-horitsu
+practice: 写出「法律」的读音。

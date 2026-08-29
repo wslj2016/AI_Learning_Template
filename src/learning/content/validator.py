@@ -12,13 +12,27 @@ from .model import ContentIndex, ContentItem, Curriculum
 UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 STATUSES = frozenset({"draft", "active", "deprecated"})
 
-# Per-item-type required content fields (docs/learning-data-model.md §12.4).
+# Per-item-type required learning-depth fields (docs/content-system.md §5).
 ITEM_CONTENT_FIELDS: dict[str, frozenset[str]] = {
-    "vocabulary": frozenset({"expression", "kana", "meaning", "examples", "part_of_speech", "jlpt_level"}),
-    "kanji": frozenset({"character", "onyomi", "kunyomi", "meaning", "compounds", "jlpt_level"}),
-    "grammar": frozenset({"pattern", "meaning", "formation", "usage", "examples", "jlpt_level"}),
-    "reading": frozenset({"title", "text", "level", "learning_objective", "questions", "answers", "explanation"}),
-    "listening": frozenset({"title", "level", "learning_objective", "transcript", "questions", "answers"}),
+    "vocabulary": frozenset(
+        {"expression", "kana", "meaning", "part_of_speech", "target_level",
+         "semantic_group", "usage", "examples"}
+    ),
+    "kanji": frozenset(
+        {"character", "onyomi", "kunyomi", "meaning", "compounds", "target_level"}
+    ),
+    "grammar": frozenset(
+        {"pattern", "meaning", "formation", "usage", "examples",
+         "target_level", "common_mistakes"}
+    ),
+    "reading": frozenset(
+        {"title", "text", "target_level", "learning_objective",
+         "questions", "answers", "explanation"}
+    ),
+    "listening": frozenset(
+        {"title", "target_level", "learning_objective", "transcript",
+         "questions", "answers", "transcript_only"}
+    ),
     "concept": frozenset({"title", "definition", "why_it_matters", "explanation", "example", "common_mistakes"}),
     "pattern": frozenset({"pattern_name", "problem", "when_to_use", "structure", "example", "tradeoffs", "common_mistakes"}),
     "vi": frozenset({"title", "objective", "inputs", "outputs", "expected_behavior", "explanation", "related_concepts", "related_skills"}),
@@ -177,8 +191,10 @@ class ContentValidator:
         out: list[str] = []
         for curriculum in index.curricula:
             out.extend(self._validate_curriculum(index, curriculum))
+            out.extend(self._validate_prerequisite_dag(index, curriculum))
         for item in index.items.values():
             out.extend(self._validate_item_relations(index, item))
+        out.extend(self._validate_coverage(index))
         for task in index.tasks:
             missing = [slug for slug in task.item_slugs if slug not in index.items_by_slug]
             if missing:
@@ -194,6 +210,59 @@ class ContentValidator:
                 out.append(f"{task.path}: task {task.task_id!r} resolves to no items")
             if not task.instructions:
                 out.append(f"{task.path}: task {task.task_id!r} has no instructions")
+        return out
+
+    def _validate_prerequisite_dag(self, index: ContentIndex, curriculum: Curriculum) -> list[str]:
+        """Detect circular module prerequisite chains."""
+        out: list[str] = []
+        by_id = {m.module_id: m for m in curriculum.modules}
+        visiting: set[str] = set()
+        visited: set[str] = set()
+
+        def visit(module_id: str, path: list[str]) -> None:
+            if module_id in visiting:
+                cycle = " -> ".join([*path, module_id])
+                out.append(
+                    f"{curriculum.path}: circular prerequisite detected: {cycle}"
+                )
+                return
+            if module_id in visited:
+                return
+            visiting.add(module_id)
+            for prereq in by_id[module_id].prerequisite_modules:
+                if prereq in by_id:
+                    visit(prereq, [*path, module_id])
+            visiting.discard(module_id)
+            visited.add(module_id)
+
+        for module in curriculum.modules:
+            visit(module.module_id, [])
+        return out
+
+    def _validate_coverage(self, index: ContentIndex) -> list[str]:
+        """Every item must be reachable from a module and referenced by a task,
+        unless explicitly marked informational."""
+        out: list[str] = []
+        module_items = {
+            item.slug
+            for curriculum in index.curricula
+            for module in curriculum.modules
+            for item in module.items
+        }
+        task_items = {slug for task in index.tasks for slug in task.item_slugs}
+
+        for slug, item in index.items_by_slug.items():
+            informational = bool(item.content.get("informational"))
+            if informational:
+                continue
+            if slug not in module_items:
+                out.append(
+                    f"{item.path}: item {slug!r} is not reachable from any curriculum module"
+                )
+            if slug not in task_items:
+                out.append(
+                    f"{item.path}: item {slug!r} is not referenced by any learning task"
+                )
         return out
 
     def _validate_curriculum(self, index: ContentIndex, curriculum: Curriculum) -> list[str]:

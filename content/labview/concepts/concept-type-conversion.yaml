@@ -1,0 +1,19 @@
+slug: concept-type-conversion
+domain: labview
+item_type: concept
+title: 类型转换
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: 类型转换把一种数据类型的值转换为另一种兼容类型。
+why_it_matters: 测量结果需要转成字符串写入报告；整数与浮点运算需要统一类型。
+explanation: >
+  常用转换包括：数值→字符串（Format Into String / Number To Fractional String）、
+  数值→布尔（Compare）、字符串→数值（Scan From String）。转换不当会丢精度或报错。
+example: 用 Number To Decimal String 把测量值 12.5 转成字符串 "12.5"。
+common_mistakes:
+  - 用强制转换（Coerce）掩盖类型错误，导致隐性精度损失。
+related_concepts:
+  - concept-data-types
+practice: 在 exercise-limit-check 中把结果转字符串输出。

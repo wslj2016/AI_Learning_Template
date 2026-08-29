@@ -1,0 +1,20 @@
+slug: concept-clusters
+domain: labview
+item_type: concept
+title: 簇（Cluster）
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: 簇是不同类型元素的组合，把相关数据打包成一个整体。
+why_it_matters: 错误簇（status/code/source）就是簇的典型应用，能把多个关联数据一次传递。
+explanation: >
+  簇在框图上显示为粗边框端子；用 Bundle / Unbundle 打包与拆分元素。
+  使用簇可以简化连线，但注意簇元素顺序必须一致。
+example: 把「测量值 + 时间戳 + 错误」打包成一个簇，通过一根线传递到报告子 VI。
+common_mistakes:
+  - 两个结构相同但元素顺序不同的簇无法直接连线。
+related_concepts:
+  - concept-data-types
+  - concept-error-cluster
+practice: 在 practice-array-cluster 中创建并打包一个簇。

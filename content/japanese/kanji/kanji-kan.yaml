@@ -1,0 +1,25 @@
+slug: kanji-kan
+domain: japanese
+item_type: kanji
+title: 環（カン）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 環
+onyomi: カン
+kunyomi: わ
+meaning: 环；周围
+target_level: N2
+compounds:
+  - 環境（かんきょう）— 环境
+  - 循環（じゅんかん）— 循环
+example_sentences:
+  - text: 環境を守るためにごみを減らす。
+    translation: 为了保护环境减少垃圾。
+reading_distinction: 環境读かんきょう。
+confused_with: 与「環」形近的「還（カン）」意为归还。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-kankyo
+practice: 写出「環境」的读音并造句。

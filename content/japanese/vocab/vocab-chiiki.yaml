@@ -1,0 +1,20 @@
+slug: vocab-chiiki
+domain: japanese
+item_type: vocabulary
+title: 地域（ちいき）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 地域
+kana: ちいき
+meaning: 地区；区域；地域
+part_of_speech: 名詞
+target_level: N2
+semantic_group: society
+usage: 常见搭配「地域社会」「地域の人々」。
+examples:
+  - text: 地域のイベントに参加する。
+    translation: 参加地区的活动。
+relations: []
+common_confusion: 与「地方（ちほう）」（地方、外地）范围不同。

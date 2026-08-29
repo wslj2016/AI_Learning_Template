@@ -1,0 +1,20 @@
+slug: vocab-bukka
+domain: japanese
+item_type: vocabulary
+title: 物価（ぶっか）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 物価
+kana: ぶっか
+meaning: 物价
+part_of_speech: 名詞
+target_level: N2
+semantic_group: economy
+usage: 常见搭配「物価が上がる」「物価の上昇」。
+examples:
+  - text: 最近、物価が上がっている。
+    translation: 最近物价在上涨。
+relations: []
+common_confusion: 与「値段（ねだん）」（具体价格）区别：物価是整体水平。

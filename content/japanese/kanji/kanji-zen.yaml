@@ -2,7 +2,7 @@ slug: kanji-zen
 domain: japanese
 item_type: kanji
 title: 善（ゼン）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -10,7 +10,7 @@ character: 善
 onyomi: ゼン
 kunyomi: よ-い
 meaning: 善；好；良好
-jlpt_level: N2
+target_level: N2
 compounds:
   - 改善（かいぜん）— 改善
   - 善意（ぜんい）— 善意

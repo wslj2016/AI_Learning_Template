@@ -1,0 +1,25 @@
+slug: grammar-shidai
+domain: japanese
+item_type: grammar
+title: ～次第（しだい）
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～次第
+meaning: 一…就…；取决于…
+formation: 動詞ます形＋次第（一…就…）；名詞＋次第（取决于…）
+usage: >
+  两种用法：①「Ｖます＋次第」表示前项一发生立刻做后项（正式、书面）；
+  ②「名詞＋次第だ」表示结果取决于该名词。
+examples:
+  - text: 資料ができ次第、送ります。
+    translation: 资料一做好就发送。
+  - text: 成功するかどうかは努力次第だ。
+    translation: 能否成功取决于努力。
+common_mistakes:
+  - ①用法不能接「た形」；「～次第だ」是②用法。
+target_level: N2
+relations: []
+practice:
+  - 填空：着き（    ）、ご連絡いたします。

@@ -2,7 +2,7 @@ slug: vocab-tekisetsu
 domain: japanese
 item_type: vocabulary
 title: 適切（てきせつ）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -10,7 +10,9 @@ expression: 適切
 kana: てきせつ
 meaning: 恰当；适当；合适
 part_of_speech: ナ形容詞
-jlpt_level: N2
+semantic_group: abstract
+usage: 表示恰当、合适；常见搭配「適切な＋名詞」。
+target_level: N2
 examples:
   - text: 適切な言葉を選ぶ。
     translation: 选择恰当的话语。

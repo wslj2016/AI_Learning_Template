@@ -1,0 +1,21 @@
+slug: project-full-flow
+domain: labview
+item_type: project_task
+title: 完整测试流程项目（条码→测量→判定→报告）
+content_version: 1
+status: active
+source:
+  type: synthetic
+goal: 实现概念化完整测试流程：条码/DUT 识别 → 测量 → 判定 → 结果 → 报告
+acceptance_criteria:
+  - 通过条码（模拟字符串）识别 DUT 序列号
+  - 至少两项测量经限值判定
+  - 报告包含 DUT、测量值、上下限、判定、时间戳
+  - 模拟/真实测量可切换（抽象接口）
+steps:
+  - 用字符串控件模拟条码扫码，作为 DUT 标识。
+  - 复用 practice-dut-simulation 的抽象测量接口。
+  - 复用 vi-limit-check 与 vi-report-generator。
+  - 组合为序列：识别 → 测量 → 判定 → 记录 → 报告。
+  - 用模拟数据跑通全流程并自评。
+attachments: []

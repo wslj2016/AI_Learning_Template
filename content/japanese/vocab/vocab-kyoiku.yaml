@@ -1,0 +1,20 @@
+slug: vocab-kyoiku
+domain: japanese
+item_type: vocabulary
+title: 教育（きょういく）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 教育
+kana: きょういく
+meaning: 教育
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: education
+usage: 常见搭配「教育を受ける」「教育制度」。
+examples:
+  - text: 子供に良い教育を受けさせたい。
+    translation: 想让孩子接受好的教育。
+relations: []
+common_confusion: 与「訓練（くんれん）」（训练）区别：教育是整体培养。

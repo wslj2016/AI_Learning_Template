@@ -1,0 +1,25 @@
+slug: kanji-mei
+domain: japanese
+item_type: kanji
+title: 明（メイ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 明
+onyomi: メイ、ミョウ
+kunyomi: あか-るい、あ-ける
+meaning: 明亮；明白；明天
+target_level: N2
+compounds:
+  - 説明（せつめい）— 说明
+  - 明確（めいかく）— 明确
+example_sentences:
+  - text: 説明が明確でわかりやすい。
+    translation: 说明明确易懂。
+reading_distinction: 説明读めい；明日读あした（训读）。
+confused_with: 与「名（メイ）」同音，注意字形。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-setsumei
+practice: 写出「明るい」的汉字与读音。

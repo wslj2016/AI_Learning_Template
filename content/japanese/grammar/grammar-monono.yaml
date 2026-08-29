@@ -2,7 +2,7 @@ slug: grammar-monono
 domain: japanese
 item_type: grammar
 title: ～ものの
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -21,7 +21,7 @@ examples:
     translation: 虽然难，但值得做。
 common_mistakes:
   - 与「のに」区别：ものの后项是客观事实，のに后项带强烈不满/意外语气。
-jlpt_level: N2
+target_level: N2
 relations:
   - relation_type: related_to
     target_slug: grammar-nikagitte

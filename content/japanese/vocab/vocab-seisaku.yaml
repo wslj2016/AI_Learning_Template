@@ -1,0 +1,20 @@
+slug: vocab-seisaku
+domain: japanese
+item_type: vocabulary
+title: 政策（せいさく）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 政策
+kana: せいさく
+meaning: 政策
+part_of_speech: 名詞
+target_level: N2
+semantic_group: politics-public
+usage: 常见搭配「政府の政策」「政策を打ち出す」。
+examples:
+  - text: 新しい経済政策が発表された。
+    translation: 公布了新的经济政策。
+relations: []
+common_confusion: 与「対策（たいさく）」（对策）区别：政策是宏观方针。

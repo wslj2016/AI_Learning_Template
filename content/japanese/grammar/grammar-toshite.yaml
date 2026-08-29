@@ -2,7 +2,7 @@ slug: grammar-toshite
 domain: japanese
 item_type: grammar
 title: ～として
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -21,7 +21,7 @@ examples:
     translation: 这是作为过来人的建议。
 common_mistakes:
   - 与「にとって」（从…角度来看）区别：として是身份/立场，にとって是评价角度。
-jlpt_level: N2
+target_level: N2
 relations:
   - relation_type: related_to
     target_slug: grammar-niyotte

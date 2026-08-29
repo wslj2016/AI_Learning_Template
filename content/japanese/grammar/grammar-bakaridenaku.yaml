@@ -2,7 +2,7 @@ slug: grammar-bakaridenaku
 domain: japanese
 item_type: grammar
 title: ～ばかりでなく
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -21,7 +21,7 @@ examples:
     translation: 不仅价格贵，质量也差。
 common_mistakes:
   - 与「ばかり」（光是…）区别：ばかりでなく是递进，ばかり是限定。
-jlpt_level: N2
+target_level: N2
 relations:
   - relation_type: related_to
     target_slug: grammar-ippou

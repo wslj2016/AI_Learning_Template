@@ -2,7 +2,7 @@ slug: grammar-wake-dewa-nai
 domain: japanese
 item_type: grammar
 title: ～わけではない
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -21,7 +21,7 @@ examples:
     translation: 并不是因为喜欢才去留学的。
 common_mistakes:
   - 与「わけがない」（不可能）混淆：わけではない是部分否定，わけがない是完全不可能。
-jlpt_level: N2
+target_level: N2
 relations:
   - relation_type: related_to
     target_slug: grammar-nichigainai

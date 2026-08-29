@@ -1,0 +1,23 @@
+slug: grammar-nikanshite
+domain: japanese
+item_type: grammar
+title: ～に関して
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～に関して
+meaning: 关于…；有关…
+formation: 名詞 ＋ に関して（は）／に関する＋名詞
+usage: 书面、正式场合表示“关于某事项”，比「について」更正式；常见于通知、论文、商务文。
+examples:
+  - text: この問題に関して、詳しい説明が必要だ。
+    translation: 关于这个问题，需要详细说明。
+  - text: 契約に関する書類を提出してください。
+    translation: 请提交有关合同的资料。
+common_mistakes:
+  - 与「について」区别：に関して更书面；「に関する」修饰名词。
+target_level: N2
+relations: []
+practice:
+  - 填空：会議の日程（    ）お知らせします。

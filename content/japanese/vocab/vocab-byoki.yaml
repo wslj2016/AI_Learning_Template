@@ -1,0 +1,20 @@
+slug: vocab-byoki
+domain: japanese
+item_type: vocabulary
+title: 病気（びょうき）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 病気
+kana: びょうき
+meaning: 疾病；生病
+part_of_speech: 名詞
+target_level: N2
+semantic_group: health
+usage: 常见搭配「病気になる」「病気にかかる」。
+examples:
+  - text: 病気で会社を休んだ。
+    translation: 因病请假没去公司。
+relations: []
+common_confusion: 与「怪我（けが）」（受伤）区别：病気是疾病。

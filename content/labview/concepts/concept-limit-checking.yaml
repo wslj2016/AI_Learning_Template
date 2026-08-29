@@ -1,0 +1,19 @@
+slug: concept-limit-checking
+domain: labview
+item_type: concept
+title: 限值判定（Limit Checking）
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: 限值判定把测量值与上下限比较，输出 PASS/FAIL 与判定依据。
+why_it_matters: 测试的核心输出就是「合格/不合格」，判定规则必须可配置、可追溯。
+explanation: >
+  每个测试项配置 lower limit / upper limit；测量值在闭区间内为 PASS。
+  同时记录测量值、上限、下限、判定结果，供报告与追溯。
+example: 输出电压下限 4.90 V、上限 5.10 V，测得 5.05 V → PASS。
+common_mistakes:
+  - 边界值处理不一致（≥/≤ 与 >/< 混用），不同批次结果不一致。
+related_concepts:
+  - concept-dut
+practice: 在 practice-limit-check 与 exercise-limit-check 中实现判定。

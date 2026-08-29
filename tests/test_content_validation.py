@@ -9,8 +9,8 @@ def test_repo_content_is_valid(repo_root):
     index = ContentLoader(repo_root).load()
     diagnostics = ContentValidator().validate(index)
     assert diagnostics == []
-    assert len(index.items) == 44
-    assert len(index.tasks) == 12
+    assert len(index.items) == 178
+    assert len(index.tasks) == 21
 
 
 def test_every_item_referenced_by_module_and_task(repo_root):

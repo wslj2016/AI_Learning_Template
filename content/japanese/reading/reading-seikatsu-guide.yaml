@@ -1,0 +1,46 @@
+slug: reading-seikatsu-guide
+domain: japanese
+item_type: reading
+title: ごみの出し方（説明文）
+content_version: 1
+status: active
+source:
+  type: synthetic
+target_level: N2
+difficulty: 3
+learning_objective: 理解规则说明文中的分类要求与例外
+vocabulary_support:
+  - 分別（ぶんべつ）— 分类
+  - 粗大ごみ（そだいごみ）— 大件垃圾
+text: |
+  この地域では、ごみを四つの種類に分別して出すことになっています。
+  燃えるごみは毎週月曜日と木曜日、燃えないごみは毎週水曜日です。
+  資源ごみは毎月第一土曜日です。
+
+  なお、家具などの粗大ごみは、事前に市役所へ連絡して、収集日を予約する
+  必要があります。予約なしで出した場合は収集されませんのでご注意ください。
+  また、資源ごみの日には、必ず指定の袋を使ってください。
+questions:
+  - id: q1
+    question: 燃えないごみはいつ出すか。
+    options:
+      - 毎週月曜日
+      - 毎週水曜日
+      - 毎月第一土曜日
+    expected: 2
+  - id: q2
+    question: 粗大ごみを出すために必要なことは何か。
+    options:
+      - 指定の袋を使うこと
+      - 市役所へ連絡して収集日を予約すること
+      - 近所の人に知らせること
+    expected: 2
+answers:
+  q1: 2
+  q2: 2
+explanation: |
+  q1：文中「燃えないごみは毎週水曜日」，故选2。
+  q2：粗大ごみ需「市役所へ連絡して、収集日を予約する」，故选2。
+common_traps:
+  - 「指定の袋」是针对资源ごみ的要求，不是粗大ごみ。
+relations: []

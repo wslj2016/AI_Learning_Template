@@ -1,0 +1,25 @@
+slug: kanji-koku
+domain: japanese
+item_type: kanji
+title: 告（コク）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 告
+onyomi: コク
+kunyomi: つ-げる
+meaning: 告知；宣告
+target_level: N2
+compounds:
+  - 報告（ほうこく）— 报告
+  - 広告（こうこく）— 广告
+example_sentences:
+  - text: 会議の結果をみんなに告げる。
+    translation: 向大家宣布会议结果。
+reading_distinction: 報告读こく；広告读こく。
+confused_with: 与「告」形近的「先（セン）」。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-hokoku
+practice: 写出「広告」的读音。

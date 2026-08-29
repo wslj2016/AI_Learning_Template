@@ -1,0 +1,44 @@
+slug: reading-shop-notice
+domain: japanese
+item_type: reading
+title: 店内のお知らせ
+content_version: 1
+status: active
+source:
+  type: synthetic
+target_level: N2
+difficulty: 1
+learning_objective: 读懂商店内的简短通知并提取关键信息
+vocabulary_support:
+  - 改装（かいそう）— 装修
+  - 休業（きゅうぎょう）— 停业
+text: |
+  お客様各位
+
+  日頃のご愛顧をありがとうございます。当店は設備の改装のため、
+  来月の一日から七日まで休業いたします。八日から通常通り営業いたします。
+  ご不便をおかけしますが、何卒よろしくお願い申し上げます。
+questions:
+  - id: q1
+    question: 店はいつからいつまで休みか。
+    options:
+      - 来月の一日から七日まで
+      - 来月の一日から八日まで
+      - 今月の七日まで
+    expected: 1
+  - id: q2
+    question: 休業の理由は何か。
+    options:
+      - 店の改装のため
+      - 従業員不足のため
+      - 天気のため
+    expected: 1
+answers:
+  q1: 1
+  q2: 1
+explanation: |
+  q1：文中明确「来月の一日から七日まで休業いたします」，故选1。
+  q2：理由为「設備の改装のため」，故选1。
+common_traps:
+  - 不要把「八日から営業」误读为休到八日。
+relations: []

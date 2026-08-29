@@ -1,0 +1,20 @@
+slug: concept-terminals-wires
+domain: labview
+item_type: concept
+title: 端子与连线
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: 端子（Terminal）是前面板对象在框图上的端口，连线（Wire）传输数据。
+why_it_matters: 连线是数据流的核心通道；连线类型由数据类型决定。
+explanation: >
+  不同类型的数据线颜色不同：数值为橙色/蓝色，布尔为绿色，字符串为粉色。
+  连线必须从一个数据源到一个或多个数据目标；断线（虚线）表示类型不匹配或未连接。
+example: 把布尔灯连到数值函数上会立即出现断线，因为类型不匹配。
+common_mistakes:
+  - 强行连线类型不匹配的对象，留下断线错误。
+related_concepts:
+  - concept-data-types
+  - concept-dataflow
+practice: 在 practice-simple-vi 中故意制造断线并观察错误提示。

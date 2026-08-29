@@ -1,0 +1,20 @@
+slug: vocab-nyugaku
+domain: japanese
+item_type: vocabulary
+title: 入学（にゅうがく）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 入学
+kana: にゅうがく
+meaning: 入学
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: education
+usage: 常见搭配「大学に入学する」「入学試験」。
+examples:
+  - text: 春に大学へ入学する。
+    translation: 春天进入大学。
+relations: []
+common_confusion: 与「入社（にゅうしゃ）」（入职）对应不同场景。

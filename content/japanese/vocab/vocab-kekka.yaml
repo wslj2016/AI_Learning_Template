@@ -2,7 +2,7 @@ slug: vocab-kekka
 domain: japanese
 item_type: vocabulary
 title: 結果（けっか）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -10,7 +10,9 @@ expression: 結果
 kana: けっか
 meaning: 结果；后果
 part_of_speech: 名詞
-jlpt_level: N2
+semantic_group: abstract
+usage: 表示事情的结果；常见搭配「～の結果」「～した結果」。
+target_level: N2
 examples:
   - text: 試験の結果を聞く。
     translation: 打听考试结果。

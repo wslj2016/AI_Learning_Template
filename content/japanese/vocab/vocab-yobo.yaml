@@ -1,0 +1,20 @@
+slug: vocab-yobo
+domain: japanese
+item_type: vocabulary
+title: 予防（よぼう）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 予防
+kana: よぼう
+meaning: 预防
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: health
+usage: 常见搭配「予防する」「予防策」「予防接種」。
+examples:
+  - text: かぜを予防するために手を洗う。
+    translation: 为了预防感冒而洗手。
+relations: []
+common_confusion: 与「防止（ぼうし）」（防止）区别：予防强调事前防御。

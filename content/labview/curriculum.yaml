@@ -1,46 +1,59 @@
 curriculum_id: labview-core
 domain: labview
-goal: 独立掌握 LabVIEW 编程基础与简单测量/测试应用能力（面向测量与测试工作场景）
+goal: 独立掌握 LabVIEW 编程基础与测量/测试自动化应用能力（面向测量与测试工作场景）
 title: LabVIEW 核心课程（测量/测试方向）
 description: >
-  自包含的 LabVIEW 核心课程：从编程基础、VI 基础、数据流、循环/结构、
-  错误处理到设计模式与简单测量应用。全部内容自带解释、示例与练习任务，
-  不依赖外部教程；docs/labview/ 中的 ATE 约定仅作参考（Optional）。
-version: 1
+  自包含的 LabVIEW 核心课程 v2：Fundamentals → VI Basics → Structures →
+  Error Handling → Patterns → DAQ → Test Engineering → Project Practice。
+  全部内容自带解释、示例与练习；docs/labview/ 的 ATE 约定仅作可选参考。
+version: 2
 prerequisites: []
 completion_criteria:
-  - 概念自检通过（Virtual Instrument / Dataflow / 前面板/程序框图 / 错误簇）
-  - 完成循环、错误处理练习并满足完成标准
-  - 完成小型测量 VI 项目任务并通过验收标准
+  - 概念自检覆盖全部概念条目
+  - 循环/错误/判定练习满足完成标准
+  - 完成测试序列与完整测试流程项目并通过验收标准
 modules:
   - module_id: labview-fundamentals
-    title: Programming Fundamentals
-    objective: 理解 VI、前面板/程序框图与数据流的基础概念
+    title: Stage 1 — Programming Fundamentals
+    objective: 建立 LabVIEW 心智模型：VI、前面板/框图、数据流、数据类型、数组/簇
     order: 1
     prerequisite_modules: []
     items:
       - concept-vi
       - concept-front-panel-block-diagram
       - concept-dataflow
+      - concept-controls-indicators
+      - concept-terminals-wires
+      - concept-data-types
+      - concept-arrays
+      - concept-clusters
+      - concept-type-conversion
   - module_id: labview-vi-basics
-    title: VI Basics
-    objective: 能创建简单 VI，放置控件/指示器并连线
+    title: Stage 2 — VI Basics
+    objective: 掌握简单 VI 与子 VI（连线板、模块化、命名、文档）
     order: 2
     prerequisite_modules: [labview-fundamentals]
     items:
+      - concept-subvi
       - vi-measurement
       - practice-simple-vi
+      - practice-subvi
+      - exercise-subvi-modularize
   - module_id: labview-structures
-    title: Structures & Loops
-    objective: 掌握 While/For 循环与移位寄存器，完成循环练习
+    title: Stage 3 — Programming Structures
+    objective: 掌握 While/For 循环、Case 结构、自动索引、数组/簇操作与定时
     order: 3
     prerequisite_modules: [labview-vi-basics]
     items:
+      - concept-timing
       - practice-while-loop
+      - practice-case-structure
+      - practice-array-cluster
       - exercise-loop-sum
+      - exercise-case-converter
   - module_id: labview-error-handling
-    title: Error Handling
-    objective: 理解错误簇与 error in/error out 约定，实现错误传播
+    title: Stage 4 — Error Handling
+    objective: 理解错误簇、错误传播与清理模式
     order: 4
     prerequisite_modules: [labview-structures]
     items:
@@ -48,24 +61,48 @@ modules:
       - practice-error-handling
       - exercise-error-propagation
   - module_id: labview-patterns
-    title: Design Patterns
-    objective: 掌握状态机模式并在简单场景中实现
+    title: Stage 5 — Architecture / Design Patterns
+    objective: 掌握状态机、生产者-消费者、事件驱动与测试序列模式
     order: 5
     prerequisite_modules: [labview-error-handling]
     items:
       - pattern-state-machine
       - practice-state-machine
+      - pattern-producer-consumer
+      - pattern-event-driven
+      - exercise-message-queue
+      - pattern-test-sequence
   - module_id: labview-daq
-    title: Data Acquisition Basics
-    objective: 能读取一个测量值并在前面板显示
+    title: Stage 6 — Measurement / Instrumentation
+    objective: 理解仪器抽象、VISA 命令/查询、模拟仪器与测量读取
     order: 6
     prerequisite_modules: [labview-patterns]
     items:
       - practice-read-measurement
-  - module_id: labview-project-practice
-    title: Project Practice
-    objective: 完成一个小型测量 VI 项目任务（读值、显示、生成报告）
+      - concept-instrument-abstraction
+      - concept-visa
+      - concept-simulated-instrument
+  - module_id: labview-test-engineering
+    title: Stage 7 — Test Automation
+    objective: 掌握 DUT 识别、限值判定、测试序列、记录与可追溯性
     order: 7
     prerequisite_modules: [labview-daq]
     items:
+      - concept-dut
+      - concept-limit-checking
+      - concept-traceability
+      - vi-limit-check
+      - practice-limit-check
+      - exercise-limit-check
+      - vi-report-generator
+      - practice-report-logging
+      - practice-dut-simulation
+  - module_id: labview-project-practice
+    title: Stage 8 — Practical Project
+    objective: 完成小型测量 VI、测试序列与完整测试流程项目
+    order: 8
+    prerequisite_modules: [labview-test-engineering]
+    items:
       - project-measurement-vi
+      - project-test-sequence
+      - project-full-flow

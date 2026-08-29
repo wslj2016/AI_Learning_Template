@@ -1,0 +1,30 @@
+slug: grammar-vs-ni
+domain: japanese
+item_type: grammar
+title: 对比组：によって / にとって / に対して
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～によって ／ ～にとって ／ ～に対して
+meaning: 根据/通过/被… ／ 对…来说 ／ 对…、相对于…
+formation: 全部为「名詞＋に」句型，接续不同。
+usage: >
+  ①によって：手段（通过）、原因（因为）、被动主体（被），或“因…而异”；
+  ②にとって：从某人角度评价（对…来说）；
+  ③に対して：面向对象的行为（对…）、与…相比。
+examples:
+  - text: 人によって考え方が違う。（因…而异）
+    translation: 想法因人而异。
+  - text: 私にとって、家族が一番大切だ。（对…来说）
+    translation: 对我来说，家人最重要。
+  - text: お客様に対して丁寧に話す。（对…）
+    translation: 对客人礼貌地说话。
+common_mistakes:
+  - にとって后多接评价/判断；に対して后多接行为/态度。
+target_level: N2
+relations:
+  - relation_type: related_to
+    target_slug: grammar-niyotte
+practice:
+  - 选择：学生（a. にとって b. に対して）、この問題は難しすぎる。（评价角度）

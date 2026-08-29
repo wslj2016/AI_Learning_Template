@@ -1,0 +1,24 @@
+slug: vocab-renraku
+domain: japanese
+item_type: vocabulary
+title: 連絡（れんらく）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 連絡
+kana: れんらく
+meaning: 联系；联络
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: communication
+usage: 常见搭配「連絡する」「連絡を取る」「ご連絡ください」。
+examples:
+  - text: 決まり次第、ご連絡します。
+    translation: 一有结果就联系您。
+relations:
+  - relation_type: related_to
+    target_slug: kanji-ren
+  - relation_type: related_to
+    target_slug: kanji-raku
+common_confusion: 与「通信」区别：連絡是人际联系。

@@ -1,0 +1,29 @@
+slug: grammar-vs-monono-noni
+domain: japanese
+item_type: grammar
+title: 对比组：ものの / のに
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～ものの ／ ～のに
+meaning: 虽然…但是…
+formation: 両方とも普通形接续；な形容詞・名詞用「な／の」。
+usage: >
+  ①ものの：承认前项事实，后项为客观结果，转折语气冷静、书面；
+  ②のに：后项与预期相反，含强烈不满、意外、遗憾语气，口语常用。
+  考试中依据“是否含感情色彩”选择。
+examples:
+  - text: 買ったものの、一度も使っていない。（冷静转折）
+    translation: 虽然买了，一次也没用。
+  - text: せっかく来たのに、店は閉まっていた。（遗憾不满）
+    translation: 好不容易来了，店却关着。
+common_mistakes:
+  - 把のに的强烈感情用于正式书面场合（不自然）。
+  - 把ものの用于强烈不满（不自然）。
+target_level: N2
+relations:
+  - relation_type: related_to
+    target_slug: grammar-monono
+practice:
+  - 选择：約束した（a. ものの b. のに）、すっかり忘れていた。（不满语气）

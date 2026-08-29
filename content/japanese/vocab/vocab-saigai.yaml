@@ -1,0 +1,20 @@
+slug: vocab-saigai
+domain: japanese
+item_type: vocabulary
+title: 災害（さいがい）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 災害
+kana: さいがい
+meaning: 灾害
+part_of_speech: 名詞
+target_level: N2
+semantic_group: society
+usage: 常见搭配「自然災害」「災害に備える」。
+examples:
+  - text: 地震などの自然災害に備える。
+    translation: 为地震等自然灾害做准备。
+relations: []
+common_confusion: 与「事故（じこ）」（事故）区别：災害多为自然灾害。

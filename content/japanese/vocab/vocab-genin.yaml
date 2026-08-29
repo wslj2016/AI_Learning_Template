@@ -1,0 +1,20 @@
+slug: vocab-genin
+domain: japanese
+item_type: vocabulary
+title: 原因（げんいん）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 原因
+kana: げんいん
+meaning: 原因
+part_of_speech: 名詞
+target_level: N2
+semantic_group: cause-effect
+usage: 常见搭配「原因を調べる」「～が原因で」。
+examples:
+  - text: 事故の原因を調べている。
+    translation: 正在调查事故原因。
+relations: []
+common_confusion: 与「理由（りゆう）」（理由）区别：原因是客观事实，理由是主观说明。

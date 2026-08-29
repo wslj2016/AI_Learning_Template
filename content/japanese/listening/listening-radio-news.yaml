@@ -1,0 +1,47 @@
+slug: listening-radio-news
+domain: japanese
+item_type: listening
+title: ラジオニュース
+content_version: 1
+status: active
+source:
+  type: synthetic
+target_level: N2
+learning_objective: 听懂新闻短讯中的数字、时间与事件要点
+transcript_only: true
+speaker_context: 广播新闻播音员
+key_vocabulary:
+  - 路線（ろせん）— 线路
+  - 見込み（みこみ）— 预计
+key_grammar:
+  - ～見込みです（预计…）
+transcript: |
+  ニュースをお伝えします。今朝の大雨の影響で、中央線は午前八時から
+  運転を見合わせております。現在、復旧作業が進められており、
+  正午ごろには運転を再開する見込みです。
+
+  また、市内の小学校では、雨のため始業時間を一時間遅らせる対応を
+  とったということです。
+questions:
+  - id: q1
+    question: 中央線はいつ運転を見合わせたか。
+    options:
+      - 午前八時
+      - 正午
+      - 午後一時
+    expected: 1
+  - id: q2
+    question: 小学校はどのような対応をとったか。
+    options:
+      - 一日休校にした
+      - 始業時間を一時間遅らせた
+      - 午後だけ休みにした
+    expected: 2
+answers:
+  q1: 1
+  q2: 2
+explanation: |
+  q1：「午前八時から運転を見合わせております」，故选1。
+  q2：「始業時間を一時間遅らせる対応」，故选2。
+shadowing_practice: 跟读「運転を見合わせております」「再開する見込みです」。
+relations: []

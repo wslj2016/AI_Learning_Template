@@ -1,0 +1,20 @@
+slug: vocab-oshirase
+domain: japanese
+item_type: vocabulary
+title: お知らせ（おしらせ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: お知らせ
+kana: おしらせ
+meaning: 通知；告知
+part_of_speech: 名詞
+target_level: N2
+semantic_group: daily-life
+usage: 公共场所/机构通知常用；动词形「知らせる」。
+examples:
+  - text: 営業時間変更のお知らせです。
+    translation: 这是关于营业时间变更的通知。
+relations: []
+common_confusion: 与「知らせ」（消息）几乎同义，お知らせ更正式。

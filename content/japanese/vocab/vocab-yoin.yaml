@@ -1,0 +1,22 @@
+slug: vocab-yoin
+domain: japanese
+item_type: vocabulary
+title: 要因（よういん）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 要因
+kana: よういん
+meaning: 要因；主要因素
+part_of_speech: 名詞
+target_level: N2
+semantic_group: cause-effect
+usage: 常见搭配「成功の要因」「要因を分析する」。
+examples:
+  - text: 売り上げが伸びた要因を分析する。
+    translation: 分析销售额增长的主要因素。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-genin
+common_confusion: 与「原因」区别：要因是多个促成因素之一。

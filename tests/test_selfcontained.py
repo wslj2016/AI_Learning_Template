@@ -27,6 +27,15 @@ def test_core_curriculum_executable_without_external_materials(tmp_path):
         assert task.instructions
 
 
+def test_loader_external_exclusion_flag(repo_root):
+    index = ContentLoader(repo_root).load(include_external=False)
+    assert index.external_materials == []
+    diagnostics = ContentValidator().validate(index)
+    assert diagnostics == []
+    assert len(index.items) == 178
+    assert len(index.tasks) == 21
+
+
 def test_external_materials_are_optional_metadata(repo_root):
     index = ContentLoader(repo_root).load()
     assert index.external_materials

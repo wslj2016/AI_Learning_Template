@@ -1,0 +1,28 @@
+slug: exercise-case-converter
+domain: labview
+item_type: exercise
+title: Case 结构转换练习
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 用 Case 结构实现单位换算器
+inputs:
+  - value（DBL）
+  - unit_in（enum: C/F）
+  - unit_out（enum: C/F）
+outputs:
+  - converted（DBL）
+goal: 根据输入单位把温度在摄氏与华氏之间换算
+constraints:
+  - 必须使用 Case 结构
+  - C→F：value×9/5+32；F→C：(value−32)×5/9
+expected_output: 100 C → 212 F；32 F → 0 C
+completion_criteria:
+  - 四对单位组合结果全部正确
+hints:
+  - 用两个 Case（unit_in、unit_out）嵌套或组合条件。
+  - 先把输入统一为摄氏，再转换到目标单位，逻辑更清晰。
+evaluation:
+  question: 四对组合是否全部正确？
+  rule: 100C→212F、0C→32F、32F→0C、212F→100C

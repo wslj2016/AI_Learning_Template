@@ -2,7 +2,7 @@ slug: kanji-zo
 domain: japanese
 item_type: kanji
 title: 増（ゾウ）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -10,7 +10,7 @@ character: 増
 onyomi: ゾウ
 kunyomi: ま-す、ふ-える、ふ-やす
 meaning: 增加
-jlpt_level: N2
+target_level: N2
 compounds:
   - 増加（ぞうか）— 增加
   - 増える／増やす — 增加（自动/他动）

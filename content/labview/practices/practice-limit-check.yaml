@@ -1,0 +1,25 @@
+slug: practice-limit-check
+domain: labview
+item_type: practice
+title: 实现限值判定
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 使用 vi-limit-check 模板实现一个可配置限值的判定
+difficulty: 3
+prerequisites:
+  - practice-array-cluster
+expected_result: 输入测量值与上下限后显示 PASS/FAIL
+completion_criteria:
+  - 判定规则为闭区间（含边界）
+  - 输出包含测量值、上下限与判定
+  - 错误簇正确传递
+instructions:
+  - 基于 vi-limit-check 实现判定子 VI。
+  - 用三个数值控件输入 value/lower/upper。
+  - 前面板用枚举或字符串指示器显示 PASS/FAIL。
+  - 测试边界值（value == lower、value == upper）验证一致。
+self_evaluation:
+  question: 边界值处理为什么不一致会导致问题？
+  scale: 0-5

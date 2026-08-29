@@ -1,0 +1,20 @@
+slug: vocab-kankyo
+domain: japanese
+item_type: vocabulary
+title: 環境（かんきょう）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 環境
+kana: かんきょう
+meaning: 环境
+part_of_speech: 名詞
+target_level: N2
+semantic_group: environment
+usage: 常见搭配「環境を守る」「環境問題」「環境に優しい」。
+examples:
+  - text: 環境問題について考える。
+    translation: 思考环境问题。
+relations: []
+common_confusion: 与「周り（まわり）」（周围）区别：環境是抽象环境概念。

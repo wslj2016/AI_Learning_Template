@@ -1,0 +1,24 @@
+slug: vocab-setsumei
+domain: japanese
+item_type: vocabulary
+title: 説明（せつめい）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 説明
+kana: せつめい
+meaning: 说明；解释
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: communication
+usage: 常见搭配「説明する」「説明書」「説明会」。
+examples:
+  - text: 使い方を説明してください。
+    translation: 请说明使用方法。
+relations:
+  - relation_type: related_to
+    target_slug: kanji-setsu
+  - relation_type: related_to
+    target_slug: kanji-mei
+common_confusion: 与「解説（かいせつ）」区别：説明是一般性说明。

@@ -1,0 +1,47 @@
+slug: reading-bus-announcement
+domain: japanese
+item_type: reading
+title: バス運行のお知らせ
+content_version: 1
+status: active
+source:
+  type: synthetic
+target_level: N2
+difficulty: 2
+learning_objective: 理解交通公告中的运行变更与替代方案
+vocabulary_support:
+  - ダイヤ — 时刻表
+  - 振替（ふりかえ）— 替代（班次）
+text: |
+  日頃は路線バスをご利用いただきありがとうございます。
+
+  道路工事のため、来週の土曜日の午前九時から午後三時まで、
+  三番線のバスは迂回運転となります。工事区間内の「中央公園前」停留所には
+  停車しません。ご利用の際は、隣の「市役所前」停留所をご利用いただくか、
+  地下鉄をご利用ください。
+
+  ご迷惑をおかけしますが、ご理解のほどよろしくお願いいたします。
+questions:
+  - id: q1
+    question: 迂回運転になるのはいつか。
+    options:
+      - 来週の土曜日の午前九時から午後三時まで
+      - 来週の日曜日の午前九時から午後三時まで
+      - 来週の土曜日の終日
+    expected: 1
+  - id: q2
+    question: 工事区間内で利用できない停留所はどれか。
+    options:
+      - 市役所前
+      - 中央公園前
+      - 中央駅前
+    expected: 2
+answers:
+  q1: 1
+  q2: 2
+explanation: |
+  q1：公告明确时间为「来週の土曜日の午前九時から午後三時まで」，故选1。
+  q2：「中央公園前」停留所には停車しないと明記，故选2。
+common_traps:
+  - 「市役所前」是替代方案，不是被取消的停留所。
+relations: []

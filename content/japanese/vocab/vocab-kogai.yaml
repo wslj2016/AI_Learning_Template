@@ -1,0 +1,20 @@
+slug: vocab-kogai
+domain: japanese
+item_type: vocabulary
+title: 公害（こうがい）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 公害
+kana: こうがい
+meaning: 公害（工业污染等）
+part_of_speech: 名詞
+target_level: N2
+semantic_group: environment
+usage: 常见搭配「大気汚染などの公害」「公害問題」。
+examples:
+  - text: 工場の煙による公害が問題になった。
+    translation: 工厂烟尘造成的公害成了问题。
+relations: []
+common_confusion: 与「災害」区别：公害是人为污染。

@@ -1,0 +1,25 @@
+slug: kanji-chi
+domain: japanese
+item_type: kanji
+title: 治（チ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 治
+onyomi: チ、ジ
+kunyomi: おさ-める、なお-る
+meaning: 治理；治疗；治国
+target_level: N2
+compounds:
+  - 政治（せいじ）— 政治
+  - 治療（ちりょう）— 治疗
+example_sentences:
+  - text: 病気が治ってよかった。
+    translation: 病好了真好。
+reading_distinction: 政治读せいじ；治療读ちりょう。
+confused_with: 与「治」形近的「冶（ヤ）」意为冶炼。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-chiryo
+practice: 写出「政治」「治療」的读音。

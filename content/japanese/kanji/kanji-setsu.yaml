@@ -1,0 +1,25 @@
+slug: kanji-setsu
+domain: japanese
+item_type: kanji
+title: 説（セツ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 説
+onyomi: セツ
+kunyomi: と-く
+meaning: 说明；学说；说服
+target_level: N2
+compounds:
+  - 説明（せつめい）— 说明
+  - 小説（しょうせつ）— 小说
+example_sentences:
+  - text: 先生の説明でよくわかった。
+    translation: 通过老师的说明弄清楚了。
+reading_distinction: 説明读せつめい；説得读せっとく。
+confused_with: 与「説」形近的「脱（ダツ）」意为脱离。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-setsumei
+practice: 写出「説明」的读音并造句。

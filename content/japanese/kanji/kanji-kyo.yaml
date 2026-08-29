@@ -2,7 +2,7 @@ slug: kanji-kyo
 domain: japanese
 item_type: kanji
 title: 響（キョウ）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -10,15 +10,18 @@ character: 響
 onyomi: キョウ
 kunyomi: ひび-く
 meaning: 响；回响；影响
-jlpt_level: N2
+target_level: N2
 compounds:
   - 影響（えいきょう）— 影响
   - 反響（はんきょう）— 反响
+example_sentences:
+  - text: 天気が計画に影響する。
+    translation: 天气影响计划。
+reading_distinction: 影響读えいきょう。
+confused_with: 与「影（エイ）」同见「影響」，注意字形。
 relations:
   - relation_type: related_to
     target_slug: vocab-eikyo
   - relation_type: related_to
     target_slug: kanji-ei
-example_vocabulary:
-  - vocab-eikyo
-common_mistakes: []
+practice: 写出「影響」的读音并造句。

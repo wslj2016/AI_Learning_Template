@@ -1,0 +1,20 @@
+slug: vocab-shunyu
+domain: japanese
+item_type: vocabulary
+title: 収入（しゅうにゅう）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 収入
+kana: しゅうにゅう
+meaning: 收入
+part_of_speech: 名詞
+target_level: N2
+semantic_group: economy
+usage: 常见搭配「収入が減る」「収入源」。
+examples:
+  - text: 収入が減ったので、節約している。
+    translation: 因为收入减少，正在节约。
+relations: []
+common_confusion: 与「所得（しょとく）」（所得）近乎同义，収入更口语。

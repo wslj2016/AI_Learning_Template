@@ -1,0 +1,20 @@
+slug: vocab-noki
+domain: japanese
+item_type: vocabulary
+title: 納期（のうき）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 納期
+kana: のうき
+meaning: 交货期；交付期限
+part_of_speech: 名詞
+target_level: N2
+semantic_group: work-business
+usage: 常见搭配「納期を守る」「納期に間に合う」。
+examples:
+  - text: 納期に間に合わせるため、残業している。
+    translation: 为了赶上交货期正在加班。
+relations: []
+common_confusion: 与「期限（きげん）」区别：納期特指交付货物/工作的期限。

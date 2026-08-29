@@ -1,0 +1,25 @@
+slug: kanji-hen
+domain: japanese
+item_type: kanji
+title: 変（ヘン）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 変
+onyomi: ヘン
+kunyomi: か-わる、か-える
+meaning: 变化；改变
+target_level: N2
+compounds:
+  - 変化（へんか）— 变化
+  - 変更（へんこう）— 变更
+example_sentences:
+  - text: 予定を変更しました。
+    translation: 变更了预定计划。
+reading_distinction: 変更读へんこう；変わる读かわる。
+confused_with: 与「変」形近的「恋（レン）」意为恋爱。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-keiki
+practice: 用「変更する」造句。

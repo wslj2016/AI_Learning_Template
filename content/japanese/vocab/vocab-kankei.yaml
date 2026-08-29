@@ -1,0 +1,20 @@
+slug: vocab-kankei
+domain: japanese
+item_type: vocabulary
+title: 関係（かんけい）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 関係
+kana: かんけい
+meaning: 关系；关联
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: abstract
+usage: 常见搭配「関係がある」「関係ない」「人間関係」。
+examples:
+  - text: この件は私と関係ありません。
+    translation: 这件事与我无关。
+relations: []
+common_confusion: 与「繋がり（つながり）」区别：関係更正式。

@@ -1,0 +1,49 @@
+slug: listening-hotel-annai
+domain: japanese
+item_type: listening
+title: ホテルの案内
+content_version: 1
+status: active
+source:
+  type: synthetic
+target_level: N2
+learning_objective: 听懂酒店前台关于设施与早餐时间的说明
+transcript_only: true
+speaker_context: 酒店前台工作人员向前台客人说明馆内设施
+key_vocabulary:
+  - 朝食（ちょうしょく）— 早餐
+  - 大浴場（だいよくじょう）— 大浴场
+  - 営業時間（えいぎょうじかん）— 营业时间
+key_grammar:
+  - ～ていただけます（敬语：可以…）
+transcript: |
+  お客様、ご案内いたします。朝食は一階のレストランで、午前七時から
+  九時半までご利用いただけます。大浴場は十階にございますが、
+  毎日午後三時から午前零時までです。
+
+  なお、チェックアウトは午前十一時となっております。お部屋の鍵は
+  フロントまでお返しください。ご不明な点がございましたら、いつでも
+  フロントにお声がけください。
+questions:
+  - id: q1
+    question: 朝食は何時までか。
+    options:
+      - 午前七時まで
+      - 午前九時半まで
+      - 午前十一時まで
+    expected: 2
+  - id: q2
+    question: チェックアウトの時間はいつか。
+    options:
+      - 午前九時半
+      - 午前十一時
+      - 午後三時
+    expected: 2
+answers:
+  q1: 2
+  q2: 2
+explanation: |
+  q1：「朝食は…午前七時から九時半までご利用いただけます」，故选2。
+  q2：「チェックアウトは午前十一時」，故选2。
+shadowing_practice: 跟读「ご利用いただけます」「お声がけください」，注意敬语节奏。
+relations: []

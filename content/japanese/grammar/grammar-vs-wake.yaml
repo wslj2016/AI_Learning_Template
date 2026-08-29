@@ -1,0 +1,34 @@
+slug: grammar-vs-wake
+domain: japanese
+item_type: grammar
+title: 对比组：わけではない / わけがない / に違いない
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～わけではない ／ ～わけがない ／ ～に違いない
+meaning: 并不是… ／ 不可能… ／ 一定是…
+formation: 普通形 ＋ わけではない／わけがない／に違いない（な形容詞・名詞用 な／の 接续）
+usage: >
+  三者同以「わけ」为核心但含义相反：
+  ①わけではない＝部分否定（不是完全如此）；②わけがない＝完全否定（绝不可能）；
+  ③に違いない＝强烈肯定推测（一定是）。考试中常一起出现，先判断说话人语气再选。
+examples:
+  - text: 日本語ができるわけではない。（部分否定）
+    translation: 并不是会日语。
+  - text: 彼が嘘をつくわけがない。（不可能）
+    translation: 他不可能说谎。
+  - text: 彼なら合格するに違いない。（强烈推测）
+    translation: 他的话一定合格。
+common_mistakes:
+  - 把「わけがない」理解成部分否定（应为完全不可能）。
+  - 把「に違いない」与「にすぎない」（只不过）混淆。
+target_level: N2
+relations:
+  - relation_type: related_to
+    target_slug: grammar-wake-dewa-nai
+  - relation_type: related_to
+    target_slug: grammar-nichigainai
+practice:
+  - 选择：あの人が犯人である（a. わけがない b. わけではない）——证据确凿时的否定。
+  - 选择：彼は努力家だから、成功する（a. に違いない b. わけがない）。

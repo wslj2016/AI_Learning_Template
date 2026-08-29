@@ -22,3 +22,15 @@
 3. 在此之前保留原位，不删除、不移动。
 
 领域模型与学习管线见 `docs/architecture.md` 10.2 节与 `.ai/profiles/labview-learning.md`。
+
+## 知识分类（Phase 2.4 决策记录）
+
+本课程内容按三类来源区分，避免把学习课程耦合到单一项目：
+
+| 类别 | 去向 | 示例 |
+| --- | --- | --- |
+| 通用 LabVIEW 知识 | `content/labview/`（Stage 1–5） | 数据流、循环、Case、子 VI、状态机 |
+| 测量/测试自动化知识 | `content/labview/`（Stage 6–7） | 仪器抽象、VISA 概念、限值判定、报告/追溯 |
+| 项目特定 ATE 知识 | `docs/labview/` 原文档保留（候选参考） | ate-conventions、hardware-abstraction、vi-architecture |
+
+原三个 ATE 文档不删除、不移动；其可复用概念（错误处理约定、硬件抽象思想）已提炼为 Core Content，但课程不依赖任何单项目细节。

@@ -1,0 +1,20 @@
+slug: vocab-keiki
+domain: japanese
+item_type: vocabulary
+title: 景気（けいき）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 景気
+kana: けいき
+meaning: 景气；经济状况
+part_of_speech: 名詞
+target_level: N2
+semantic_group: economy
+usage: 常见搭配「景気がいい／悪い」「景気が回復する」。
+examples:
+  - text: 景気が少しずつ回復している。
+    translation: 经济正在慢慢复苏。
+relations: []
+common_confusion: 与「元気」不同，景気是经济概念。

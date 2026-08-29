@@ -60,7 +60,7 @@ uv run learning rebuild-state                     # 从 history/ 重建 state/
 - Artifact Registry：`artifacts/`
 - 领域 Profile：`.ai/profiles/`
 
-Phase 2.3 已建立 Self-Contained Curriculum：`content/japanese/`（JLPT N2：词汇/汉字/语法/阅读/听力）与 `content/labview/`（概念/模式/VI/练习/习题/项目）各含完整课程链（Goal → Curriculum → Syllabus → Content → Task），外部材料仅为可选旁路。
+Phase 2.3/2.4 已建立并扩充 Self-Contained Curriculum：`content/japanese/`（133 条目 / 9 模块 / 9 任务）与 `content/labview/`（45 条目 / 8 模块 / 12 任务）各含完整课程链（Goal → Curriculum → Syllabus → Content → Task），外部材料仅为可选旁路；`uv run learning validate-content` / `content-stats` / `validate-independence` 提供内容质量校验与统计。
 
 ## 目录结构
 

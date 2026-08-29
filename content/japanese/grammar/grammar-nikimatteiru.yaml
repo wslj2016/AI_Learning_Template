@@ -1,0 +1,25 @@
+slug: grammar-nikimatteiru
+domain: japanese
+item_type: grammar
+title: ～にきまっている
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～にきまっている
+meaning: 一定…；肯定…（口语化强烈推测）
+formation: 動詞/い形容詞普通形 ＋ にきまっている；な形容詞語幹＋な ＋ にきまっている；名詞＋にきまっている
+usage: 口语中表示说话人非常有把握的推测，语气比「に違いない」更强、更随意；常含“想都不用想”的语感。
+examples:
+  - text: あんなに食べたら、太るにきまっている。
+    translation: 吃那么多，肯定会胖。
+  - text: 彼が来れば、話が長くなるにきまっている。
+    translation: 他一来，谈话肯定变长。
+common_mistakes:
+  - 与「に違いない」区别：にきまっている更口语、把握更强。
+target_level: N2
+relations:
+  - relation_type: related_to
+    target_slug: grammar-nichigainai
+practice:
+  - 用「～にきまっている」改写：「彼は絶対に合格する。」→「彼は合格するに（    ）。」

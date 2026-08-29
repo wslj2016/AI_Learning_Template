@@ -1,0 +1,24 @@
+slug: vocab-sodan
+domain: japanese
+item_type: vocabulary
+title: 相談（そうだん）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 相談
+kana: そうだん
+meaning: 商量；咨询
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: communication
+usage: 常见搭配「相談する」「相談に乗る」。
+examples:
+  - text: 進路について先生に相談した。
+    translation: 就升学方向与老师商量。
+relations:
+  - relation_type: related_to
+    target_slug: kanji-sou
+  - relation_type: related_to
+    target_slug: kanji-dan
+common_confusion: 与「打ち合わせ」区别：相談更偏向寻求建议。

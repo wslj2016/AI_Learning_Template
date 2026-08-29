@@ -1,18 +1,32 @@
 tasks:
   - task_id: t-lv-concept-selfcheck
     domain: labview
-    title: 概念自检（VI / Dataflow / 错误簇）
+    title: 概念自检（全 18 概念）
     kind: concept_recall
     item_slugs:
       - concept-vi
       - concept-front-panel-block-diagram
       - concept-dataflow
+      - concept-controls-indicators
+      - concept-terminals-wires
+      - concept-data-types
+      - concept-arrays
+      - concept-clusters
+      - concept-type-conversion
+      - concept-subvi
+      - concept-timing
       - concept-error-cluster
+      - concept-instrument-abstraction
+      - concept-visa
+      - concept-simulated-instrument
+      - concept-dut
+      - concept-limit-checking
+      - concept-traceability
     event_type: review_completed
     instructions:
       - 用自己的话解释每个概念的 definition 与 why_it_matters。
       - 逐概念自评 0-5，>=3 记 success。
-    estimated_min: 8
+    estimated_min: 20
     self_contained: true
     assessment:
       question: 能否用自己的话解释该概念？
@@ -35,23 +49,44 @@ tasks:
       question: 相加 VI 是否满足完成标准？
       expected_answer: 输入 3+5 显示 8
       evaluation_rule: completion_criteria 全部满足
-  - task_id: t-lv-practice-loop
+  - task_id: t-lv-practice-subvi
     domain: labview
-    title: 循环与移位寄存器（累加 + 求和练习）
-    kind: loop_practice
+    title: 子 VI 与模块化
+    kind: subvi_build
     item_slugs:
-      - practice-while-loop
-      - exercise-loop-sum
+      - practice-subvi
+      - exercise-subvi-modularize
     event_type: skill_practice_completed
     instructions:
-      - 完成 practice-while-loop 后，完成 exercise-loop-sum。
-      - 验证 N=1/10/100 的输出。
-    estimated_min: 25
+      - 完成 practice-subvi 封装计算为子 VI。
+      - 完成 exercise-subvi-modularize 模块化重构。
+    estimated_min: 30
     self_contained: true
     assessment:
-      question: 求和结果是否正确？
-      expected_answer: N=10 → 55
-      evaluation_rule: 三个测试值全部正确
+      question: 子 VI 是否可复用且行为一致？
+      expected_answer: 功能等价 + 连线板/图标/文档合规
+      evaluation_rule: completion_criteria 全部满足
+  - task_id: t-lv-practice-structures
+    domain: labview
+    title: 结构与集合（循环/Case/数组/定时）
+    kind: structures_practice
+    item_slugs:
+      - concept-timing
+      - practice-while-loop
+      - practice-case-structure
+      - practice-array-cluster
+      - exercise-loop-sum
+      - exercise-case-converter
+    event_type: skill_practice_completed
+    instructions:
+      - 依次完成 While 累加、Case 换算、数组/簇操作与求和练习。
+      - 验证各练习的 expected_output。
+    estimated_min: 45
+    self_contained: true
+    assessment:
+      question: 结构与集合练习是否满足预期输出？
+      expected_answer: N=10→55；100C→212F 等
+      evaluation_rule: 各练习 completion_criteria 满足
   - task_id: t-lv-practice-error
     domain: labview
     title: 错误处理（实现 + 传播练习）
@@ -69,23 +104,85 @@ tasks:
       question: 错误传播是否按预期工作？
       expected_answer: 注入错误后第二步骤跳过
       evaluation_rule: 观察执行标记
-  - task_id: t-lv-practice-state-machine
+  - task_id: t-lv-practice-patterns
     domain: labview
-    title: 状态机模式（三状态）
-    kind: state_machine
+    title: 设计模式（状态机/生产者-消费者/事件驱动）
+    kind: patterns_practice
     item_slugs:
       - pattern-state-machine
       - practice-state-machine
+      - pattern-producer-consumer
+      - pattern-event-driven
+      - exercise-message-queue
     event_type: skill_practice_completed
     instructions:
-      - 阅读 pattern-state-machine 的结构说明。
-      - 按 practice-state-machine 实现 Initialize→Wait→Stop。
+      - 实现 Initialize→Wait→Stop 状态机。
+      - 实现生产者-消费者队列并验证无丢数据。
+      - 阅读事件驱动模式并在 UI 触发场景尝试应用。
+    estimated_min: 50
+    self_contained: true
+    assessment:
+      question: 模式实现是否满足迁移表与队列完整性？
+      expected_answer: 状态迁移正确；consumed 长度 == N
+      evaluation_rule: completion_criteria 满足
+  - task_id: t-lv-practice-daq
+    domain: labview
+    title: 测量与仪器抽象
+    kind: measurement_practice
+    item_slugs:
+      - practice-read-measurement
+      - concept-instrument-abstraction
+      - concept-visa
+      - concept-simulated-instrument
+    event_type: skill_practice_completed
+    instructions:
+      - 阅读仪器抽象/VISA/模拟仪器概念。
+      - 完成 practice-read-measurement（真实或模拟输入）。
     estimated_min: 30
     self_contained: true
     assessment:
-      question: 状态迁移是否按枚举顺序工作？
-      expected_answer: Initialize→Wait→Stop
-      evaluation_rule: 迁移表核验
+      question: 测量值是否被正确读取并显示？
+      expected_answer: 指示器显示读数且错误簇正常
+      evaluation_rule: completion_criteria 满足
+  - task_id: t-lv-practice-limit-check
+    domain: labview
+    title: 限值判定（模板 + 练习）
+    kind: limit_check
+    item_slugs:
+      - vi-limit-check
+      - practice-limit-check
+      - exercise-limit-check
+    event_type: skill_practice_completed
+    instructions:
+      - 基于 vi-limit-check 实现判定子 VI。
+      - 完成 practice-limit-check 边界验证与 exercise-limit-check 三通道。
+    estimated_min: 30
+    self_contained: true
+    assessment:
+      question: 限值判定是否一致且无重复代码？
+      expected_answer: 边界一致；三通道输出正确
+      evaluation_rule: completion_criteria 满足
+  - task_id: t-lv-practice-test
+    domain: labview
+    title: 测试工程（DUT/判定/报告）
+    kind: test_automation
+    item_slugs:
+      - concept-dut
+      - concept-limit-checking
+      - concept-traceability
+      - practice-dut-simulation
+      - vi-report-generator
+      - practice-report-logging
+    event_type: skill_practice_completed
+    instructions:
+      - 阅读 DUT/可追溯性概念并完成模拟 DUT 抽象接口。
+      - 完成报告生成练习并核对报告字段。
+    estimated_min: 40
+    self_contained: true
+    assessment:
+      question: 测试结果是否可追溯且抽象可切换？
+      expected_answer: 报告含 DUT/测量/判定/时间戳
+      evaluation_rule: completion_criteria 满足
   - task_id: t-lv-project-measurement
     domain: labview
     title: 小型测量 VI 项目
@@ -102,19 +199,36 @@ tasks:
       question: 项目是否满足全部验收标准？
       expected_answer: 读值/显示/报告/错误处理均可用
       evaluation_rule: acceptance_criteria 全部满足
-  - task_id: t-lv-practice-daq
+  - task_id: t-lv-project-test-sequence
     domain: labview
-    title: 读取一个测量值（DAQ）
-    kind: measurement_practice
+    title: 测试序列项目
+    kind: project_task
     item_slugs:
-      - practice-read-measurement
+      - pattern-test-sequence
+      - project-test-sequence
     event_type: skill_practice_completed
     instructions:
-      - 按 practice-read-measurement 读取一个测量值并显示。
-      - 无硬件时使用模拟输入完成，有硬件时使用 DAQmx。
-    estimated_min: 20
+      - 按 pattern-test-sequence 设计序列结构。
+      - 按 project-test-sequence 实现三测试项并生成报告。
+    estimated_min: 60
     self_contained: true
     assessment:
-      question: 测量值是否被正确读取并显示？
-      expected_answer: 指示器显示读数且错误簇正常
-      evaluation_rule: completion_criteria 全部满足
+      question: 测试序列是否可扩展且结果可追溯？
+      expected_answer: 逐项判定 + 汇总报告
+      evaluation_rule: acceptance_criteria 全部满足
+  - task_id: t-lv-project-full-flow
+    domain: labview
+    title: 完整测试流程项目
+    kind: project_task
+    item_slugs:
+      - project-full-flow
+    event_type: skill_practice_completed
+    instructions:
+      - 按 project-full-flow 组合条码识别→测量→判定→报告。
+      - 用模拟数据跑通全流程并提交 evidence。
+    estimated_min: 60
+    self_contained: true
+    assessment:
+      question: 完整流程是否端到端可用？
+      expected_answer: 识别/测量/判定/报告闭环
+      evaluation_rule: acceptance_criteria 全部满足

@@ -1,0 +1,25 @@
+slug: kanji-kei
+domain: japanese
+item_type: kanji
+title: 経（ケイ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 経
+onyomi: ケイ、キョウ
+kunyomi: へ-る
+meaning: 经过；经营；经度
+target_level: N2
+compounds:
+  - 経済（けいざい）— 经济
+  - 経験（けいけん）— 经验
+example_sentences:
+  - text: 経済の状況が良くなってきた。
+    translation: 经济状况好转了。
+reading_distinction: 経済读けいざい；経験读けいけん。
+confused_with: 与「経」形近的「軽（ケイ）」意为轻。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-keiki
+practice: 写出「経済」的读音并造句。

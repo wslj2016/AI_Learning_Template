@@ -1,0 +1,49 @@
+slug: reading-kaigi-mail
+domain: japanese
+item_type: reading
+title: 会議の連絡メール
+content_version: 1
+status: active
+source:
+  type: synthetic
+target_level: N2
+difficulty: 2
+learning_objective: 阅读会议通知邮件，确认时间、地点与准备事项
+vocabulary_support:
+  - 添付（てんぷ）— 附件
+  - 資料（しりょう）— 资料
+text: |
+  件名：来週のプロジェクト会議について
+
+  皆様
+
+  来週木曜日の午後二時から、三階の会議室Cでプロジェクト会議を開催します。
+  前回の会議で決まったように、各チームの進捗状況を五分程度で発表してください。
+
+  発表資料は前日までに共有フォルダへアップロードをお願いします。
+  当日は資料の印刷物を三部ご持参ください。ご不明な点があれば、
+  私（佐藤）までご連絡ください。
+questions:
+  - id: q1
+    question: 発表資料はいつまでにアップロードするか。
+    options:
+      - 会議の当日の朝まで
+      - 会議の前日まで
+      - 会議の一週間前まで
+    expected: 2
+  - id: q2
+    question: 会議当日、参加者は何を持参するか。
+    options:
+      - 資料の印刷物を三部
+      - 共有フォルダのパスワード
+      - 発表用のパソコン
+    expected: 1
+answers:
+  q1: 2
+  q2: 1
+explanation: |
+  q1：「発表資料は前日までに共有フォルダへアップロード」为明示信息，故选2。
+  q2：「資料の印刷物を三部ご持参ください」，故选1。
+common_traps:
+  - 上传时间是「前日まで」，不是当日。
+relations: []

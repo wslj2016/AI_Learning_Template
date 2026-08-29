@@ -1,0 +1,25 @@
+slug: kanji-kou
+domain: japanese
+item_type: kanji
+title: 康（コウ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 康
+onyomi: コウ
+kunyomi: なし
+meaning: 安康；健康
+target_level: N2
+compounds:
+  - 健康（けんこう）— 健康
+  - 安泰（あんたい）— 安宁
+example_sentences:
+  - text: 健康で幸せな生活を送りたい。
+    translation: 想度过健康幸福的生活。
+reading_distinction: 健康读けんこう。
+confused_with: 与「康」形近的「広（コウ）」意为宽广。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-kenko
+practice: 用「健康」造句。

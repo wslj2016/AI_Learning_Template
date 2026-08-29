@@ -1,0 +1,19 @@
+slug: concept-simulated-instrument
+domain: labview
+item_type: concept
+title: 模拟仪器（Simulated Instrument）
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: 模拟仪器实现与真实仪器相同的接口，但数据来自内部生成而非真实硬件。
+why_it_matters: 无硬件也能开发、测试完整流程；上线前用真实仪器回归验证即可。
+explanation: >
+  模拟源可生成正弦波、随机值或固定值，并模拟超时/错误以便测试异常路径。
+  抽象层通过配置选择真实或模拟实现，业务代码不感知差异。
+example: 模拟电压源每次读取返回 5.0±0.1 的随机值，用于验证上限判定逻辑。
+common_mistakes:
+  - 模拟环境通过后不验证真实环境差异（时序、噪声、通信错误）。
+related_concepts:
+  - concept-instrument-abstraction
+practice: 在 practice-dut-simulation 中构建并切换模拟/真实实现。

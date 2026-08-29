@@ -1,0 +1,20 @@
+slug: vocab-souji
+domain: japanese
+item_type: vocabulary
+title: 掃除（そうじ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 掃除
+kana: そうじ
+meaning: 打扫；清扫
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: daily-life
+usage: 常见搭配「部屋を掃除する」「掃除機をかける」。
+examples:
+  - text: 週末に部屋を掃除する。
+    translation: 周末打扫房间。
+relations: []
+common_confusion: 与「清掃（せいそう）」（正式清扫）程度不同。

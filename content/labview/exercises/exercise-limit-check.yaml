@@ -1,0 +1,28 @@
+slug: exercise-limit-check
+domain: labview
+item_type: exercise
+title: 限值判定练习
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 为三个模拟测量通道实现统一限值判定
+inputs:
+  - measurements（array of DBL，长度 3）
+  - limits（cluster：每通道 lower/upper）
+outputs:
+  - judgments（array of enum PASS/FAIL）
+goal: 对每个通道按闭区间判定并输出数组
+constraints:
+  - 使用 vi-limit-check 或等价的单一判定子 VI
+  - 不得在顶层重复三段判定代码
+expected_output: 输入 [4.95, 5.05, 6.0] 且上限 5.10 → [PASS, PASS, FAIL]
+completion_criteria:
+  - 边界值判定一致
+  - 判定逻辑只实现一次
+hints:
+  - 用 For 循环遍历通道，索引 limits 簇元素。
+  - 输出数组用自动索引隧道。
+evaluation:
+  question: 三个通道判定结果是否正确且无重复代码？
+  rule: 输出正确 + 判定逻辑单一实现

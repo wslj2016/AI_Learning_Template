@@ -1,0 +1,20 @@
+slug: vocab-zei
+domain: japanese
+item_type: vocabulary
+title: 税（ぜい）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 税
+kana: ぜい
+meaning: 税；税收
+part_of_speech: 名詞
+target_level: N2
+semantic_group: politics-public
+usage: 常见搭配「税金（ぜいきん）」「消費税」「所得税」。
+examples:
+  - text: 消費税が上がった。
+    translation: 消费税上涨了。
+relations: []
+common_confusion: 与「料金（りょうきん）」（费用）区别：税是强制征收。

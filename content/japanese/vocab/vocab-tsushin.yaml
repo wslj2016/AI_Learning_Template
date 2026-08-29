@@ -1,0 +1,20 @@
+slug: vocab-tsushin
+domain: japanese
+item_type: vocabulary
+title: 通信（つうしん）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 通信
+kana: つうしん
+meaning: 通信；通讯
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: technology
+usage: 常见搭配「通信手段」「通信機器」。
+examples:
+  - text: 山の上では通信ができない。
+    translation: 在山顶无法通信。
+relations: []
+common_confusion: 与「連絡」（联系）区别：通信多指技术手段。

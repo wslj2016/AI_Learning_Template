@@ -1,0 +1,25 @@
+slug: practice-case-structure
+domain: labview
+item_type: practice
+title: 使用 Case 结构
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 用 Case 结构实现「根据输入执行不同分支」的逻辑
+difficulty: 2
+prerequisites:
+  - practice-simple-vi
+expected_result: 输入 TRUE 与 FALSE 时分别执行不同运算
+completion_criteria:
+  - Case 结构包含 True/False 两个分支
+  - 每个分支输出不同结果
+  - 默认分支存在且无未连接输出
+instructions:
+  - 放置 Case Structure，选择器接布尔控件。
+  - True 分支做加法、False 分支做减法。
+  - 在两个分支的输出隧道上连接结果指示器。
+  - 切换输入验证不同分支执行。
+self_evaluation:
+  question: 两个分支的输出隧道为什么必须都连线？
+  scale: 0-5

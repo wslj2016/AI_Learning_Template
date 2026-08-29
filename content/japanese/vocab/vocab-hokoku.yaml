@@ -1,0 +1,24 @@
+slug: vocab-hokoku
+domain: japanese
+item_type: vocabulary
+title: 報告（ほうこく）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 報告
+kana: ほうこく
+meaning: 报告；汇报
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: communication
+usage: 常见搭配「報告する」「報告書」「進捗を報告する」。
+examples:
+  - text: 上司に仕事の進み具合を報告する。
+    translation: 向上司汇报工作进展。
+relations:
+  - relation_type: related_to
+    target_slug: kanji-hou
+  - relation_type: related_to
+    target_slug: kanji-koku
+common_confusion: 与「説明」区别：報告是汇报事实结果。

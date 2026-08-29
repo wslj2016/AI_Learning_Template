@@ -1,0 +1,20 @@
+slug: vocab-horitsu
+domain: japanese
+item_type: vocabulary
+title: 法律（ほうりつ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 法律
+kana: ほうりつ
+meaning: 法律
+part_of_speech: 名詞
+target_level: N2
+semantic_group: politics-public
+usage: 常见搭配「法律に違反する」「法律を守る」。
+examples:
+  - text: 法律に違反する行為は禁止されている。
+    translation: 违法行为被禁止。
+relations: []
+common_confusion: 与「規則（きそく）」（规则）区别：法律由国家制定。

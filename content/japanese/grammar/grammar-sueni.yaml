@@ -1,0 +1,23 @@
+slug: grammar-sueni
+domain: japanese
+item_type: grammar
+title: ～末に
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～末に
+meaning: 经过…之后（最终）…
+formation: 動詞た形／名詞＋の ＋ 末に
+usage: 表示经过长时间、多番过程后最终得到结果，多带“来之不易”的语感。
+examples:
+  - text: 長い相談の末に、契約を結んだ。
+    translation: 经过长时间商量，最终签了合同。
+  - text: 考えた末に、会社を辞めることにした。
+    translation: 反复考虑之后，决定辞职。
+common_mistakes:
+  - 与「～あげく」区别：末に可接名词，あげく多接た形且偏消极。
+target_level: N2
+relations: []
+practice:
+  - 填空：話し合った（    ）、新しいルールを決めた。

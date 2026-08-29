@@ -1,0 +1,23 @@
+slug: grammar-saichuni
+domain: japanese
+item_type: grammar
+title: ～最中に
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～最中に
+meaning: 正在…的时候
+formation: 動詞ている形／名詞＋の ＋ 最中に
+usage: 表示某事正在进行时发生了另一件事；后项常是意外或打扰性事件。
+examples:
+  - text: 会議の最中に、電話がかかってきた。
+    translation: 会议进行中来了电话。
+  - text: 食事をしている最中に、地震が起きた。
+    translation: 正在吃饭时发生了地震。
+common_mistakes:
+  - 与「～ところに」几乎同义，最中に更强调进行时段。
+target_level: N2
+relations: []
+practice:
+  - 填空：テスト（    ）に、後ろの席の人が咳をした。

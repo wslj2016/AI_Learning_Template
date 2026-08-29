@@ -1,0 +1,25 @@
+slug: kanji-kyo2
+domain: japanese
+item_type: kanji
+title: 挙（キョ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 挙
+onyomi: キョ
+kunyomi: あ-げる、あ-がる
+meaning: 举起；推举；举动
+target_level: N2
+compounds:
+  - 選挙（せんきょ）— 选举
+  - 挙げる（あげる）— 举例；举行
+example_sentences:
+  - text: 例を挙げて説明する。
+    translation: 举例说明。
+reading_distinction: 選挙读せんきょ；挙げる读あげる。
+confused_with: 与「挙」形近的「拳（ケン）」意为拳头。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-senkyo
+practice: 用「挙げる」造句。

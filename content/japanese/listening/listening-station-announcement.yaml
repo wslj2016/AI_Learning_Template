@@ -2,12 +2,13 @@ slug: listening-station-announcement
 domain: japanese
 item_type: listening
 title: 駅のアナウンス
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
-level: N2
+target_level: N2
 learning_objective: 听懂车站广播中的延误信息与换乘指引
+transcript_only: true
 audio_ref:
   type: optional_placeholder
   note: 暂无真实音频；核心学习使用 transcript 文本

@@ -1,0 +1,20 @@
+slug: vocab-shinpai
+domain: japanese
+item_type: vocabulary
+title: 心配（しんぱい）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 心配
+kana: しんぱい
+meaning: 担心；挂念
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: emotions-attitudes
+usage: 常见搭配「心配する」「心配をかける」。
+examples:
+  - text: 母に心配をかけないようにする。
+    translation: 尽量不让妈妈担心。
+relations: []
+common_confusion: 与「不安」区别：心配可针对他人。

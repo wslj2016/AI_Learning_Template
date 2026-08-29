@@ -1,0 +1,25 @@
+slug: practice-subvi
+domain: labview
+item_type: practice
+title: 创建子 VI 并封装计算
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 把一段重复计算封装为带接线端的子 VI
+difficulty: 2
+prerequisites:
+  - practice-simple-vi
+expected_result: 顶层 VI 通过子 VI 完成计算，框图保持简洁
+completion_criteria:
+  - 子 VI 有连线板（两个输入一个输出）
+  - 子 VI 命名符合 PascalCase 动词开头
+  - 顶层调用子 VI 得到正确结果
+instructions:
+  - 新建 VI，放置两个数值输入与一个数值输出。
+  - 显示连线板并分配输入/输出接线端；编辑图标。
+  - 在顶层 VI 中调用该子 VI 并验证结果。
+  - 为子 VI 添加简短说明（VI Properties → Documentation）。
+self_evaluation:
+  question: 能否解释连线板输入/输出端子的方向？
+  scale: 0-5

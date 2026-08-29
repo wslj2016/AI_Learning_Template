@@ -2,11 +2,12 @@
 
 ## 当前状态
 
-Phase 1 / Architecture Decision Finalization / Phase 2.1 / Phase 2.2 / Phase 2.3 均已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.4。
+Phase 1 / Architecture Decision Finalization / Phase 2.1 / Phase 2.2 / Phase 2.3 / Phase 2.4 均已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.5。
 
 - Phase 2.1：4 份数据契约文档（learning-data-model / event-schema / state-projection / data-lifecycle）。
 - Phase 2.2：Event Store + 确定性 Projector + CLI 已实现，`src/` 与 `tests/` 已有真实代码与测试。
 - Phase 2.3：Self-Contained Curriculum 建立（Japanese JLPT N2 + LabVIEW Core，共 2 课程 / 44 条目 / 12 任务）；content 模块（Loader + Schema/Semantic Validator + CLI）实现；外部材料仅元数据、非前置。
+- Phase 2.4：Curriculum 扩充与内容完成（Japanese 133 条目 / 9 模块 / 9 任务；LabVIEW 45 条目 / 8 模块 / 12 任务，共 178 条目 / 21 任务）；质量基础设施（stats、validate-independence、DAG/覆盖/深度校验、target_level、transcript-only、语法对比组）。
 
 ## 阶段临时 Warning（已消除）
 
@@ -32,3 +33,4 @@ Phase 1 / Architecture Decision Finalization / Phase 2.1 / Phase 2.2 / Phase 2.3
 - Phase 2.1 检查：governance-check 6 PASS；ai-health-check 0 failure、2 warning（build/test）；encoding-check 通过
 - Phase 2.2 检查：pytest 56 passed（unit / integration / replay / rebuild / multi-device / invalid / schema-version）；build/test 报告 passed；governance-check 6 PASS；encoding-check 通过
 - Phase 2.3 检查：pytest 77 passed（新增 curriculum / content / task / self-contained / Japanese E2E / LabVIEW E2E）；内容校验 OK（2 curriculum / 44 items / 12 tasks / 4 external）；build/test 报告 passed；governance-check 6 PASS；encoding-check 通过
+- Phase 2.4 检查：pytest 86 passed；validate-content OK（2 curriculum / 178 items / 21 tasks / 4 external，0 orphan / 0 unresolved）；content-stats 确定性；build/test 报告 passed；governance-check 6 PASS；encoding-check 通过

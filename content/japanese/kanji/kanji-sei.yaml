@@ -1,0 +1,25 @@
+slug: kanji-sei
+domain: japanese
+item_type: kanji
+title: 政（セイ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 政
+onyomi: セイ、ショウ
+kunyomi: まつりごと
+meaning: 政治；政务
+target_level: N2
+compounds:
+  - 政治（せいじ）— 政治
+  - 政府（せいふ）— 政府
+example_sentences:
+  - text: 政治に関心を持つ。
+    translation: 关心政治。
+reading_distinction: 政治读せいじ。
+confused_with: 与「政」形近的「改（カイ）」意为修改。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-seisaku
+practice: 写出「政治」的读音。

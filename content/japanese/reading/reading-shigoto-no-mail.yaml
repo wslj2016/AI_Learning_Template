@@ -2,11 +2,11 @@ slug: reading-shigoto-no-mail
 domain: japanese
 item_type: reading
 title: 仕事のメール
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
-level: N2
+target_level: N2
 learning_objective: 阅读商务邮件，理解日程变更与请求内容
 text: |
   田中さん

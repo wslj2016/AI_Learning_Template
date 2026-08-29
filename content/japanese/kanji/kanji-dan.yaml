@@ -1,0 +1,25 @@
+slug: kanji-dan
+domain: japanese
+item_type: kanji
+title: 談（ダン）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 談
+onyomi: ダン
+kunyomi: なし
+meaning: 谈论；商谈
+target_level: N2
+compounds:
+  - 相談（そうだん）— 商量
+  - 会談（かいだん）— 会谈
+example_sentences:
+  - text: 二人で相談して決めた。
+    translation: 两人商量后决定的。
+reading_distinction: 相談读そうだん。
+confused_with: 与「談」形近的「淡（タン）」意为淡。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-sodan
+practice: 用「相談」造句。

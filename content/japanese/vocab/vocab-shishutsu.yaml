@@ -1,0 +1,22 @@
+slug: vocab-shishutsu
+domain: japanese
+item_type: vocabulary
+title: 支出（ししゅつ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 支出
+kana: ししゅつ
+meaning: 支出；开支
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: economy
+usage: 与「収入」相对；常见搭配「支出を減らす」。
+examples:
+  - text: 支出と収入のバランスを考える。
+    translation: 考虑收支平衡。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-shunyu
+common_confusion: 与「出費（しゅっぴ）」近乎同义。

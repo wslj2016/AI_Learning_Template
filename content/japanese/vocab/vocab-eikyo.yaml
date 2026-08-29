@@ -2,7 +2,7 @@ slug: vocab-eikyo
 domain: japanese
 item_type: vocabulary
 title: 影響（えいきょう）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -10,7 +10,9 @@ expression: 影響
 kana: えいきょう
 meaning: 影响
 part_of_speech: 名詞・スル動詞
-jlpt_level: N2
+semantic_group: cause-effect
+usage: 表示影响；常见搭配「～に影響する」「～に影響を与える」。
+target_level: N2
 examples:
   - text: 天気が計画に影響する。
     translation: 天气影响计划。

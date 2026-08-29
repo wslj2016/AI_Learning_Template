@@ -2,7 +2,7 @@ slug: kanji-gen
 domain: japanese
 item_type: kanji
 title: 減（ゲン）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -10,7 +10,7 @@ character: 減
 onyomi: ゲン
 kunyomi: へ-る、へ-らす
 meaning: 减少
-jlpt_level: N2
+target_level: N2
 compounds:
   - 減少（げんしょう）— 减少
 relations:

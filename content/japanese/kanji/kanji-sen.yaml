@@ -1,0 +1,25 @@
+slug: kanji-sen
+domain: japanese
+item_type: kanji
+title: 選（セン）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 選
+onyomi: セン
+kunyomi: えら-ぶ
+meaning: 选择；选举
+target_level: N2
+compounds:
+  - 選挙（せんきょ）— 选举
+  - 選択（せんたく）— 选择
+example_sentences:
+  - text: 自分で選んだ道を進む。
+    translation: 沿着自己选择的道路前进。
+reading_distinction: 選挙读せんきょ；選ぶ读えらぶ。
+confused_with: 与「選」形近的「先（セン）」意为先前。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-senkyo
+practice: 写出「選ぶ」的汉字。

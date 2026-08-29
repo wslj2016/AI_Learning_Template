@@ -1,0 +1,25 @@
+slug: kanji-raku
+domain: japanese
+item_type: kanji
+title: 絡（ラク）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 絡
+onyomi: ラク
+kunyomi: から-む、から-まる
+meaning: 缠绕；关联
+target_level: N2
+compounds:
+  - 連絡（れんらく）— 联系
+  - 絡み（からみ）— 关联、牵连
+example_sentences:
+  - text: この問題には政治が絡んでいる。
+    translation: 这个问题与政治有关联。
+reading_distinction: 连络一词中读ラク。
+confused_with: 与「絡」形近的「絡」无常见混淆，注意部首。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-renraku
+practice: 用「絡む」造一句。

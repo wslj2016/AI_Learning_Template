@@ -1,0 +1,20 @@
+slug: vocab-jumin
+domain: japanese
+item_type: vocabulary
+title: 住民（じゅうみん）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 住民
+kana: じゅうみん
+meaning: 居民
+part_of_speech: 名詞
+target_level: N2
+semantic_group: society
+usage: 常见搭配「住民の声」「住民票」。
+examples:
+  - text: 住民の意見を聞く会が開かれた。
+    translation: 举办了听取居民意见的会议。
+relations: []
+common_confusion: 与「住人（じゅうにん）」（住户）区别：住民指地区居民。

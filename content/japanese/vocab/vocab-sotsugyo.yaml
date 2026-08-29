@@ -1,0 +1,20 @@
+slug: vocab-sotsugyo
+domain: japanese
+item_type: vocabulary
+title: 卒業（そつぎょう）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 卒業
+kana: そつぎょう
+meaning: 毕业
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: education
+usage: 常见搭配「大学を卒業する」「卒業論文」。
+examples:
+  - text: 来年、大学を卒業する。
+    translation: 明年大学毕业。
+relations: []
+common_confusion: 与「卒業」对应的入学是「入学」。

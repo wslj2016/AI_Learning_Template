@@ -1,0 +1,19 @@
+slug: concept-arrays
+domain: labview
+item_type: concept
+title: 数组（Array）
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: 数组是同一类型元素的有序集合，可为一维或多维。
+why_it_matters: 批量数据（如多次测量值）用数组表示，配合循环可逐元素处理。
+explanation: >
+  数组控件在框图上是带索引框的端子；数组大小由 Build Array / Array Size 等函数操作。
+  在循环边框的隧道（Tunnel）上启用自动索引即可把循环输出拼成数组。
+example: For 循环运行 N 次，把每次读数通过自动索引隧道输出，得到 N 个元素的数组。
+common_mistakes:
+  - 忘记启用自动索引，得到的是最后一次的值而不是数组。
+related_concepts:
+  - concept-data-types
+practice: 在 practice-array-cluster 中练习数组构建与索引。

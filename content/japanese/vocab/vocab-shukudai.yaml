@@ -1,0 +1,20 @@
+slug: vocab-shukudai
+domain: japanese
+item_type: vocabulary
+title: 宿題（しゅくだい）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 宿題
+kana: しゅくだい
+meaning: 作业；课外作业
+part_of_speech: 名詞
+target_level: N2
+semantic_group: education
+usage: 常见搭配「宿題をする」「宿題を出す」。
+examples:
+  - text: 宿題を忘れてしまった。
+    translation: 忘了做作业。
+relations: []
+common_confusion: 与「課題（かだい）」（课题、任务）区别：宿題是学校作业。

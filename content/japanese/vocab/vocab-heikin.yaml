@@ -1,0 +1,20 @@
+slug: vocab-heikin
+domain: japanese
+item_type: vocabulary
+title: 平均（へいきん）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 平均
+kana: へいきん
+meaning: 平均
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: quantity-degree
+usage: 常见搭配「平均する」「平均点」「平均寿命」。
+examples:
+  - text: クラスの平均点は八十点だ。
+    translation: 班级平均分是八十分。
+relations: []
+common_confusion: 与「標準（ひょうじゅん）」区别：平均是算术均值。

@@ -1,0 +1,19 @@
+slug: concept-subvi
+domain: labview
+item_type: concept
+title: 子 VI（SubVI）与模块化
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: 子 VI 是带有接线端（Connector Pane）与图标、可被其他 VI 调用的 VI。
+why_it_matters: 模块化是 LabVIEW 可维护性的基础：把重复逻辑封装成子 VI，顶层框图保持清晰。
+explanation: >
+  子 VI 通过接线端接收输入、返回输出；调用时就像使用一个函数。
+  命名约定：子 VI 用 PascalCase 动词开头（如 Convert_Value.vi），与项目约定一致。
+example: 把「摄氏转华氏」逻辑做成子 VI，顶层 VI 直接调用并传入温度。
+common_mistakes:
+  - 子 VI 没有图标/连线板说明，数月后无法识别用途。
+related_concepts:
+  - concept-vi
+practice: 在 practice-subvi 与 exercise-subvi-modularize 中练习封装。

@@ -1,0 +1,25 @@
+slug: kanji-kyou
+domain: japanese
+item_type: kanji
+title: 境（キョウ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 境
+onyomi: キョウ、ケイ
+kunyomi: さかい
+meaning: 境界；环境
+target_level: N2
+compounds:
+  - 環境（かんきょう）— 环境
+  - 国境（こっきょう）— 国境
+example_sentences:
+  - text: 環境の変化に対応する。
+    translation: 适应环境的变化。
+reading_distinction: 環境读かんきょう；国境读こっきょう。
+confused_with: 与「境」形近的「鏡（キョウ）」意为镜子。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-kankyo
+practice: 写出「環境」的读音。

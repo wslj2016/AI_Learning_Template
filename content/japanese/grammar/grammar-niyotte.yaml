@@ -2,7 +2,7 @@ slug: grammar-niyotte
 domain: japanese
 item_type: grammar
 title: ～によって
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -21,7 +21,7 @@ examples:
     translation: 根据天气情况，有时会中止。
 common_mistakes:
   - 第①义与「によって違う」固定搭配常用；「によっては」表达个别/例外情形。
-jlpt_level: N2
+target_level: N2
 relations:
   - relation_type: related_to
     target_slug: grammar-toshite

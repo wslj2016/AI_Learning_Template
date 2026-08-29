@@ -1,0 +1,20 @@
+slug: vocab-ondanka
+domain: japanese
+item_type: vocabulary
+title: 温暖化（おんだんか）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 温暖化
+kana: おんだんか
+meaning: 变暖（多指全球变暖）
+part_of_speech: 名詞
+target_level: N2
+semantic_group: environment
+usage: 常见搭配「地球温暖化」「温暖化を防ぐ」。
+examples:
+  - text: 地球温暖化が進んでいる。
+    translation: 全球变暖正在加剧。
+relations: []
+common_confusion: 与「暖かい」是名词化概念。

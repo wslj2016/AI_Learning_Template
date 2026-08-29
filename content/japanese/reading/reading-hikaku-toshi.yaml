@@ -1,0 +1,49 @@
+slug: reading-hikaku-toshi
+domain: japanese
+item_type: reading
+title: 都市と田舎（比較文）
+content_version: 1
+status: active
+source:
+  type: synthetic
+target_level: N2
+difficulty: 4
+learning_objective: 理解比较文的对照结构，把握双方观点
+vocabulary_support:
+  - 利便性（りべんせい）— 便利性
+  - 自然環境（しぜんかんきょう）— 自然环境
+text: |
+  都市の生活と田舎の生活には、それぞれ良い点と悪い点がある。
+  都市は交通や買い物が便利で、仕事や教育の選択肢も多い。その一方で、
+  家賃が高く、通勤時間が長いという問題もある。
+
+  田舎は自然が近く、ゆっくりとした生活ができる。また、人間関係が
+  温かく、地域の人々の助け合いも多い。しかし、病院や学校が遠く、
+  若い人には仕事の機会が少ないという課題がある。
+
+  どちらが良いかは人によって異なる。自分の生活スタイルに合った場所を
+  選ぶことが大切だ。
+questions:
+  - id: q1
+    question: 都市の生活の問題として挙げられているのはどれか。
+    options:
+      - 病院が遠いこと
+      - 家賃が高く、通勤時間が長いこと
+      - 仕事の機会が少ないこと
+    expected: 2
+  - id: q2
+    question: 筆者が最後に言いたいことは何か。
+    options:
+      - 都市の生活の方が優れている
+      - 田舎の生活の方が優れている
+      - 自分に合った場所を選ぶことが大切だ
+    expected: 3
+answers:
+  q1: 2
+  q2: 3
+explanation: |
+  q1：都市の問題として「家賃が高く、通勤時間が長い」在第二句，故选2。
+  q2：结尾「自分の生活スタイルに合った場所を選ぶことが大切だ」，故选3。
+common_traps:
+  - 「病院や学校が遠い」是田舎的问题，不是都市。
+relations: []

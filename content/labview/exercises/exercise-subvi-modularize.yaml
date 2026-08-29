@@ -1,0 +1,27 @@
+slug: exercise-subvi-modularize
+domain: labview
+item_type: exercise
+title: 模块化重构练习
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 把一个臃肿顶层 VI 的计算拆成子 VI
+inputs:
+  - 一个包含重复计算逻辑的现有 VI（自行构造）
+outputs:
+  - 重构后的顶层 VI
+goal: 提取至少一个可复用子 VI，顶层框图更清晰
+constraints:
+  - 子 VI 必须有连线板与图标
+  - 功能结果与重构前完全一致
+expected_output: 顶层 VI 调用子 VI 得到相同结果
+completion_criteria:
+  - 子 VI 命名符合约定
+  - 重构后行为一致（用测试值验证）
+hints:
+  - 先画数据流草图，再选择重复片段。
+  - 为子 VI 写文档说明输入输出。
+evaluation:
+  question: 子 VI 是否可复用且行为一致？
+  rule: 功能等价 + 命名/文档合规

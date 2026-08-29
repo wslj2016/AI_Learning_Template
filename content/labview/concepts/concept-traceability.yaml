@@ -1,0 +1,19 @@
+slug: concept-traceability
+domain: labview
+item_type: concept
+title: 可追溯性（Traceability）
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: 可追溯性指测试结果能回溯到 DUT、测试项、仪器、配置与时间。
+why_it_matters: 出现不良品时，必须能回答「哪个 DUT、哪台仪器、哪次测试、什么配置」。
+explanation: >
+  报告至少记录：DUT 序列号、测试项名称、测量值、上下限、判定、仪器 ID、
+  软件/配置版本、时间戳。学习系统中对应 content→task→event→state 的追踪链。
+example: 报告一行：SN=ABC001，输出电压 5.05 V（4.90–5.10）PASS，2026-08-29 12:00。
+common_mistakes:
+  - 只记录 PASS/FAIL，不记录测量值与配置，无法复现问题。
+related_concepts:
+  - concept-dut
+practice: 在 practice-report-logging 中设计报告字段。

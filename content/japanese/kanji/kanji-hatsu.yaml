@@ -1,0 +1,25 @@
+slug: kanji-hatsu
+domain: japanese
+item_type: kanji
+title: 発（ハツ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 発
+onyomi: ハツ、ホツ
+kunyomi: なし
+meaning: 出发；发生；发展
+target_level: N2
+compounds:
+  - 発展（はってん）— 发展
+  - 発表（はっぴょう）— 发表
+example_sentences:
+  - text: 技術が大きく発展した。
+    translation: 技术有了很大发展。
+reading_distinction: 発展读はってん。
+confused_with: 与「発」形近的「登（トウ）」意为攀登。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-gijutsu
+practice: 写出「発展」的读音。

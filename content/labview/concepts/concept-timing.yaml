@@ -1,0 +1,19 @@
+slug: concept-timing
+domain: labview
+item_type: concept
+title: 定时（Timing）
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: 定时控制循环节奏或测量间隔，如 Wait (ms)、Tick Count、高精度相对定时。
+why_it_matters: 测量系统需要稳定采样间隔；没有定时的循环会尽可能快地空转，浪费 CPU。
+explanation: >
+  Wait (ms) 让循环每 N 毫秒迭代一次；Tick Count 返回开机以来的毫秒数，可用于测耗时。
+  精确间隔建议用 Wait Until Next ms Multiple 对齐周期。
+example: While 循环内放 Wait (ms) 500，让每秒读取约两次。
+common_mistakes:
+  - 忘记定时导致循环以最大速度运行，占用全部 CPU。
+related_concepts:
+  - concept-dataflow
+practice: 在 practice-read-measurement 中为采样循环加入定时。

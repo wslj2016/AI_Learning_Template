@@ -1,0 +1,27 @@
+slug: kanji-hou
+domain: japanese
+item_type: kanji
+title: 報（ホウ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 報
+onyomi: ホウ
+kunyomi: むく-いる
+meaning: 报告；报答
+target_level: N2
+compounds:
+  - 報告（ほうこく）— 报告
+  - 情報（じょうほう）— 信息
+example_sentences:
+  - text: 調査結果を報告する。
+    translation: 汇报调查结果。
+reading_distinction: 報告读ほうこく；情報读じょうほう。
+confused_with: 与「報」形近的「服（フク）」意为衣服。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-hokoku
+  - relation_type: related_to
+    target_slug: vocab-joho
+practice: 写出「報告」的读音并造句。

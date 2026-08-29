@@ -1,0 +1,46 @@
+slug: listening-kaigi-shirase
+domain: japanese
+item_type: listening
+title: 会議のお知らせ
+content_version: 1
+status: active
+source:
+  type: synthetic
+target_level: N2
+learning_objective: 听懂工作场景中关于会议安排的口头通知
+transcript_only: true
+speaker_context: 部门助理在办公室口头通知会议安排
+key_vocabulary:
+  - 延期（えんき）— 延期
+  - 代替（だいたい）— 替代
+key_grammar:
+  - ～させていただきます（敬语：请允许我…）
+transcript: |
+  皆さん、お疲れさまです。来週水曜日に予定していたプロジェクト会議ですが、
+  会議室の都合により、木曜日の午後三時に延期させていただきます。
+
+  場所はいつもの三階の会議室Aです。資料は変更ありません。ご都合が
+  悪い方は、今日中に私までご連絡ください。
+questions:
+  - id: q1
+    question: 会議はいつに延期されたか。
+    options:
+      - 来週水曜日の午後三時
+      - 来週木曜日の午後三時
+      - 来週金曜日の午後三時
+    expected: 2
+  - id: q2
+    question: 都合が悪い人はどうするか。
+    options:
+      - 資料を変更する
+      - 今日中に連絡する
+      - 会議室を予約する
+    expected: 2
+answers:
+  q1: 2
+  q2: 2
+explanation: |
+  q1：「木曜日の午後三時に延期させていただきます」，故选2。
+  q2：「今日中に私までご連絡ください」，故选2。
+shadowing_practice: 跟读「延期させていただきます」「ご連絡ください」。
+relations: []

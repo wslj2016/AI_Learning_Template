@@ -2,7 +2,7 @@ slug: vocab-tokui
 domain: japanese
 item_type: vocabulary
 title: 得意（とくい）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -10,7 +10,9 @@ expression: 得意
 kana: とくい
 meaning: 擅长；得意
 part_of_speech: ナ形容詞
-jlpt_level: N2
+semantic_group: emotions-attitudes
+usage: 表示擅长；句型「～が得意だ」。
+target_level: N2
 examples:
   - text: 彼は英語が得意だ。
     translation: 他擅长英语。

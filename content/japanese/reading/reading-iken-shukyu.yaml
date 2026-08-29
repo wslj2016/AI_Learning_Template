@@ -1,0 +1,48 @@
+slug: reading-iken-shukyu
+domain: japanese
+item_type: reading
+title: 週休三日制の意見文
+content_version: 1
+status: active
+source:
+  type: synthetic
+target_level: N2
+difficulty: 4
+learning_objective: 理解意见文的主张与论据，判断作者态度
+vocabulary_support:
+  - 導入（どうにゅう）— 引入
+  - 生産性（せいさんせい）— 生产效率
+text: |
+  最近、週休三日制を導入する企業が増えている。休みが増えれば、社員の
+  ストレスが減り、仕事への集中力も上がるというのが導入の理由だ。
+
+  確かに、週休三日制には良い点が多い。しかし、私はすべての企業に
+  導入すべきだとは思わない。業種によっては、週に四日働くことで
+  顧客への対応が遅れ、かえって仕事の負担が増える可能性があるからだ。
+
+  大事なのは、休みの日数を増やすことではなく、一人一人が休む時間を
+  有効に使えることではないだろうか。
+questions:
+  - id: q1
+    question: 筆者は週休三日制についてどう考えているか。
+    options:
+      - すべての企業に導入すべきだ
+      - 良い点もあるが、すべての企業に合うわけではない
+      - まったく賛成できない
+    expected: 2
+  - id: q2
+    question: 筆者が最も大事だと考えていることは何か。
+    options:
+      - 休みの日数を増やすこと
+      - 休む時間を有効に使えること
+      - 顧客への対応を早くすること
+    expected: 2
+answers:
+  q1: 2
+  q2: 2
+explanation: |
+  q1：作者先承认优点，再以「すべての企業に導入すべきだとは思わない」表明立场，故选2。
+  q2：最后一句反问「大事なのは…休む時間を有効に使えることではないだろうか」，故选2。
+common_traps:
+  - 不要把作者对优点的承认误读为完全赞成。
+relations: []

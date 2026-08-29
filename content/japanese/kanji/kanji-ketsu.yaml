@@ -2,7 +2,7 @@ slug: kanji-ketsu
 domain: japanese
 item_type: kanji
 title: 結（ケツ）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -10,7 +10,7 @@ character: 結
 onyomi: ケツ
 kunyomi: むす-ぶ、ゆ-う
 meaning: 结；联结；结果
-jlpt_level: N2
+target_level: N2
 compounds:
   - 結果（けっか）— 结果
   - 結婚（けっこん）— 结婚

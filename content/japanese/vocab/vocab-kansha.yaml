@@ -1,0 +1,20 @@
+slug: vocab-kansha
+domain: japanese
+item_type: vocabulary
+title: 感謝（かんしゃ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 感謝
+kana: かんしゃ
+meaning: 感谢
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: emotions-attitudes
+usage: 常见搭配「感謝する」「感謝の気持ち」。
+examples:
+  - text: 協力してくれた人に感謝する。
+    translation: 感谢给予帮助的人。
+relations: []
+common_confusion: 与「お礼（おれい）」区别：感謝是内心情感，お礼是行为。

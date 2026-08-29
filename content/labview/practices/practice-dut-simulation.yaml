@@ -1,0 +1,25 @@
+slug: practice-dut-simulation
+domain: labview
+item_type: practice
+title: 模拟 DUT 与抽象接口
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 用模拟仪器实现统一测量接口，并能在模拟/真实间切换
+difficulty: 4
+prerequisites:
+  - practice-limit-check
+expected_result: 同一上层逻辑可在模拟源与真实源之间切换
+completion_criteria:
+  - 定义统一接口（如 Read_Voltage.vi）
+  - 模拟实现返回 5.0±0.1 随机值
+  - 通过配置选择模拟/真实实现
+instructions:
+  - 定义一个 Read_Voltage.vi 接口（输入错误簇，输出电压与错误）。
+  - 创建模拟版本：用 Random Number 生成 5.0±0.1。
+  - 顶层根据配置（枚举或布尔）调用对应实现。
+  - 验证切换后上层逻辑不变。
+self_evaluation:
+  question: 抽象接口为什么能让测试逻辑不依赖具体仪器？
+  scale: 0-5

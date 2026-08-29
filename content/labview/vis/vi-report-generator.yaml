@@ -1,0 +1,28 @@
+slug: vi-report-generator
+domain: labview
+item_type: vi
+title: 报告生成 VI（模板）
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 把测试结果汇总写为人类可读的文本报告
+inputs:
+  - name: results
+    type: array of clusters (DUT, test item, value, limits, judgment)
+  - name: report_path
+    type: string
+  - name: error in
+    type: error cluster
+outputs:
+  - name: error out
+    type: error cluster
+expected_behavior: 生成 CSV/文本报告，每行一个测试结果；包含表头与时间戳。
+explanation: >
+  报告字段对齐可追溯性要求：DUT 标识、测试项、测量值、上下限、判定、
+  时间戳。路径不存在时创建目录，写入错误沿错误簇传播。
+related_concepts:
+  - concept-traceability
+related_skills:
+  - measurement-testing
+exercise: 增加「汇总行」：统计总测试项数与 PASS/FAIL 数量。

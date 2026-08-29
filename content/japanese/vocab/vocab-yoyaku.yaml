@@ -1,0 +1,20 @@
+slug: vocab-yoyaku
+domain: japanese
+item_type: vocabulary
+title: 予約（よやく）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 予約
+kana: よやく
+meaning: 预约；预订
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: daily-life
+usage: 常见搭配「予約する」「予約を入れる」「予約をキャンセルする」。
+examples:
+  - text: レストランを予約する。
+    translation: 预约餐厅。
+relations: []
+common_confusion: 与「約束（やくそく）」（约定）字形相近，注意区分。

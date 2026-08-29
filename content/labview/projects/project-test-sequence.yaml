@@ -1,0 +1,21 @@
+slug: project-test-sequence
+domain: labview
+item_type: project_task
+title: 测试序列项目（三测试项）
+content_version: 1
+status: active
+source:
+  type: synthetic
+goal: 实现一个三测试项序列：逐项测量 → 限值判定 → 记录 → 汇总
+acceptance_criteria:
+  - 使用测试序列模式（pattern-test-sequence）
+  - 每个测试项为独立子 VI，接口统一
+  - 全部结果写入报告（含 DUT 标识与判定）
+  - 错误簇贯穿全流程
+steps:
+  - 定义三个测试项子 VI（如输出电压、输入电流、功能检查）。
+  - 实现统一接口（输入 DUT/配置，输出测量值与错误）。
+  - 顶层序列循环遍历测试项，调用 vi-limit-check 判定。
+  - 用 vi-report-generator 写报告并验证。
+  - 自评并对照验收标准。
+attachments: []

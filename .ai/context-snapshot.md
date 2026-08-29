@@ -11,12 +11,12 @@
 # Git Status
 
 - Branch: master
-- Commit: fcb40b0
-- Last Update: 2026-08-29 13:07:14
+- Commit: 511fb9d
+- Last Update: 2026-08-29 13:33:59
 
 # Current Milestone
 
-Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3（Self-Contained Curriculum）已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.4。
+Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3 + Phase 2.4（Curriculum Expansion）已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.5。
 
 # Completed Tasks
 
@@ -24,15 +24,15 @@ Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3
 
 # Current Tasks
 
-无（等待用户确认 Phase 2.3 结果）。
+无（等待用户确认 Phase 2.4 结果）。
 
 # Blocked Issues
 
-- 无（等待用户确认后进入 Phase 2.4）。
+- 无（等待用户确认后进入 Phase 2.5）。
 
 # Recent Changes
 
-| 2026-08-29 | Codex | Phase 2.2：Event Store + 确定性 State Projector + CLI 实现（TSK-0004） | src/learning/**、tests/**、pyproject.toml、uv.lock、scripts/build.ps1、.github/workflows/ci.yml、docs/event-store.md、docs/projector.md、治理记录 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 56 passed；build/test passed；governance-check 6 PASS；health-check 0 warning） | || | 2026-08-29 | Codex | Phase 2.3：Self-Contained Curriculum & Learning Content System（TSK-0005） | content/**（japanese/labview/external）、src/learning/content/**、cli、docs/content-system.md、architecture/learning-data-model/spec 更新、测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 77 passed；validate-content OK；build/test passed；governance-check 6 PASS） |
+| 2026-08-29 | Codex | Phase 2.3：Self-Contained Curriculum & Learning Content System（TSK-0005） | content/**（japanese/labview/external）、src/learning/content/**、cli、docs/content-system.md、architecture/learning-data-model/spec 更新、测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 77 passed；validate-content OK；build/test passed；governance-check 6 PASS） | || | 2026-08-29 | Codex | Phase 2.4：Curriculum Expansion & Learning Content Completion（TSK-0006） | content/**（178 条目）、content stats/validator/CLI、docs/content-system.md、learning-data-model、labview README、测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 86 passed；validate-content OK；0 orphan/0 unresolved；build/test passed；governance-check 6 PASS） |
 
 # Important Decisions
 
@@ -40,11 +40,11 @@ Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3
 
 # Files Changed Recently
 
- M .ai/handoff.md;  M .ai/status.md;  M .ai/task-log.md;  M README.md;  M artifacts/INDEX.md;  M docs/architecture.md;  M docs/learning-data-model.md;  M docs/quality-status.md;  M spec/0001-project-spec.md;  M src/learning/cli.py
+ M .ai/handoff.md;  M .ai/status.md;  M .ai/task-log.md;  M README.md;  M artifacts/INDEX.md;  M content/japanese/curriculum.yaml;  M content/japanese/grammar/grammar-bakaridenaku.yaml;  M content/japanese/grammar/grammar-ippou.yaml;  M content/japanese/grammar/grammar-monono.yaml;  M content/japanese/grammar/grammar-nichigainai.yaml
 
 # Next Actions
 
-1. 用户确认 Phase 2.3 内容系统结果。; 2. 用户确认后定义 Phase 2.4 范围（SRS / Planner / 更多内容种子 / CLI 扩展）。
+1. 用户确认 Phase 2.4 课程扩充结果。; 2. 用户确认后定义 Phase 2.5 范围（SRS / Planner / 更多内容 / 学习会话 CLI）。
 
 # AI Instructions
 

@@ -1,0 +1,20 @@
+slug: vocab-fuan
+domain: japanese
+item_type: vocabulary
+title: 不安（ふあん）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 不安
+kana: ふあん
+meaning: 不安；担忧
+part_of_speech: 名詞・ナ形容詞
+target_level: N2
+semantic_group: emotions-attitudes
+usage: 常见搭配「不安になる」「不安を感じる」。
+examples:
+  - text: 試験の結果が不安だ。
+    translation: 担心考试结果。
+relations: []
+common_confusion: 与「心配」区别：不安是内心感受，心配还含关心他人。

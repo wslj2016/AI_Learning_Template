@@ -1,0 +1,20 @@
+slug: vocab-wariai
+domain: japanese
+item_type: vocabulary
+title: 割合（わりあい）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 割合
+kana: わりあい
+meaning: 比例；比率
+part_of_speech: 名詞
+target_level: N2
+semantic_group: quantity-degree
+usage: 常见搭配「～の割合」「割合が高い」。
+examples:
+  - text: 女性の参加者の割合が増えた。
+    translation: 女性参加者的比例增加了。
+relations: []
+common_confusion: 与「比率（ひりつ）」几乎同义，割合更口语。

@@ -1,0 +1,25 @@
+slug: practice-report-logging
+domain: labview
+item_type: practice
+title: 测试记录与报告
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 把测试结果写入文本报告，满足可追溯性要求
+difficulty: 4
+prerequisites:
+  - practice-dut-simulation
+expected_result: 生成包含 DUT、测量值、上下限、判定、时间戳的报告文件
+completion_criteria:
+  - 报告包含全部追溯字段
+  - 文件写入使用错误簇传播
+  - 多次运行追加或按序写入不丢行
+instructions:
+  - 基于 vi-report-generator 实现报告子 VI。
+  - 用当前时间生成时间戳并格式化。
+  - 用 Write to Text File 写入 CSV/文本。
+  - 模拟两条测试记录并核对文件内容。
+self_evaluation:
+  question: 报告字段是否足以回答「哪个 DUT、哪次测试、什么配置」？
+  scale: 0-5

@@ -1,0 +1,19 @@
+slug: concept-controls-indicators
+domain: labview
+item_type: concept
+title: 控件与指示器
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: 控件（Control）是前面板上的输入对象，指示器（Indicator）是输出对象。
+why_it_matters: 所有数据从控件流入、从指示器流出，理解两者决定了连线的方向。
+explanation: >
+  数值控件、布尔开关、字符串输入框都是控件；数值显示、布尔灯、字符串显示是指示器。
+  在框图上，控件端子边框较细，指示器端子边框较粗，这是快速识别的方法。
+example: 把 Numeric Control 改为 Indicator，端子边框会从细变粗，数据方向也随之反转。
+common_mistakes:
+  - 把控件当指示器使用，导致无法给该端子输入数据。
+related_concepts:
+  - concept-front-panel-block-diagram
+practice: 在 practice-simple-vi 中分别放置控件与指示器并观察端子边框。

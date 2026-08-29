@@ -1,0 +1,20 @@
+slug: vocab-gijutsu
+domain: japanese
+item_type: vocabulary
+title: 技術（ぎじゅつ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 技術
+kana: ぎじゅつ
+meaning: 技术
+part_of_speech: 名詞
+target_level: N2
+semantic_group: technology
+usage: 常见搭配「技術を身につける」「先端技術」。
+examples:
+  - text: 新しい技術を学んでいる。
+    translation: 正在学习新技术。
+relations: []
+common_confusion: 与「技能（ぎのう）」（技能）区别：技術更偏理论方法。

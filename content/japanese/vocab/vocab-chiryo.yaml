@@ -1,0 +1,20 @@
+slug: vocab-chiryo
+domain: japanese
+item_type: vocabulary
+title: 治療（ちりょう）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 治療
+kana: ちりょう
+meaning: 治疗
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: health
+usage: 常见搭配「治療を受ける」「治療法」。
+examples:
+  - text: 病気の治療のために入院した。
+    translation: 为了治疗疾病而住院。
+relations: []
+common_confusion: 与「診断（しんだん）」（诊断）是先后关系。

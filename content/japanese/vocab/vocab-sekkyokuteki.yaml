@@ -2,7 +2,7 @@ slug: vocab-sekkyokuteki
 domain: japanese
 item_type: vocabulary
 title: 積極的（せっきょくてき）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -10,7 +10,9 @@ expression: 積極的
 kana: せっきょくてき
 meaning: 积极的；主动的
 part_of_speech: ナ形容詞
-jlpt_level: N2
+semantic_group: emotions-attitudes
+usage: 表示积极、主动；常见搭配「積極的に＋動詞」。
+target_level: N2
 examples:
   - text: 彼女は積極的に意見を言う。
     translation: 她积极地发表意见。

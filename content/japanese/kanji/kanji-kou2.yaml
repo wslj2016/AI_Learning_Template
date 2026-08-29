@@ -1,0 +1,25 @@
+slug: kanji-kou2
+domain: japanese
+item_type: kanji
+title: 更（コウ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 更
+onyomi: コウ
+kunyomi: さら-に、ふ-ける
+meaning: 更加；更新
+target_level: N2
+compounds:
+  - 変更（へんこう）— 变更
+  - 更に（さらに）— 更加
+example_sentences:
+  - text: さらに努力を続ける。
+    translation: 继续更加努力。
+reading_distinction: 変更读こう；更に读さらに。
+confused_with: 与「更」形近的「便（ベン）」意为便利。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-kekka
+practice: 写出「さらに」的汉字。

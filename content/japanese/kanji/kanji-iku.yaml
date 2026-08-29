@@ -1,0 +1,25 @@
+slug: kanji-iku
+domain: japanese
+item_type: kanji
+title: 育（イク）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 育
+onyomi: イク
+kunyomi: そだ-てる、そだ-つ
+meaning: 培育；养育
+target_level: N2
+compounds:
+  - 教育（きょういく）— 教育
+  - 育成（いくせい）— 培养
+example_sentences:
+  - text: 子供を育てるのは大変だ。
+    translation: 养育孩子很辛苦。
+reading_distinction: 教育读いく；育てる读そだてる。
+confused_with: 与「育」形近的「育」少见混淆。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-kyoiku
+practice: 用「育てる」造句。

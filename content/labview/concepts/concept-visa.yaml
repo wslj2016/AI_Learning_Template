@@ -1,0 +1,20 @@
+slug: concept-visa
+domain: labview
+item_type: concept
+title: VISA 与命令/查询（Command/Query）
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: VISA 是访问 GPIB/串口/USB 等仪器总线的通用 I/O 层；仪器通过命令/查询交互。
+why_it_matters: 理解「发命令、收响应」的模型是仪器编程的基础，具体 API 以所用驱动为准。
+explanation: >
+  典型流程：VISA Open（打开会话）→ VISA Write（发送命令如 "MEAS:VOLT?"）→
+  VISA Read（读取响应）→ VISA Close。超时与错误处理必不可少。
+  说明：不同厂商命令集不同，本文只讲概念，不虚构具体 API 行为。
+example: 向万用表发送查询命令后读取返回的电压字符串，再转为数值。
+common_mistakes:
+  - 不检查超时与错误，通信失败时程序静默挂起。
+related_concepts:
+  - concept-instrument-abstraction
+practice: 在 practice-read-measurement 中把模拟读取替换为命令/查询思路。

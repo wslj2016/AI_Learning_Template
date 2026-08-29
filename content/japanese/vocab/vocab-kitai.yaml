@@ -1,0 +1,20 @@
+slug: vocab-kitai
+domain: japanese
+item_type: vocabulary
+title: 期待（きたい）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 期待
+kana: きたい
+meaning: 期待；期望
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: emotions-attitudes
+usage: 常见搭配「期待する」「期待に応える」「期待を裏切る」。
+examples:
+  - text: 新しい生活に期待している。
+    translation: 对新生活充满期待。
+relations: []
+common_confusion: 与「予想（よそう）」（预测）区别：期待带情感。

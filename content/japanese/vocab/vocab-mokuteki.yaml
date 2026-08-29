@@ -1,0 +1,20 @@
+slug: vocab-mokuteki
+domain: japanese
+item_type: vocabulary
+title: 目的（もくてき）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 目的
+kana: もくてき
+meaning: 目的
+part_of_speech: 名詞
+target_level: N2
+semantic_group: abstract
+usage: 常见搭配「目的を達成する」「～を目的とする」。
+examples:
+  - text: この会議の目的を説明してください。
+    translation: 请说明这次会议的目的。
+relations: []
+common_confusion: 与「目標（もくひょう）」（目标）区别：目的较抽象，目標较具体。

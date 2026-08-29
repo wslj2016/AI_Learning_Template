@@ -1,0 +1,20 @@
+slug: concept-instrument-abstraction
+domain: labview
+item_type: concept
+title: 仪器抽象（Instrument Abstraction）
+content_version: 1
+status: active
+source:
+  type: synthetic
+definition: 仪器抽象把「测什么」与「具体仪器怎么测」分离，上层只面对统一接口。
+why_it_matters: 更换仪器型号时只需替换驱动实现，测试逻辑不变（对齐 hardware-abstraction 思想）。
+explanation: >
+  抽象层定义通用操作（初始化、读电压、关断），具体驱动实现这些操作。
+  模拟仪器与真实仪器实现同一接口，无硬件时也能开发与调试。
+example: 上层调用 Measure_Voltage.vi；真实环境连万用表驱动，开发环境连模拟驱动。
+common_mistakes:
+  - 把仪器专属命令写进业务层，换仪器就要改测试逻辑。
+related_concepts:
+  - concept-visa
+  - concept-simulated-instrument
+practice: 在 practice-dut-simulation 中实现一个模拟测量源。

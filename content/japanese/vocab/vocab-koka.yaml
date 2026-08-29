@@ -1,0 +1,22 @@
+slug: vocab-koka
+domain: japanese
+item_type: vocabulary
+title: 効果（こうか）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 効果
+kana: こうか
+meaning: 效果；功效
+part_of_speech: 名詞
+target_level: N2
+semantic_group: cause-effect
+usage: 常见搭配「効果がある」「効果を上げる」。
+examples:
+  - text: この薬はすぐに効果が現れる。
+    translation: 这个药很快就见效。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-genin
+common_confusion: 与「効き目（ききめ）」几乎同义，効果更正式。

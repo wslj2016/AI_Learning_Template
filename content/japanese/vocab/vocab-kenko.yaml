@@ -1,0 +1,20 @@
+slug: vocab-kenko
+domain: japanese
+item_type: vocabulary
+title: 健康（けんこう）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 健康
+kana: けんこう
+meaning: 健康
+part_of_speech: 名詞・ナ形容詞
+target_level: N2
+semantic_group: health
+usage: 常见搭配「健康に気をつける」「健康診断」。
+examples:
+  - text: 健康のために毎日歩いている。
+    translation: 为了健康每天走路。
+relations: []
+common_confusion: 与「元気」区别：健康是客观状态，元気是精神活力。

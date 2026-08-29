@@ -2,7 +2,7 @@ slug: vocab-kaizen
 domain: japanese
 item_type: vocabulary
 title: 改善（かいぜん）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -10,7 +10,9 @@ expression: 改善
 kana: かいぜん
 meaning: 改善；改进
 part_of_speech: 名詞・スル動詞
-jlpt_level: N2
+semantic_group: change-process
+usage: 表示渐进式改进，多用于工作或流程场景；常见搭配「改善する」「改善の余地がある」。
+target_level: N2
 examples:
   - text: 作業の流れを改善する。
     translation: 改善工作流程。

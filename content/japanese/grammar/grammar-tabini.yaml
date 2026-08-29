@@ -1,0 +1,23 @@
+slug: grammar-tabini
+domain: japanese
+item_type: grammar
+title: ～たびに
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern: ～たびに
+meaning: 每当…就…；每次…都…
+formation: 動詞辞書形／名詞＋の ＋ たびに
+usage: 表示每次发生前项时都会伴随后项，后项多为必然或习惯性结果。
+examples:
+  - text: この写真を見るたびに、子供の頃を思い出す。
+    translation: 每次看到这张照片，就想起童年。
+  - text: 出張のたびに、新しい町を訪れる。
+    translation: 每次出差都访问新的城市。
+common_mistakes:
+  - 与「～時」区别：たびに强调“每次必然”，時只是时间点。
+target_level: N2
+relations: []
+practice:
+  - 用「～たびに」完成：「彼に会う（    ）、元気をもらう。」

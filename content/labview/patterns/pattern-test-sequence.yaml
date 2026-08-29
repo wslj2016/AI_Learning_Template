@@ -1,0 +1,24 @@
+slug: pattern-test-sequence
+domain: labview
+item_type: pattern
+title: 测试序列模式（Test Sequence）
+content_version: 1
+status: active
+source:
+  type: synthetic
+pattern_name: Test Sequence
+problem: 多个测试项需要按顺序执行、逐项判定并汇总结果，不能把所有逻辑堆在一个 VI。
+when_to_use: 测量/ATE 测试流程：识别 DUT → 逐项测试 → 判定 → 记录 → 报告。
+structure: >
+  序列循环遍历测试项列表：每个测试项一个子 VI（执行测量、返回数值与错误），
+  上层统一做限值判定、结果入队并写入日志。配置驱动测试项顺序与限值。
+example: 测试序列 [输出电压, 输入电流, 功能检查]，逐项执行并生成报告。
+tradeoffs:
+  - 优点：易扩展新测试项、可配置、可追溯。
+  - 缺点：需要约定子 VI 接口（输入 DUT/配置，输出测量/错误）。
+common_mistakes:
+  - 一个测试项失败后不记录继续原因，报告缺少完整上下文。
+related_concepts:
+  - concept-dut
+  - concept-limit-checking
+practice: 在 project-test-sequence 中实现该模式。

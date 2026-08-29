@@ -1,0 +1,20 @@
+slug: vocab-joho
+domain: japanese
+item_type: vocabulary
+title: 情報（じょうほう）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 情報
+kana: じょうほう
+meaning: 信息；情报
+part_of_speech: 名詞
+target_level: N2
+semantic_group: technology
+usage: 常见搭配「情報を集める」「情報化社会」。
+examples:
+  - text: インターネットで情報を集める。
+    translation: 通过互联网收集信息。
+relations: []
+common_confusion: 与「知らせ」（消息）区别：情報是经过整理的信息。

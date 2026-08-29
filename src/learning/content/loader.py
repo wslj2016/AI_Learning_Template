@@ -40,15 +40,17 @@ class ContentLoader:
     def __init__(self, root: Path):
         self.root = Path(root)
 
-    def load(self) -> ContentIndex:
+    def load(self, include_external: bool = True) -> ContentIndex:
         index = ContentIndex()
         content_root = self.root / "content"
         if not content_root.exists():
             return index
 
         for domain in sorted(p for p in content_root.iterdir() if p.is_dir()):
-            if domain.name == "external":
+            if domain.name == "external" and include_external:
                 self._load_external(index, domain)
+                continue
+            if domain.name == "external":
                 continue
             if domain.name not in ITEM_SUBDIRS:
                 continue

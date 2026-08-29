@@ -1,6 +1,6 @@
 # Content System（Curriculum & Learning Content）
 
-> Phase 2.3 实现文档。Self-Contained Curriculum 原则见 `docs/architecture.md` §3.1；模型定义见 `docs/learning-data-model.md` §12。
+> Phase 2.3/2.4 实现文档。Self-Contained Curriculum 原则见 `docs/architecture.md` §3.1；模型定义见 `docs/learning-data-model.md` §12。
 
 ## 1. 层级
 
@@ -41,7 +41,7 @@ content/external/materials.yaml         # Optional External Materials（仅元�
 `ContentValidator` 分层校验：
 
 - Schema 层：必填字段、类型、枚举（status / item_type / event_type）、版本正整数、relations 结构、模块 order 唯一。
-- Semantic 层：模块 items 引用存在、前置模块存在、task item 引用存在、relations target 存在、任务 self_contained、课程完成标准非空、核心内容深度字段完整。
+- Semantic 层：模块 items 引用存在、前置模块存在且无环（DAG）、task item 引用存在、relations target 存在、任务 self_contained、课程完成标准非空、核心内容深度字段完整、条目全部可被模块触达且被任务引用（informational 除外）。
 
 CLI：`uv run learning validate-content`。
 
@@ -73,3 +73,55 @@ CLI：`uv run learning validate-content`。
 3. 创建 `tasks.yaml`（引用 item slug + 映射 Event Type）。
 4. 运行 `uv run learning validate-content` 与测试。
 5. 可选：在 `content/external/materials.yaml` 登记外部参考（仅元数据）。
+
+## 9. Japanese Curriculum（v2）
+
+- Goal：通过 JLPT N2。
+- 9 个阶段模块（顺序 = 课程路线）：Foundation → Vocabulary Core → Kanji Core → Grammar Core → Reading → Listening → Integrated → Review → Comprehensive。
+- 内容：64 词汇（12 语义组）/ 34 汉字 / 19 语法（含 3 对比组）/ 10 阅读 / 6 听力（transcript-first）= 133 条目；9 个任务。
+- 质量规则：`target_level: N2`（课程导向分类，非官方词表声明）；语法对比组独立成条；听力全部 `transcript_only: true`。
+
+## 10. LabVIEW Curriculum（v2）
+
+- Goal：独立掌握 LabVIEW 基础与测量/测试自动化应用。
+- 8 个阶段模块（Stage 1–8）：Fundamentals → VI Basics → Structures → Error Handling → Patterns → DAQ → Test Engineering → Project Practice。
+- 内容：18 概念 / 4 模式 / 3 VI / 11 练习 / 6 习题 / 3 项目 = 45 条目；12 个任务。
+- 知识分类：通用 LabVIEW、测量/测试自动化、项目特定 ATE（原文档保留，见 `docs/labview/README.md`）。
+
+## 11. Content Statistics
+
+`uv run learning content-stats` 输出确定性统计（不依赖时间/随机）：
+
+- curriculum / module / item / task / external material 数量
+- items by domain / type；tasks by domain / kind
+- prerequisite_count、relation_count
+- self_contained_coverage（核心任务自包含比例）
+- orphan_item_count（未被模块触达的条目）、unreferenced_item_count（未被任务引用的条目）
+- unresolved_reference_count（引用/前置/关系断裂数）
+
+## 12. 内容质量规则
+
+- 核心条目至少 Explanation + Example + Practice（Practice 经 Task 提供）。
+- 不伪造官方 JLPT 词表/编号、不虚构 LabVIEW API 行为（实现细节标注“以所用驱动为准”）。
+- 不要求用户自行搜索/购买材料；External Material 永远可选。
+- 版本：修改条目递增 `content_version`；课程调整递增 curriculum `version`；item_id（uuid5(slug)）终身不变。
+- 新增内容必须满足覆盖规则：每个条目被模块触达且被任务引用（或标记 `informational: true`）。
+
+## 13. CLI 命令总览
+
+```text
+uv run learning validate-content        # Schema + Semantic 校验
+uv run learning validate-independence   # 不加载 external 时校验
+uv run learning content-stats           # 确定性内容统计
+uv run learning list-curriculum / show-curriculum <id>
+uv run learning list-content [--domain] [--type] / show-content <slug|item_id>
+uv run learning list-tasks [--domain] [--kind] / show-task <task_id>
+```
+
+## 14. 内容扩充指南
+
+1. 先规划模块路线与前置（无环），再写内容。
+2. 新条目用新 slug（item_id 自动稳定派生）；修改既有条目递增 content_version。
+3. 按条目类型满足深度字段（见 `src/learning/content/validator.py` ITEM_CONTENT_FIELDS）。
+4. 把新条目加入对应模块并至少一个任务，否则 validate-content 报 unreferenced/orphan。
+5. 运行 `uv run learning validate-content`、`content-stats` 与 pytest。

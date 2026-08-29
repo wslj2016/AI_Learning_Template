@@ -1,0 +1,20 @@
+slug: vocab-teido
+domain: japanese
+item_type: vocabulary
+title: 程度（ていど）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 程度
+kana: ていど
+meaning: 程度；水平
+part_of_speech: 名詞
+target_level: N2
+semantic_group: quantity-degree
+usage: 常见搭配「～程度だ」「ある程度」。
+examples:
+  - text: 彼の日本語は日常会話ができる程度だ。
+    translation: 他的日语水平是能进行日常对话的程度。
+relations: []
+common_confusion: 与「レベル」几乎同义，程度是日语表达。

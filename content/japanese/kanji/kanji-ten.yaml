@@ -1,0 +1,25 @@
+slug: kanji-ten
+domain: japanese
+item_type: kanji
+title: 展（テン）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 展
+onyomi: テン
+kunyomi: なし
+meaning: 展开；展示
+target_level: N2
+compounds:
+  - 発展（はってん）— 发展
+  - 展示（てんじ）— 展示
+example_sentences:
+  - text: 都市が発展している。
+    translation: 城市在发展。
+reading_distinction: 発展读はってん。
+confused_with: 与「展」形近的「層（ソウ）」意为层。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-gijutsu
+practice: 写出「発展」的读音。

@@ -293,6 +293,14 @@ content/external/materials.yaml         # Optional External Materials（仅元�
 - LabVIEW VI：objective、inputs、outputs、expected_behavior、explanation、related_concepts、related_skills、exercise。
 - Practice / Exercise / Project Task：明确的目标、步骤/约束、预期结果、完成标准、自评/评估；用户无需额外搜索即可开始。
 
+Phase 2.4 细化（Content Quality Rules）：
+
+- 分类使用 `target_level`（课程导向分类，如 `N2`），不得声称“官方 JLPT 词表/编号”除非有可靠来源。
+- 听力采用 transcript-first：条目必须 `transcript_only: true`，不伪造音频 URL；音频引用仅为可选。
+- 语法增加易混对比组（如 わけではない/わけがない/に違いない、ものの/のに、によって/にとって/に対して），作为独立条目并互相 relations。
+- 阅读/听力按难度渐进组织；每个条目自带 questions / answers / explanation（含证据定位与 common_traps）。
+- 综合练习任务（词汇+汉字+语法+阅读+听力混合）防止课程退化为孤立清单。
+
 ### 12.5 Learning Task → Event 映射（复用既有 Event Types，不新增）
 
 | Task 类型示例 | Event Type |

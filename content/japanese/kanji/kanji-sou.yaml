@@ -1,0 +1,25 @@
+slug: kanji-sou
+domain: japanese
+item_type: kanji
+title: 相（ソウ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+character: 相
+onyomi: ソウ、ショウ
+kunyomi: あい
+meaning: 相互；样子；相位
+target_level: N2
+compounds:
+  - 相談（そうだん）— 商量
+  - 相手（あいて）— 对方
+example_sentences:
+  - text: 相談に乗ってくれてありがとう。
+    translation: 谢谢你帮我出主意。
+reading_distinction: 相談读ソウ；相手（あいて）用训读。
+confused_with: 与「想（ソウ）」形近，注意偏旁。
+relations:
+  - relation_type: related_to
+    target_slug: vocab-sodan
+practice: 写出「相談」与「相手」的读音。

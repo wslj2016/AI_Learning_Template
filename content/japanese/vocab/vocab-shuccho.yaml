@@ -1,0 +1,20 @@
+slug: vocab-shuccho
+domain: japanese
+item_type: vocabulary
+title: 出張（しゅっちょう）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 出張
+kana: しゅっちょう
+meaning: 出差
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: work-business
+usage: 常见搭配「出張する」「出張先」「出張費用」。
+examples:
+  - text: 来週、大阪へ出張する予定だ。
+    translation: 下周计划去大阪出差。
+relations: []
+common_confusion: 与「旅行（りょこう）」区别：出張是公务目的。

@@ -1,0 +1,27 @@
+slug: exercise-message-queue
+domain: labview
+item_type: exercise
+title: 消息队列练习（生产者-消费者）
+content_version: 1
+status: active
+source:
+  type: synthetic
+objective: 实现一个简单的生产者-消费者队列
+inputs:
+  - produce_count（I32）
+outputs:
+  - consumed（array of I32）
+goal: 生产者循环入队 0..N-1，消费者循环出队并收集
+constraints:
+  - 使用 Queue Operations（Obtain/Enqueue/Dequeue/Release）
+  - 消费者使用超时出队实现优雅停止
+expected_output: consumed 数组包含全部 0..N-1
+completion_criteria:
+  - 无丢数据（长度 == N）
+  - 停止时两个循环都正常退出
+hints:
+  - 用「元素入队 + 超时出队」模式：入队特殊停止元素，消费者超时退出。
+  - 释放队列引用（Release Queue）避免资源泄漏。
+evaluation:
+  question: 队列是否无丢数据且正常停止？
+  rule: consumed 长度 == N 且进程正常结束

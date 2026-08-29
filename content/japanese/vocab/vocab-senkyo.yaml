@@ -1,0 +1,20 @@
+slug: vocab-senkyo
+domain: japanese
+item_type: vocabulary
+title: 選挙（せんきょ）
+content_version: 1
+status: active
+source:
+  type: synthetic
+expression: 選挙
+kana: せんきょ
+meaning: 选举
+part_of_speech: 名詞・スル動詞
+target_level: N2
+semantic_group: politics-public
+usage: 常见搭配「選挙を行う」「選挙に立候補する」。
+examples:
+  - text: 来月、市長選挙が行われる。
+    translation: 下个月将举行市长选举。
+relations: []
+common_confusion: 与「投票（とうひょう）」（投票）是包含关系。

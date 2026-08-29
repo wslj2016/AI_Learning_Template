@@ -2,7 +2,7 @@ slug: kanji-ka
 domain: japanese
 item_type: kanji
 title: 果（カ）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -10,7 +10,7 @@ character: 果
 onyomi: カ
 kunyomi: は-たす、は-てる
 meaning: 果实；结果；完成
-jlpt_level: N2
+target_level: N2
 compounds:
   - 結果（けっか）— 结果
   - 効果（こうか）— 效果

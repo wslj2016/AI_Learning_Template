@@ -2,7 +2,7 @@ slug: kanji-kai
 domain: japanese
 item_type: kanji
 title: 改（カイ）
-content_version: 1
+content_version: 2
 status: active
 source:
   type: synthetic
@@ -10,7 +10,7 @@ character: 改
 onyomi: カイ
 kunyomi: あらた-める、あらた-まる
 meaning: 改；修改；革新
-jlpt_level: N2
+target_level: N2
 compounds:
   - 改善（かいぜん）— 改善
   - 改革（かいかく）— 改革
