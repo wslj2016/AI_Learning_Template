@@ -74,6 +74,8 @@ Phase 2.8 已完成 User Journey / Content / Planner / Study UX Audit：`validat
 
 Phase 2.9 已实现 Progress Intelligence：`learning progress`（Overall/Domain/Module/Item）、`summary --days 7`、`progress-stats`、`validate-progress`、`today`/`study start` UX 增强（完成率 ≠ 掌握、Activity、Streak 均从 History+State 派生）。
 
+Phase 2.10 已实现 Production Readiness：`learning integrity`（Event/History/State/Plan/Study/Version/Rebuild 检查）、`learning doctor`（Runtime Health）、重复完成保护、友好错误、30 天长跑模拟与多设备长跑测试。
+
 > 声明：Japanese 为 N2-oriented 自包含课程，不声称覆盖官方 JLPT N2 全部词汇/语法；LabVIEW 为面向测量/测试工作场景的 Core Curriculum。
 
 ## Quick Start

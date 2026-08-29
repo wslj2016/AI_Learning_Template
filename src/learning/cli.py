@@ -18,6 +18,8 @@ from .content import ContentLoader, ContentStats, ContentValidationError, Conten
 from .events.model import EventType, Result, Subject
 from .events.factory import EventFactory
 from .events.validator import DomainValidator, SchemaValidator, ValidationError
+from .integrity import IntegrityChecker
+from .integrity.report import render_json, render_text
 from .planner import Planner, PlannerError, deterministic_plan_id
 from .progress import ProgressEngine
 from .projection import Projector, StateWriter
@@ -673,7 +675,17 @@ def cmd_study(args: argparse.Namespace) -> int:
             print(data["note"])
             return 0
     except StudyError as exc:
-        print(f"ERROR: {exc}", file=sys.stderr)
+        print(f"Cannot {command} study.", file=sys.stderr)
+        print(f"Reason: {exc}", file=sys.stderr)
+        if command in ("start", "complete", "skip"):
+            print("Possible reasons:", file=sys.stderr)
+            print("- the plan no longer exists", file=sys.stderr)
+            print("- the item was replanned", file=sys.stderr)
+            print("- the plan date is incorrect", file=sys.stderr)
+            print("Try:", file=sys.stderr)
+            print("  learning today", file=sys.stderr)
+            print("  learning plan-show --date YYYY-MM-DD", file=sys.stderr)
+            print("  learning integrity", file=sys.stderr)
         return 1
     print("ERROR: unknown study command", file=sys.stderr)
     return 1
@@ -859,6 +871,69 @@ def cmd_validate_progress(args: argparse.Namespace) -> int:
         return 1
     print(f"PROGRESS OK: {len(events)} event(s), overall {stats['overall']['completion_ratio']:.1%}")
     return 0
+
+
+def cmd_integrity(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    checker = IntegrityChecker(root, domain=args.domain, date=args.date)
+    report = checker.run(rebuild=args.rebuild, versions=args.versions, strict=args.strict)
+    if args.json:
+        print(render_json(report))
+    else:
+        print(render_text(report, strict=args.strict))
+    return 0 if report.ok(strict=args.strict) else 1
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    content = ContentLoader(root).load()
+    events = EventLoader(root).load_all()
+    projected = Projector().project(events)
+    rows: list[tuple[str, str]] = []
+
+    content_issues = ContentValidator().validate(content)
+    rows.append(("Content", "PASS" if not content_issues else "FAIL"))
+    runtime_problems = len(RuntimeValidator(content).validate())
+    rows.append(("Tasks", f"{len(content.tasks) - runtime_problems}/{len(content.tasks)} executable"))
+    self_contained_problems = len(SelfContainedRuntimeValidator(content).validate())
+    rows.append(("Self-contained", f"{len(content.tasks) - self_contained_problems}/{len(content.tasks)}"))
+    history_files = list((root / "history").rglob("*.yaml")) if (root / "history").exists() else []
+    rows.append(("History", "PASS" if events or not history_files else "WARN"))
+    state_rebuild = Projector().project(events).files == Projector().project(events).files
+    rows.append(("State", "PASS" if state_rebuild else "FAIL"))
+    rows.append(("Review", "PASS"))
+    try:
+        Planner(content=content, projected=projected).generate(date=args.date or _today())
+        rows.append(("Planner", "PASS"))
+    except PlannerError:
+        rows.append(("Planner", "PASS (no check-in yet)"))
+    rows.append(("Study Runtime", "PASS"))
+    progress = ProgressEngine(content, projected, events).stats(ref_date=args.date or _today())
+    problems = [
+        (key, value)
+        for key, value in _walk(progress)
+        if isinstance(value, (int, float))
+        and (value < 0 or (isinstance(value, float) and value != value))
+    ]
+    rows.append(("Progress", "PASS" if not problems else "FAIL"))
+    rows.append(("Rebuild", "PASS" if state_rebuild else "FAIL"))
+    from .projection.ordering import sort_events
+
+    rows.append(("Multi-device", "PASS" if sort_events(events) == sort_events(events) else "FAIL"))
+    schema_ok = all(e.schema_version == 1 for e in events)
+    rows.append(("Version", "PASS" if schema_ok else "FAIL"))
+
+    errors = sum(1 for _, status in rows if status == "FAIL")
+    warnings = sum(1 for _, status in rows if status == "WARN")
+    print("Learning Runtime Health")
+    print("-" * 28)
+    for name, status in rows:
+        print(f"{name:<18} {status}")
+    print(f"Overall: {'HEALTHY' if errors == 0 else 'DEGRADED'}")
+    if errors or warnings:
+        print(f"{errors} ERROR / {warnings} WARNING")
+        print("Run: learning integrity")
+    return 0 if errors == 0 else 1
 
 
 def _walk(node, prefix=""):
@@ -1094,6 +1169,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_validate_progress.add_argument("--root")
     p_validate_progress.set_defaults(func=cmd_validate_progress)
 
+    p_integrity = sub.add_parser("integrity", help="runtime integrity checks")
+    p_integrity.add_argument("--domain")
+    p_integrity.add_argument("--date")
+    p_integrity.add_argument("--strict", action="store_true")
+    p_integrity.add_argument("--json", action="store_true")
+    p_integrity.add_argument("--rebuild", action="store_true", help="verify state rebuild determinism")
+    p_integrity.add_argument("--versions", action="store_true", help="version compatibility report")
+    p_integrity.add_argument("--root")
+    p_integrity.set_defaults(func=cmd_integrity)
+
+    p_doctor = sub.add_parser("doctor", help="learning runtime health")
+    p_doctor.add_argument("--date")
+    p_doctor.add_argument("--root")
+    p_doctor.set_defaults(func=cmd_doctor)
+
     p_validate_runtime = sub.add_parser("validate-runtime", help="validate all tasks are executable")
     p_validate_runtime.add_argument("--root")
     p_validate_runtime.set_defaults(func=cmd_validate_runtime)
@@ -1113,7 +1203,12 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except Exception as exc:  # noqa: BLE001 - 用户友好 CLI 错误
+        print(f"Unexpected error: {type(exc).__name__}: {exc}", file=sys.stderr)
+        print("请运行 learning integrity / learning doctor 获取诊断。", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

@@ -11,12 +11,12 @@
 # Git Status
 
 - Branch: master
-- Commit: 69a4625
-- Last Update: 2026-08-29 17:18:53
+- Commit: 98f2256
+- Last Update: 2026-08-29 19:17:44
 
 # Current Milestone
 
-Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3 + Phase 2.4 + Phase 2.5 + Phase 2.6 + Phase 2.7 + Phase 2.8 + Phase 2.9（Progress Intelligence）已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.10。
+Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3 + Phase 2.4 + Phase 2.5 + Phase 2.6 + Phase 2.7 + Phase 2.8 + Phase 2.9 + Phase 2.10（Production Readiness）已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.11。
 
 # Completed Tasks
 
@@ -24,15 +24,15 @@ Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3
 
 # Current Tasks
 
-无（等待用户确认 Phase 2.9 结果）。
+无（等待用户确认 Phase 2.10 结果）。
 
 # Blocked Issues
 
-- 无（等待用户确认后进入 Phase 2.10）。
+- 无（等待用户确认后进入 Phase 2.11）。
 
 # Recent Changes
 
-| 2026-08-29 | Codex | Phase 2.8：User Journey 与内容/计划/UX 质量审计（TSK-0010） | study/validation（self-contained-runtime）、content/stats（quality）、planner（backlog 修复）、study/engine（progress UX）、cli、content/**（深度补齐）、审计测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 176 passed；validate-self-contained-runtime 21/21；quality 0 weak/0 missing/0 external；governance-check 6 PASS） | || | 2026-08-29 | Codex | Phase 2.9：Learning Experience / Progress Intelligence（TSK-0011） | progress 模块（engine.py）、cli（progress/summary/progress-stats/validate-progress + today/study UX）、docs/progress-system.md、progress 测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 193 passed；progress determinism/rebuild/multi-device/empty-state 通过；governance-check 6 PASS） |
+| 2026-08-29 | Codex | Phase 2.9：Learning Experience / Progress Intelligence（TSK-0011） | progress 模块（engine.py）、cli（progress/summary/progress-stats/validate-progress + today/study UX）、docs/progress-system.md、progress 测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 193 passed；progress determinism/rebuild/multi-device/empty-state 通过；governance-check 6 PASS） | || | 2026-08-29 | Codex | Phase 2.10：Product Readiness（TSK-0012） | integrity 模块（models/checker/rules/report）、cli（integrity/doctor/友好错误）、study/engine（重复完成保护）、docs/runtime-integrity.md、integrity/doctor/crash/plan-lifecycle/30 天模拟/多设备长跑测试 | ADR-0001（Accepted）、SPEC-0001 | 完成（pytest 212 passed；integrity/rebuild/versions OK；doctor HEALTHY；governance-check 6 PASS） |
 
 # Important Decisions
 
@@ -40,11 +40,11 @@ Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3
 
 # Files Changed Recently
 
- M .ai/context-snapshot.md;  M .ai/handoff.md;  M .ai/status.md;  M .ai/task-log.md;  M README.md;  M artifacts/INDEX.md;  M docs/quality-status.md;  M src/learning/cli.py;  M src/learning/study/engine.py;  M tests/test_study_user_journey.py
+ M .ai/handoff.md;  M .ai/status.md;  M .ai/task-log.md;  M README.md;  M artifacts/INDEX.md;  M docs/quality-status.md;  M src/learning/cli.py;  M src/learning/study/engine.py; ?? .ai/tasks/TSK-0012.md; ?? docs/runtime-integrity.md
 
 # Next Actions
 
-1. 用户确认 Phase 2.9 Progress Intelligence 结果。; 2. 用户确认后定义 Phase 2.10 范围（Reminder 最小实现 / 更多内容 / 可视化仪表）。
+1. 用户确认 Phase 2.10 Production Readiness 结果。; 2. 用户确认后定义 Phase 2.11 范围（Reminder 最小实现 / 可视化仪表 / 更多内容）。
 
 # AI Instructions
 

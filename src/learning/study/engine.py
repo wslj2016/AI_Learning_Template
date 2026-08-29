@@ -85,6 +85,17 @@ class StudyEngine:
         timestamp: str | None = None,
     ) -> StudyResult:
         session_uuid = self._normalize_session(session_id)
+        existing = [
+            e
+            for e in EventStore(self.root).load_all()
+            if e.payload.get("session_id") == session_uuid
+            and e.event_type
+            in (EventType.REVIEW_COMPLETED, EventType.TEST_COMPLETED, EventType.SKILL_PRACTICE_COMPLETED)
+        ]
+        if existing:
+            raise StudyError(
+                f"session {session_id} already completed; 如需重试请使用新的 session"
+            )
         projected = self.projected()
         plan_item = self.resolver.plan_item(projected, date, plan_item_id)
         task = self.resolver.task(plan_item["task_id"])
