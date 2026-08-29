@@ -21,6 +21,7 @@ from .events.validator import DomainValidator, SchemaValidator, ValidationError
 from .planner import Planner, PlannerError, deterministic_plan_id
 from .projection import Projector, StateWriter
 from .review.engine import ReviewEngine
+from .study import RuntimeValidator, StudyEngine, StudyError
 from .store import DuplicateEventError, EventLoader, EventStore, LoadError
 from .store.loader import normalize_datetimes
 
@@ -474,8 +475,9 @@ def cmd_plan_show(args: argparse.Namespace) -> int:
     print(f"# Plan {args.date} mode={plan.get('mode')} version={plan.get('version_event_id')}")
     for item in sorted(plan.get("items", []), key=lambda i: i.get("seq", 0)):
         print(
-            f"  {item.get('seq')}. {item.get('kind')} {item.get('item_id')} "
-            f"est={item.get('estimated_min')}min"
+            f"  {item.get('seq')}. {item.get('kind')} {item.get('slug') or item.get('item_id')} "
+            f"(task={item.get('task_id') or '-'}) est={item.get('estimated_min')}min "
+            f"plan_item={item.get('plan_item_id')}"
         )
     print(f"executed: {sorted(daily.get('executed_plan_item_ids', []))}")
     print(f"missed: {sorted(daily.get('missed_plan_item_ids', []))}")
@@ -532,6 +534,188 @@ def cmd_plan_replan(args: argparse.Namespace) -> int:
         f"REPLAN: {event.event_id} kept={len(payload['kept_items'])} "
         f"dropped={len(payload['dropped_items'])} remaining={args.remaining_min}min"
     )
+    return 0
+
+
+def _today() -> str:
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+def _print_study_context(context) -> None:
+    print(f"# {context['title']} ({context['slug']})")
+    print(f"domain: {context['domain']}  type: {context['item_type']}  action: {context['action']}")
+    print(f"task: {context['task_id']}  event: {context['event_type']}")
+    print(f"estimated: {context['estimated_min']}min  priority: {context['priority']}")
+    print(f"why: {','.join(context['reason'])}")
+    print("objective:", context["objective"])
+    explanation = context["explanation"]
+    if explanation:
+        print("explanation:")
+        print(_fmt(explanation))
+    example = context["example"]
+    if example:
+        print("example:")
+        print(_fmt(example))
+    print("instructions:")
+    for line in context["instructions"]:
+        print(f"  - {line}")
+    expected = context["expected_output"]
+    if expected:
+        print("expected output:")
+        print(_fmt(expected))
+    criteria = context["completion_criteria"]
+    if criteria:
+        print("completion criteria:")
+        print(_fmt(criteria))
+    hints = context["hints"]
+    if hints:
+        print("hints:")
+        print(_fmt(hints))
+    evaluation = context["evaluation"]
+    if evaluation:
+        print("evaluation:")
+        print(_fmt(evaluation))
+    print("current mastery:", context["current_mastery"].get("mastery_level", "new"))
+    print("current review state:", context["current_review"].get("state", "new"))
+    print("current weakness:", context["current_weakness"].get("weakness_level", "low"))
+    print("last relevant event:", context["last_relevant_event_id"] or "-")
+
+
+def _fmt(value) -> str:
+    if isinstance(value, list):
+        return "\n".join(f"  - {v}" for v in value)
+    if isinstance(value, dict):
+        import json
+        return json.dumps(value, ensure_ascii=False, indent=2)
+    return f"  {value}"
+
+
+def cmd_study(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    engine = StudyEngine(root)
+    command = args.study_command
+    try:
+        if command == "start":
+            date = args.date or _today()
+            data = engine.start(date, args.plan_item_id)
+            session = data["session"]
+            print(f"SESSION: {session['session_id']} plan_item={session['plan_item_id']} task={session['task_id']}")
+            _print_study_context(data["context"])
+            return 0
+        if command == "show":
+            events = EventLoader(root).load_all()
+            related = [e for e in events if e.payload.get("session_id") == args.session_id]
+            print(f"SESSION {args.session_id}: {len(related)} related event(s)")
+            for event in sorted(related, key=lambda e: (e.timestamp, e.device_id, e.event_id)):
+                print(f"  {event.event_type.value} {event.timestamp} item={event.item_id} result={event.result.value if event.result else '-'}")
+            return 0
+        if command == "complete":
+            date = args.date or _today()
+            evidence = []
+            for part in args.evidence or []:
+                if ":" in part:
+                    kind, _, path = part.partition(":")
+                    evidence.append({"type": kind, "path": path})
+            self_evaluation = {"notes": args.self_eval} if args.self_eval else None
+            result = engine.complete(
+                date,
+                args.plan_item_id,
+                session_id=args.session,
+                result=args.result,
+                grade=args.grade,
+                answer=args.answer,
+                response_ms=args.response_ms,
+                duration_min=args.duration_min,
+                evidence=evidence or None,
+                self_evaluation=self_evaluation,
+                skill_stage=args.stage,
+            )
+            _print_study_result(result)
+            return 0
+        if command == "result":
+            _print_study_result(engine.result(args.session_id))
+            return 0
+        if command == "skip":
+            date = args.date or _today()
+            data = engine.skip(date, args.plan_item_id)
+            print(f"SKIPPED: {data['plan_item_id']} ({data['slug']})")
+            print(data["note"])
+            return 0
+    except StudyError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    print("ERROR: unknown study command", file=sys.stderr)
+    return 1
+
+
+def _print_study_result(result) -> None:
+    print(f"Task completed")
+    print(f"Domain: {result.domain}")
+    print(f"Item: {result.title} ({result.slug})")
+    print(f"Result: {result.result_label}")
+    print(f"Event: {result.event_type}")
+    review = result.review
+    print("Review:")
+    print(f"  grade: {review.get('last_grade', '-')}")
+    print(f"  state: {review.get('state', 'new')}")
+    print(f"  next review: {review.get('due_at', '-')}")
+    weakness = result.weakness
+    print("Weakness:")
+    print(f"  detected: {'yes' if weakness.get('weakness_level') in ('medium', 'high') else 'no'}")
+    print(f"  severity: {weakness.get('weakness_level', 'low')}")
+    daily = result.daily
+    completed = len(daily.get("executed_plan_item_ids", []))
+    planned = len((daily.get("plan") or {}).get("items", []))
+    print("Progress:")
+    print(f"  completed today: {completed}")
+    print(f"  remaining: {max(0, planned - completed)}")
+    print(f"  duration_min: {result.progress.get('duration_min', 0)}")
+
+
+def cmd_today(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    date = args.date or _today()
+    data = StudyEngine(root).today(date)
+    if not data["plan_id"]:
+        print(f"No plan for {date}; run `learning checkin --date {date} ...` and `learning plan --date {date}`")
+        return 0
+    print(f"# Today {data['date']} mode={data['mode']} plan={data['plan_id']}")
+    if data["checkin"]:
+        print(f"checkin slots: {len(data['checkin'].get('slots', []))}")
+    for item in data["items"]:
+        print(
+            f"  {item['seq']:>2}. [{item['status']}] {item['slug']} "
+            f"({item['domain']}/{item['item_type']}) task={item['task_id']} est={item['estimated_min']}min"
+        )
+    return 0
+
+
+def cmd_progress(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    date = args.date or _today()
+    data = StudyEngine(root).progress(date)
+    print(f"# Progress {data['date']}")
+    print(f"planned: {data['planned']}")
+    print(f"completed: {data['completed']}")
+    print(f"skipped: {data['skipped']}")
+    print(f"remaining: {data['remaining']}")
+    print(f"duration_min: {data['duration_min']}")
+    print("by_domain:")
+    for domain, counts in data["by_domain"].items():
+        print(f"  {domain}: planned={counts['planned']} done={counts['done']}")
+    return 0
+
+
+def cmd_validate_runtime(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    content = ContentLoader(root).load()
+    diagnostics = RuntimeValidator(content).validate()
+    if diagnostics:
+        for diagnostic in diagnostics:
+            print(diagnostic, file=sys.stderr)
+        print(f"FAIL: {len(diagnostics)} diagnostic(s)", file=sys.stderr)
+        return 1
+    print(f"RUNTIME OK: {len(content.tasks)}/{len(content.tasks)} tasks executable")
     return 0
 
 
@@ -660,6 +844,59 @@ def build_parser() -> argparse.ArgumentParser:
     p_plan_replan.add_argument("--mode", choices=["minimum", "standard", "deep"])
     p_plan_replan.add_argument("--root")
     p_plan_replan.set_defaults(func=cmd_plan_replan)
+
+    p_study = sub.add_parser("study", help="study runtime workflow")
+    study_sub = p_study.add_subparsers(dest="study_command", required=True)
+    p_study.add_argument("--date")
+    p_study.add_argument("--root")
+
+    p_study_start = study_sub.add_parser("start", help="start a plan item")
+    p_study_start.add_argument("plan_item_id")
+    p_study_start.add_argument("--date")
+    p_study_start.add_argument("--root")
+
+    p_study_show = study_sub.add_parser("show", help="show session events")
+    p_study_show.add_argument("session_id")
+    p_study_show.add_argument("--root")
+
+    p_study_complete = study_sub.add_parser("complete", help="complete a plan item")
+    p_study_complete.add_argument("plan_item_id")
+    p_study_complete.add_argument("--session", required=True)
+    p_study_complete.add_argument("--result", required=True, choices=["correct", "incorrect", "partial", "pass", "fail"])
+    p_study_complete.add_argument("--grade", type=int)
+    p_study_complete.add_argument("--answer")
+    p_study_complete.add_argument("--response-ms", type=int)
+    p_study_complete.add_argument("--duration-min", type=int, default=5)
+    p_study_complete.add_argument("--evidence", nargs="*", default=[])
+    p_study_complete.add_argument("--self-eval")
+    p_study_complete.add_argument("--stage", default="independent")
+    p_study_complete.add_argument("--date")
+    p_study_complete.add_argument("--root")
+
+    p_study_result = study_sub.add_parser("result", help="show session result")
+    p_study_result.add_argument("session_id")
+    p_study_result.add_argument("--root")
+
+    p_study_skip = study_sub.add_parser("skip", help="skip a plan item")
+    p_study_skip.add_argument("plan_item_id")
+    p_study_skip.add_argument("--date")
+    p_study_skip.add_argument("--root")
+
+    p_today = sub.add_parser("today", help="show today's plan")
+    p_today.add_argument("--date")
+    p_today.add_argument("--root")
+    p_today.set_defaults(func=cmd_today)
+
+    p_progress = sub.add_parser("progress", help="show daily progress")
+    p_progress.add_argument("--date")
+    p_progress.add_argument("--root")
+    p_progress.set_defaults(func=cmd_progress)
+
+    p_validate_runtime = sub.add_parser("validate-runtime", help="validate all tasks are executable")
+    p_validate_runtime.add_argument("--root")
+    p_validate_runtime.set_defaults(func=cmd_validate_runtime)
+
+    p_study.set_defaults(func=cmd_study)
 
     return parser
 

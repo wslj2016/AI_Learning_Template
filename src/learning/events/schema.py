@@ -71,7 +71,7 @@ PAYLOAD_CONTRACTS: dict[EventType, PayloadContract] = {
         required=frozenset({"mode", "correct", "grade"}),
         optional=frozenset(
             {"answer", "response_ms", "content_version", "plan_item_id",
-             "interval_before", "supersedes_event_id", "correction"}
+             "interval_before", "supersedes_event_id", "correction", "session_id"}
         ),
         allowed_subjects=_s(Subject.JAPANESE, Subject.LABVIEW),
         item_id="required",
@@ -79,7 +79,7 @@ PAYLOAD_CONTRACTS: dict[EventType, PayloadContract] = {
     ),
     EventType.TEST_COMPLETED: PayloadContract(
         required=frozenset({"test_id", "mode", "score", "attempts"}),
-        optional=frozenset({"plan_item_id", "duration_ms", "content_version"}),
+        optional=frozenset({"plan_item_id", "duration_ms", "content_version", "session_id"}),
         allowed_subjects=_s(Subject.JAPANESE, Subject.LABVIEW),
         item_id="optional",
         allowed_results=_r(Result.SUCCESS, Result.PARTIAL, Result.FAILURE),
@@ -96,7 +96,7 @@ PAYLOAD_CONTRACTS: dict[EventType, PayloadContract] = {
     EventType.SKILL_PRACTICE_COMPLETED: PayloadContract(
         required=frozenset({"practice_item_id", "skill_id", "stage", "outcome"}),
         optional=frozenset(
-            {"self_evaluation", "evidence", "duration_min", "plan_item_id"}
+            {"self_evaluation", "evidence", "duration_min", "plan_item_id", "session_id"}
         ),
         allowed_subjects=_s(Subject.LABVIEW),
         item_id="practice_item_id",

@@ -2,6 +2,8 @@ slug: exercise-case-converter
 domain: labview
 item_type: exercise
 title: Case 结构转换练习
+skill_id:
+  - vi-structures
 content_version: 1
 status: active
 source:

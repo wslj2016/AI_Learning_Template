@@ -7,6 +7,8 @@ status: active
 source:
   type: synthetic
 pattern_name: Test Sequence
+skill_id:
+  - test-automation
 problem: 多个测试项需要按顺序执行、逐项判定并汇总结果，不能把所有逻辑堆在一个 VI。
 when_to_use: 测量/ATE 测试流程：识别 DUT → 逐项测试 → 判定 → 记录 → 报告。
 structure: >

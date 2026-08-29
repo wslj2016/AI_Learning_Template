@@ -2,6 +2,8 @@ slug: exercise-limit-check
 domain: labview
 item_type: exercise
 title: 限值判定练习
+skill_id:
+  - measurement-testing
 content_version: 1
 status: active
 source:

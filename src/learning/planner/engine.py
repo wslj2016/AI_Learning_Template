@@ -95,6 +95,13 @@ class Planner:
                     "subject": item["domain"],
                     "item_id": item["item_id"],
                     "estimated_min": item["estimated_min"],
+                    # Phase 2.7 富化（非破坏）：运行时解析所需
+                    "task_id": item["task_id"],
+                    "slug": item["slug"],
+                    "domain": item["domain"],
+                    "action": item["action"],
+                    "reason": item["reason"],
+                    "priority": item["priority"],
                 }
                 for item in plan.items
             ],

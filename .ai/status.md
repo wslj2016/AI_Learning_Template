@@ -6,7 +6,7 @@
 
 ## 当前里程碑
 
-Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3 + Phase 2.4 + Phase 2.5 + Phase 2.6（Planner）已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.7。
+Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3 + Phase 2.4 + Phase 2.5 + Phase 2.6 + Phase 2.7（Runtime Learning Loop）已完成；ADR-0001 Accepted；等待用户确认后进入 Phase 2.8。
 
 ## 已完成
 
@@ -22,18 +22,19 @@ Phase 1 + Architecture Decision Finalization + Phase 2.1 + Phase 2.2 + Phase 2.3
 - Phase 2.4 课程扩充与内容完成（TSK-0006）：Japanese 133 条目 / 9 模块 / 9 任务；LabVIEW 45 条目 / 8 模块 / 12 任务；内容质量基础设施（stats、validate-independence、DAG/覆盖/深度校验、target_level、transcript_only、语法对比组）；pytest 86 passed。
 - Phase 2.5 复习系统（TSK-0007）：SimpleSRS 正式化（保留 simple_ladder、grade 0–5 兼容语义、Hard 软重置）；ReviewState 扩展（domain/last_grade/计数/next_review_reason）；Review Engine（Candidate 类型/Priority 公式/确定性排序/领域无关）；Mistake Recovery；review CLI×4；docs/review-system.md；pytest 115 passed。
 - Phase 2.6 计划系统（TSK-0008）：Daily Check-in（checkin CLI）与 AvailableTime（certain/uncertain/budget/buffer 0.9）；Planner 引擎（候选/确定性评分/前置/三模式/时间预算/PlanItem/Rationale）；plan_created/plan_replanned 事件；planner CLI×5；docs/planner-system.md；pytest 139 passed。
+- Phase 2.7 运行时学习闭环（TSK-0009）：study 模块（resolver/engine/validation）；PlanItem→Task→Content 解析与完整上下文输出；Session + 既有 Event 映射（review/test/skill + study_session_completed）；result/today/progress；validate-runtime 21/21；JP/LV E2E 与 User Journey；pytest 159 passed。
 - 领域 profile：`.ai/profiles/japanese-learning.md`、`.ai/profiles/labview-learning.md` 已按最终架构更新。
 - 治理验证：governance-check 6 PASS；ai-health-check 0 failure、2 warning（见 `docs/quality-status.md`）；encoding-check 通过。
 
 ## 进行中
 
-无（等待用户确认 Phase 2.6 结果）。
+无（等待用户确认 Phase 2.7 结果）。
 
 ## 阻塞项
 
-- 无（等待用户确认后进入 Phase 2.7）。
+- 无（等待用户确认后进入 Phase 2.8）。
 
 ## 下一步
 
-1. 用户确认 Phase 2.6 计划系统结果。
-2. 用户确认后定义 Phase 2.7 范围（学习会话 CLI / Reminder 最小实现 / 更多内容 / 统计仪表）。
+1. 用户确认 Phase 2.7 运行时学习闭环结果。
+2. 用户确认后定义 Phase 2.8 范围（Reminder 最小实现 / 统计仪表 / 更多内容 / 学习分析）。

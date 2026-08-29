@@ -2,6 +2,8 @@ slug: practice-simple-vi
 domain: labview
 item_type: practice
 title: 创建第一个简单 VI
+skill_id:
+  - vi-basics
 content_version: 1
 status: active
 source:

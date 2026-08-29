@@ -92,12 +92,12 @@ payload:
 #### review_completed
 
 - Required：`mode`、`correct`、`grade`
-- Optional：`answer`、`response_ms`、`content_version`、`plan_item_id`、`interval_before`、`supersedes_event_id`（修正时）
+- Optional：`answer`、`response_ms`、`content_version`、`plan_item_id`、`session_id`（Phase 2.7 新增可选）、`interval_before`、`supersedes_event_id`（修正时）
 
 #### test_completed
 
 - Required：`test_id`、`mode`、`score`（{total, correct, incorrect, skipped}）、`attempts[]`（{item_id, answer, correct, grade}）
-- Optional：`plan_item_id`、`duration_ms`、`content_version`
+- Optional：`plan_item_id`、`session_id`（Phase 2.7 新增可选）、`duration_ms`、`content_version`
 
 #### mistake_recorded
 
@@ -107,7 +107,7 @@ payload:
 #### skill_practice_completed
 
 - Required：`practice_item_id`、`skill_id[]`、`stage`（reproduce/modify/independent/project）、`outcome`（pass/fail/partial）
-- Optional：`self_evaluation`（{difficulty, confidence, notes}）、`evidence[]`（{type, path}）、`duration_min`、`plan_item_id`
+- Optional：`self_evaluation`（{difficulty, confidence, notes}）、`evidence[]`（{type, path}）、`duration_min`、`plan_item_id`、`session_id`（Phase 2.7 新增可选）
 
 #### plan_completed
 

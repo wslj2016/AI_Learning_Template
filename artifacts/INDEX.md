@@ -19,6 +19,8 @@
 | EVID-0003 | EVID | AI | pytest 115 passed（SRS/Due/Candidate/Mistake/JP/LV/Rebuild/Multi-device/CLI） | Passed | DES-0004 | - | TSK-0007 | 真实命令输出 | 待确认 |
 | DES-0005 | DES | AI | docs/planner-system.md | Draft | ADR-0001 | - | TSK-0008 | pytest 139 passed + CLI smoke | 待确认 |
 | EVID-0004 | EVID | AI | pytest 139 passed（Planner/Check-in/AvailableTime/Replan/CLI） | Passed | DES-0005 | - | TSK-0008 | 真实命令输出 | 待确认 |
+| DES-0006 | DES | AI | docs/study-runtime.md | Draft | ADR-0001 | - | TSK-0009 | pytest 159 passed + validate-runtime 21/21 | 待确认 |
+| EVID-0005 | EVID | AI | pytest 159 passed（Study/JP E2E/LV E2E/User Journey/Rebuild/Multi-device） | Passed | DES-0006 | - | TSK-0009 | 真实命令输出 | 待确认 |
 
 ## Traceability Matrix
 
@@ -46,6 +48,10 @@ EVID-0003
 DES-0005
  ↓
 EVID-0004
+ ↓
+DES-0006
+ ↓
+EVID-0005
 ```
 
 - `TSK-####` 是 Task Instance 引用，不是 Artifact ID。

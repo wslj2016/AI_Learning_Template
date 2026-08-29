@@ -2,6 +2,8 @@ slug: practice-report-logging
 domain: labview
 item_type: practice
 title: 测试记录与报告
+skill_id:
+  - measurement-testing
 content_version: 1
 status: active
 source:

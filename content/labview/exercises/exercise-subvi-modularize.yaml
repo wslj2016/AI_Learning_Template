@@ -2,6 +2,8 @@ slug: exercise-subvi-modularize
 domain: labview
 item_type: exercise
 title: 模块化重构练习
+skill_id:
+  - vi-modularity
 content_version: 1
 status: active
 source:

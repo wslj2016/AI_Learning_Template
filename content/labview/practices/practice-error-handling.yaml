@@ -2,6 +2,8 @@ slug: practice-error-handling
 domain: labview
 item_type: practice
 title: 实现错误处理
+skill_id:
+  - vi-error-handling
 content_version: 1
 status: active
 source:

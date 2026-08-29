@@ -2,6 +2,8 @@ slug: practice-read-measurement
 domain: labview
 item_type: practice
 title: 读取一个测量值
+skill_id:
+  - measurement
 content_version: 1
 status: active
 source:

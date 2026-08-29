@@ -7,6 +7,8 @@ status: active
 source:
   type: synthetic
 pattern_name: State Machine
+skill_id:
+  - vi-patterns
 problem: 需要根据当前状态和用户输入/事件决定下一步做什么，且状态数量有限、可枚举。
 when_to_use: 适合交互式流程（初始化→等待命令→执行→退出）、测试序列与简单 UI 流程。
 structure: >

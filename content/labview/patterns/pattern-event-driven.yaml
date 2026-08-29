@@ -7,6 +7,8 @@ status: active
 source:
   type: synthetic
 pattern_name: Event-Driven
+skill_id:
+  - vi-patterns
 problem: 前面板按钮、菜单动作需要即时响应，轮询会浪费 CPU 且响应慢。
 when_to_use: UI 交互为主、事件稀疏但要求即时响应的界面循环。
 structure: >

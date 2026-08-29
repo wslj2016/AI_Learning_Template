@@ -2,6 +2,8 @@ slug: project-full-flow
 domain: labview
 item_type: project_task
 title: 完整测试流程项目（条码→测量→判定→报告）
+skill_id:
+  - test-automation
 content_version: 1
 status: active
 source:

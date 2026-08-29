@@ -46,6 +46,7 @@ class Projector:
         self._progress_by_date: dict[str, LearningProgress] = {}
         self._skills: dict[str, SkillState] = {}
         self._mastery_order: dict[str, Subject] = {}
+        self._executed_plan_item_ids: set[str] = set()
 
     def project(self, events: list[Event]) -> ProjectedState:
         self._reset()
@@ -98,6 +99,7 @@ class Projector:
         self._progress_by_date = {}
         self._skills = {}
         self._mastery_order = {}
+        self._executed_plan_item_ids = set()
 
     # ------------------------------------------------------------------ apply
     def _apply(self, event: Event) -> None:
@@ -366,9 +368,7 @@ class Projector:
         plan_item_id = event.payload.get("plan_item_id")
         if not isinstance(plan_item_id, str):
             return
-        daily = self._daily(event)
-        if plan_item_id not in daily.executed_plan_item_ids:
-            daily.executed_plan_item_ids.append(plan_item_id)
+        self._executed_plan_item_ids.add(plan_item_id)
 
     # --------------------------------------------------------------- helpers
     def _daily(self, event: Event) -> DailyState:
@@ -383,7 +383,9 @@ class Projector:
     def _finalize(self) -> None:
         for date, daily in self._daily_by_date.items():
             if daily.plan is not None:
-                executed = set(daily.executed_plan_item_ids)
+                plan_ids = {item.get("plan_item_id") for item in daily.plan.get("items", [])}
+                executed = self._executed_plan_item_ids & plan_ids
+                daily.executed_plan_item_ids = sorted(executed)
                 missed = [
                     item["plan_item_id"]
                     for item in daily.plan.get("items", [])

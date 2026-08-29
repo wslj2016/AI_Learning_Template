@@ -264,6 +264,7 @@ stats / weakness → 次日 planner 输入（backlog / 错误率 / 完成率 →
 - Reminder 与 Planner 通过端口解耦；第一版为 CLI/终端摘要 + 可选 Windows 通知；未来扩展 Windows Task Scheduler、邮件、Telegram、推送，但第一版不过度实现。
 - Local-first：无网络也能学习、测试、记录、生成计划；网络仅用于 Git 同步。
 - Planner 实现细节（Check-in → Available Time → Candidate/评分/选择 → plan_created）见 `docs/planner-system.md`。
+- 运行时学习闭环（study start/complete、Task 解析、事件映射、Daily Progress）见 `docs/study-runtime.md`。
 
 ## 11. 平台依赖
 

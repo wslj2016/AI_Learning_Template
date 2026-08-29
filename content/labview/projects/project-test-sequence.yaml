@@ -2,6 +2,8 @@ slug: project-test-sequence
 domain: labview
 item_type: project_task
 title: 测试序列项目（三测试项）
+skill_id:
+  - test-automation
 content_version: 1
 status: active
 source:

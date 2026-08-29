@@ -68,6 +68,37 @@ Phase 2.5 已实现 Review / SRS 引擎与错题恢复：`uv run learning review
 
 Phase 2.6 已实现 Daily Check-in 与自适应 Planner：`learning checkin` / `plan` / `plan-show` / `plan-explain` / `plan-replan`（确定性评分、前置约束、Minimum/Standard/Deep、plan_created/plan_replanned 事件、planned ≠ completed）。
 
+Phase 2.7 已实现 Runtime Learning Loop：`learning study start/complete/result/skip`、`today`、`progress`、`validate-runtime`（PlanItem → Task → Content → 既有 Event → History → State → Review/Weakness → 下次 Planner）。
+
+## Quick Start
+
+```text
+# 1. 查看课程
+learning list-curriculum
+
+# 2. 记录今天可用时间
+learning checkin --date 2026-08-30 --slots evening:40:u
+
+# 3. 生成今天计划
+learning plan --date 2026-08-30 --mode standard
+learning today --date 2026-08-30
+
+# 4. 开始任务（输出学习内容/练习/完成标准）
+learning study start <plan_item_id>
+
+# 5. 完成任务
+learning study complete <plan_item_id> --session <session_id> --result correct
+
+# 6. 查看结果与进度
+learning study result <session_id>
+learning progress --date 2026-08-30
+
+# 7. 生成下一次计划
+learning plan --date 2026-08-31
+```
+
+用户无需理解 YAML / Event / UUID / State；所有学习材料由 content/ 自包含提供。
+
 ## 目录结构
 
 ```text
