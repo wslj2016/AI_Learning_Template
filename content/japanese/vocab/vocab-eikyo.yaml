@@ -24,3 +24,4 @@ relations:
   - relation_type: related_to
     target_slug: kanji-kyo
 common_mistakes: []
+common_confusion: 与「映像（えいぞう）」读音相近，注意字形与含义。

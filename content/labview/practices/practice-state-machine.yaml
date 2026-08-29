@@ -2,6 +2,7 @@ slug: practice-state-machine
 domain: labview
 item_type: practice
 title: 构建小型状态机
+troubleshooting: 若结果与预期不符：①检查控件/指示器方向与连线类型；②用 Probe/断点观察中间数据；③逐条对照 completion_criteria；④对照示例核验结构。
 skill_id:
   - vi-patterns
 content_version: 1

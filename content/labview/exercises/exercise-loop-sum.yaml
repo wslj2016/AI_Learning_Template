@@ -2,6 +2,7 @@ slug: exercise-loop-sum
 domain: labview
 item_type: exercise
 title: 循环求和练习
+troubleshooting: 若输出不符：①核对输入与约束；②用 Probe 检查中间值；③对照 expected_output 逐项验证；④必要时重做对应练习。
 skill_id:
   - vi-structures
 content_version: 1

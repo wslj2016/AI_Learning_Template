@@ -14,6 +14,9 @@ target_level: N2
 compounds:
   - 結果（けっか）— 结果
   - 結婚（けっこん）— 结婚
+example_sentences:
+  - text: 結果（けっか）
+    translation: 努力的结果是合格。
 relations:
   - relation_type: related_to
     target_slug: vocab-kekka
@@ -22,3 +25,4 @@ relations:
 example_vocabulary:
   - vocab-kekka
 common_mistakes: []
+confused_with: 与「結」形近的「潔（けつ）」注意区分。

@@ -14,6 +14,9 @@ target_level: N2
 compounds:
   - 影響（えいきょう）— 影响
   - 映画（えいが）— 电影（注意 映 vs 影）
+example_sentences:
+  - text: 影響（えいきょう）
+    translation: 天气影响计划。
 relations:
   - relation_type: related_to
     target_slug: vocab-eikyo

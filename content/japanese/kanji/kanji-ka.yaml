@@ -14,6 +14,9 @@ target_level: N2
 compounds:
   - 結果（けっか）— 结果
   - 効果（こうか）— 效果
+example_sentences:
+  - text: 結果（けっか）
+    translation: 公布考试结果。
 relations:
   - relation_type: related_to
     target_slug: vocab-kekka
@@ -22,3 +25,4 @@ relations:
 example_vocabulary:
   - vocab-kekka
 common_mistakes: []
+confused_with: 与「果」形近的「課（か）」注意区别。

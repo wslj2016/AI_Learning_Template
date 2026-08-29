@@ -2,6 +2,7 @@ slug: project-full-flow
 domain: labview
 item_type: project_task
 title: 完整测试流程项目（条码→测量→判定→报告）
+troubleshooting: 若验收失败：①逐条对照 acceptance_criteria；②检查错误簇是否吞掉错误；③用模拟数据分步验证；④参考对应 practice/exercise 的排错提示。
 skill_id:
   - test-automation
 content_version: 1

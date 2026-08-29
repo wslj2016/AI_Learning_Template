@@ -2,6 +2,7 @@ slug: vi-measurement
 domain: labview
 item_type: vi
 title: 简单测量 VI（模板）
+troubleshooting: 若行为与预期不符：①检查输入/输出端子连线与数据类型；②用 Probe 观察 error in/out；③对照 expected_behavior 与 exercise 逐项核验。
 content_version: 1
 status: active
 source:
@@ -20,6 +21,8 @@ expected_behavior: VI 执行一次即读取输入值并在指示器显示；若 
 explanation: >
   这是测量类 VI 的最小骨架：输入（测量值）→ 处理（可选比例换算）→ 输出（显示 + 错误传递）。
   真实 DAQ 读值只是把输入替换为 DAQmx 读取节点。
+expected_output: 输入 measurement_value 后指示器显示该值；error in 为真时直接输出错误。
+completion_criteria: 运行行为与 expected_behavior 一致，且完成 exercise（加入比例系数）并核验。
 related_concepts:
   - concept-vi
   - concept-error-cluster

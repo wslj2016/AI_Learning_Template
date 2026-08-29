@@ -14,6 +14,9 @@ target_level: N2
 compounds:
   - 増加（ぞうか）— 增加
   - 増える／増やす — 增加（自动/他动）
+example_sentences:
+  - text: 増加（ぞうか）
+    translation: 人口在增加。
 relations:
   - relation_type: related_to
     target_slug: vocab-zoka

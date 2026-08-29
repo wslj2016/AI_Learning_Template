@@ -14,6 +14,9 @@ target_level: N2
 compounds:
   - 改善（かいぜん）— 改善
   - 改革（かいかく）— 改革
+example_sentences:
+  - text: 改善（かいぜん）
+    translation: 改善作业流程。
 relations:
   - relation_type: related_to
     target_slug: vocab-kaizen
@@ -22,3 +25,4 @@ relations:
 example_vocabulary:
   - vocab-kaizen
 common_mistakes: []
+confused_with: 与「改」形近的「収（しゅう）」「攻（こう）」注意区分。

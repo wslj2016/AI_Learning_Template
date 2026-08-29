@@ -81,6 +81,8 @@ CLI：`uv run learning validate-content`。
 - 内容：64 词汇（12 语义组）/ 34 汉字 / 19 语法（含 3 对比组）/ 10 阅读 / 6 听力（transcript-first）= 133 条目；9 个任务。
 - 质量规则：`target_level: N2`（课程导向分类，非官方词表声明）；语法对比组独立成条；听力全部 `transcript_only: true`。
 
+> 声明：本课程为 **N2-oriented 自包含课程**，不声称覆盖官方 JLPT N2 全部词汇/语法；LabVIEW 课程为面向当前学习目标与测量/测试工作场景的 Core Curriculum，不声称覆盖全部 LabVIEW。
+
 ## 10. LabVIEW Curriculum（v2）
 
 - Goal：独立掌握 LabVIEW 基础与测量/测试自动化应用。
@@ -125,3 +127,17 @@ uv run learning list-tasks [--domain] [--kind] / show-task <task_id>
 3. 按条目类型满足深度字段（见 `src/learning/content/validator.py` ITEM_CONTENT_FIELDS）。
 4. 把新条目加入对应模块并至少一个任务，否则 validate-content 报 unreferenced/orphan。
 5. 运行 `uv run learning validate-content`、`content-stats` 与 pytest。
+
+## 15. Content Quality Report（Phase 2.8）
+
+`learning content-stats --quality` 输出确定性质量报告：
+
+- 基础计数：curriculum / module / item / task
+- coverage（条目覆盖率）、orphan / unreferenced / unresolved
+- content_depth_ok_count、weak_content_count、missing_required_field_count（含明细）
+- self_contained_coverage、task_executable_count / problems
+- external_dependency_count（核心内容中的“必须外部资料”短语命中，必须为 0）
+- backward_relation_count（跨模块向后引用，信息性指标）
+- domain_breakdown（Japanese / LabVIEW 各类型的 count 与 depth_ok）
+
+配套审计命令：`learning validate-self-contained-runtime`（21/21 任务无需外部材料即可完整执行）。

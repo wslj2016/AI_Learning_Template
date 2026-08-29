@@ -82,6 +82,7 @@ class StudyEngine:
         self_evaluation: dict | None = None,
         skill_stage: str = "independent",
         started_at: str | None = None,
+        timestamp: str | None = None,
     ) -> StudyResult:
         session_uuid = self._normalize_session(session_id)
         projected = self.projected()
@@ -108,6 +109,7 @@ class StudyEngine:
                 },
                 item_id=item.item_id,
                 result=Result.SUCCESS if correct else Result.FAILURE,
+                timestamp=timestamp,
             )
         elif event_type == "test_completed":
             grade = grade if grade is not None else (4 if correct else 1)
@@ -136,6 +138,7 @@ class StudyEngine:
                 },
                 item_id=item.item_id,
                 result=Result.SUCCESS if correct else Result.FAILURE,
+                timestamp=timestamp,
             )
         else:  # skill_practice_completed
             outcome = "pass" if result == "pass" else ("partial" if result == "partial" else "fail")
@@ -156,11 +159,12 @@ class StudyEngine:
                 },
                 item_id=item.item_id,
                 result=Result.SUCCESS if outcome == "pass" else (Result.PARTIAL if outcome == "partial" else Result.FAILURE),
+                timestamp=timestamp,
             )
 
         store = EventStore(self.root)
         store.append(event)
-        self._append_session(date, plan_item_id, session_uuid, item, duration_min, started_at, correct)
+        self._append_session(date, plan_item_id, session_uuid, item, duration_min, started_at or timestamp, correct)
         return self.result(session_uuid)
 
     def _append_session(
@@ -296,12 +300,40 @@ class StudyEngine:
         progress = projected.files.get(f"state/global/progress/{date}.yaml") or {}
         plan_items = (daily.get("plan") or {}).get("items", [])
         executed = set(daily.get("executed_plan_item_ids", []))
+        completed_slugs = [
+            item.get("slug")
+            for item in plan_items
+            if item.get("plan_item_id") in executed
+        ]
         by_domain: dict[str, dict[str, int]] = {}
         for item in plan_items:
             entry = by_domain.setdefault(item.get("domain", "?"), {"planned": 0, "done": 0})
             entry["planned"] += 1
             if item.get("plan_item_id") in executed:
                 entry["done"] += 1
+        end_of_day = _end_of_day_utc(date)
+        weakness_count = sum(
+            1
+            for key, value in projected.files.items()
+            if "/weakness/" in key
+            and isinstance(value, dict)
+            and value.get("weakness_level") in ("medium", "high")
+        )
+        due_review_count = sum(
+            1
+            for key, value in projected.files.items()
+            if "/reviews/" in key
+            and isinstance(value, dict)
+            and value.get("due_at")
+            and _parse_utc(value["due_at"]) < end_of_day
+        )
+        practice_count = sum(
+            1
+            for key, value in projected.files.items()
+            if "/skills/" in key
+            and isinstance(value, dict)
+            and int(value.get("attempts", 0)) > 0
+        )
         return {
             "date": date,
             "planned": len(plan_items),
@@ -309,5 +341,21 @@ class StudyEngine:
             "skipped": 0,
             "remaining": max(0, len(plan_items) - len(executed)),
             "duration_min": progress.get("duration_min", 0),
+            "items": sorted(completed_slugs),
+            "weakness_count": weakness_count,
+            "due_review_count": due_review_count,
+            "practice_count": practice_count,
             "by_domain": {k: by_domain[k] for k in sorted(by_domain)},
         }
+
+
+def _parse_utc(value: str) -> datetime:
+    dt = datetime.fromisoformat(value)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _end_of_day_utc(date: str) -> datetime:
+    d = datetime.fromisoformat(date)
+    return datetime(d.year, d.month, d.day + 1, tzinfo=timezone.utc)

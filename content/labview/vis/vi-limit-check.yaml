@@ -2,6 +2,7 @@ slug: vi-limit-check
 domain: labview
 item_type: vi
 title: 限值判定 VI（模板）
+troubleshooting: 若行为与预期不符：①检查输入/输出端子连线与数据类型；②用 Probe 观察 error in/out；③对照 expected_behavior 与 exercise 逐项核验。
 content_version: 1
 status: active
 source:
@@ -27,6 +28,8 @@ expected_behavior: lower_limit <= measured_value <= upper_limit 时返回 PASS�
 explanation: >
   判定规则集中在一个子 VI，保证全系统边界处理一致（闭区间）。
   输出 detail 供报告与追溯，不把判定逻辑散落在各个测试项里。
+expected_output: 输入 value/lower/upper 后返回 PASS/FAIL 与判定明细。
+completion_criteria: 闭区间边界判定一致；完成 exercise（mode 扩展）并核验。
 related_concepts:
   - concept-limit-checking
 related_skills:

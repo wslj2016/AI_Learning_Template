@@ -13,6 +13,9 @@ meaning: 减少
 target_level: N2
 compounds:
   - 減少（げんしょう）— 减少
+example_sentences:
+  - text: 減少（げんしょう）
+    translation: 交通事故减少了。
 relations:
   - relation_type: related_to
     target_slug: vocab-gensho
@@ -21,3 +24,4 @@ relations:
 example_vocabulary:
   - vocab-gensho
 common_mistakes: []
+confused_with: 与「減」形近的「滅（めつ）」注意区分。

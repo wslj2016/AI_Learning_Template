@@ -2,6 +2,7 @@ slug: project-measurement-vi
 domain: labview
 item_type: project_task
 title: 小型测量 VI 项目任务
+troubleshooting: 若验收失败：①逐条对照 acceptance_criteria；②检查错误簇是否吞掉错误；③用模拟数据分步验证；④参考对应 practice/exercise 的排错提示。
 skill_id:
   - measurement
 content_version: 1

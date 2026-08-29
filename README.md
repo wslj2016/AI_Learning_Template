@@ -70,6 +70,10 @@ Phase 2.6 已实现 Daily Check-in 与自适应 Planner：`learning checkin` / `
 
 Phase 2.7 已实现 Runtime Learning Loop：`learning study start/complete/result/skip`、`today`、`progress`、`validate-runtime`（PlanItem → Task → Content → 既有 Event → History → State → Review/Weakness → 下次 Planner）。
 
+Phase 2.8 已完成 User Journey / Content / Planner / Study UX Audit：`validate-self-contained-runtime`（21/21 无需外部材料）、`content-stats --quality`（确定性质量报告）、Runtime Acceptance Tests（JP40 / LV60 / 错题恢复 / 技能恢复 / Replan / 跨日 / Multi-device）。
+
+> 声明：Japanese 为 N2-oriented 自包含课程，不声称覆盖官方 JLPT N2 全部词汇/语法；LabVIEW 为面向测量/测试工作场景的 Core Curriculum。
+
 ## Quick Start
 
 ```text

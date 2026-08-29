@@ -232,8 +232,14 @@ class Planner:
             daily_date = key.split("/")[-1][:-5]
             if daily_date >= date:
                 continue
+            plan_items = (daily.get("plan") or {}).get("items", [])
+            item_by_plan_id = {
+                item.get("plan_item_id"): item.get("item_id")
+                for item in plan_items
+            }
             for item_id in daily.get("missed_plan_item_ids", []):
-                item = self.content.items.get(item_id)
+                resolved_item_id = item_by_plan_id.get(item_id, item_id)
+                item = self.content.items.get(resolved_item_id)
                 if item is None:
                     continue
                 task = self._best_task(item)

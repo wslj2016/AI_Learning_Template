@@ -2,6 +2,7 @@ slug: exercise-limit-check
 domain: labview
 item_type: exercise
 title: 限值判定练习
+troubleshooting: 若输出不符：①核对输入与约束；②用 Probe 检查中间值；③对照 expected_output 逐项验证；④必要时重做对应练习。
 skill_id:
   - measurement-testing
 content_version: 1

@@ -2,6 +2,7 @@ slug: vi-report-generator
 domain: labview
 item_type: vi
 title: 报告生成 VI（模板）
+troubleshooting: 若行为与预期不符：①检查输入/输出端子连线与数据类型；②用 Probe 观察 error in/out；③对照 expected_behavior 与 exercise 逐项核验。
 content_version: 1
 status: active
 source:
@@ -21,6 +22,8 @@ expected_behavior: 生成 CSV/文本报告，每行一个测试结果；包含�
 explanation: >
   报告字段对齐可追溯性要求：DUT 标识、测试项、测量值、上下限、判定、
   时间戳。路径不存在时创建目录，写入错误沿错误簇传播。
+expected_output: 生成包含 DUT/测试项/测量值/上下限/判定/时间戳的文本报告。
+completion_criteria: 报告字段完整；完成 exercise（汇总行）并核验。
 related_concepts:
   - concept-traceability
 related_skills:

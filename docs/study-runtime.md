@@ -98,3 +98,9 @@ Work / Home 各自 study → 事件文件独立 → Git merge → A+B 与 B+A �
 ## 16. Runtime Validation
 
 `learning validate-runtime` 检查：task→item 存在、content 深度完整、objective/expected output/completion criteria 存在、Event Mapping 合法、domain 一致、review policy 合法、LabVIEW skill 任务可解析 skill_id、Japanese 任务有 assessment、self_contained=true、无 External 依赖。
+
+`learning validate-self-contained-runtime`（Phase 2.8）：在 Runtime Validation 之上，额外扫描核心内容中的“必须外部资料”短语（参考教材/请参考/请自行搜索/请购买教材/请安装等，Optional reference 不算），并对每个 Task 校验完整学习信息（objective / explanation / example / practice / expected output / completion criteria / what_if_wrong / evaluation / how-to-record）。目标：**删除 External Materials 后，21/21 任务仍可完整执行**。
+
+`learning content-stats --quality`：输出确定性 Content Quality Report（coverage / depth / weak / missing / external / backward / domain breakdown，见 docs/content-system.md §15）。
+
+`learning progress` 额外输出：items（已完成条目）、weakness_count、due_review_count、practice_count。

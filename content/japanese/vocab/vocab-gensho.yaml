@@ -20,3 +20,4 @@ relations:
   - relation_type: related_to
     target_slug: kanji-gen
 common_mistakes: []
+common_confusion: 与「現象（げんしょう）」读音相同，注意汉字与含义。

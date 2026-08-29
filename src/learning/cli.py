@@ -21,7 +21,7 @@ from .events.validator import DomainValidator, SchemaValidator, ValidationError
 from .planner import Planner, PlannerError, deterministic_plan_id
 from .projection import Projector, StateWriter
 from .review.engine import ReviewEngine
-from .study import RuntimeValidator, StudyEngine, StudyError
+from .study import RuntimeValidator, SelfContainedRuntimeValidator, StudyEngine, StudyError
 from .store import DuplicateEventError, EventLoader, EventStore, LoadError
 from .store.loader import normalize_datetimes
 
@@ -278,7 +278,10 @@ def cmd_validate_independence(args: argparse.Namespace) -> int:
 def cmd_content_stats(args: argparse.Namespace) -> int:
     root = find_repo_root(Path(args.root) if args.root else None)
     index = ContentLoader(root).load()
-    print(ContentStats.to_yaml(index))
+    if args.quality:
+        print(ContentStats.quality_to_yaml(index))
+    else:
+        print(ContentStats.to_yaml(index))
     return 0
 
 
@@ -687,6 +690,8 @@ def cmd_today(args: argparse.Namespace) -> int:
             f"  {item['seq']:>2}. [{item['status']}] {item['slug']} "
             f"({item['domain']}/{item['item_type']}) task={item['task_id']} est={item['estimated_min']}min"
         )
+    if data["items"]:
+        print(f"提示：执行 learning study start {data['items'][0]['plan_item_id']} 开始第一个任务。")
     return 0
 
 
@@ -700,6 +705,10 @@ def cmd_progress(args: argparse.Namespace) -> int:
     print(f"skipped: {data['skipped']}")
     print(f"remaining: {data['remaining']}")
     print(f"duration_min: {data['duration_min']}")
+    print(f"items: {', '.join(data['items']) or '-'}")
+    print(f"weakness_count: {data['weakness_count']}")
+    print(f"due_review_count: {data['due_review_count']}")
+    print(f"practice_count: {data['practice_count']}")
     print("by_domain:")
     for domain, counts in data["by_domain"].items():
         print(f"  {domain}: planned={counts['planned']} done={counts['done']}")
@@ -716,6 +725,22 @@ def cmd_validate_runtime(args: argparse.Namespace) -> int:
         print(f"FAIL: {len(diagnostics)} diagnostic(s)", file=sys.stderr)
         return 1
     print(f"RUNTIME OK: {len(content.tasks)}/{len(content.tasks)} tasks executable")
+    return 0
+
+
+def cmd_validate_self_contained_runtime(args: argparse.Namespace) -> int:
+    root = find_repo_root(Path(args.root) if args.root else None)
+    content = ContentLoader(root).load()
+    diagnostics = SelfContainedRuntimeValidator(content).validate()
+    if diagnostics:
+        for diagnostic in diagnostics:
+            print(diagnostic, file=sys.stderr)
+        print(f"FAIL: {len(diagnostics)} diagnostic(s)", file=sys.stderr)
+        return 1
+    print(
+        f"SELF-CONTAINED RUNTIME OK: {len(content.tasks)}/{len(content.tasks)} tasks "
+        "fully executable without external material"
+    )
     return 0
 
 
@@ -788,6 +813,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_stats = sub.add_parser("content-stats", help="deterministic content statistics")
     p_stats.add_argument("--root")
+    p_stats.add_argument("--quality", action="store_true", help="extended content quality report")
     p_stats.set_defaults(func=cmd_content_stats)
 
     p_review_due = sub.add_parser("review-due", help="list due/overdue/weak/lapsed review candidates")
@@ -895,6 +921,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_validate_runtime = sub.add_parser("validate-runtime", help="validate all tasks are executable")
     p_validate_runtime.add_argument("--root")
     p_validate_runtime.set_defaults(func=cmd_validate_runtime)
+
+    p_self_contained = sub.add_parser(
+        "validate-self-contained-runtime",
+        help="validate all tasks are executable without external material",
+    )
+    p_self_contained.add_argument("--root")
+    p_self_contained.set_defaults(func=cmd_validate_self_contained_runtime)
 
     p_study.set_defaults(func=cmd_study)
 
